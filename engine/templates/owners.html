@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_table %}
+{% block title %}Owners: {{ site_name }}{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ rel }}registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> Owners</nav>
+<h1>Owners</h1>
+<p class="muted">Each document under the name in its Owner row. A review counts as due soon when its Next review date is within {{ soon_days }} days.</p>
+{% for g in owner_groups %}
+<h2 id="{{ g.anchor }}">{{ g.name }} <span class="muted small">{{ g.docs | length }} document{{ "" if g.docs | length == 1 else "s" }}{% if g.overdue %}, {{ g.overdue }} overdue for review{% endif %}</span></h2>
+{{ doc_table(g.rows, rel, review_names) }}
+{% else %}
+<p class="muted">No document has a header yet.</p>
+{% endfor %}
+{% endblock %}

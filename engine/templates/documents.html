@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_table %}
+{% block title %}Documents: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>Documents</h1>
+<p class="muted">The register of every document the site lists, by group, with the status, review, owner and dates each one's header carries. Select a column heading to sort.</p>
+{% for s in sections %}
+<h2 id="{{ s.name | slug }}"><a href="{{ rel }}{{ s.href }}">{{ s.name }}</a></h2>
+{% if s.rows %}
+{{ doc_table(s.rows, rel, review_names) }}
+{% else %}<p class="muted">Nothing listed.</p>{% endif %}
+{% endfor %}
+<p><a href="{{ rel }}reference.html">{{ reference_group }}</a> are listed on their own page.</p>
+{% endblock %}

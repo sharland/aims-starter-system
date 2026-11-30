@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Edit a document: {{ site_name }}{% endblock %}
+{% block body_attrs %} data-wide{% endblock %}
+{% block main %}
+<section class="editor" data-editor>
+  <p class="editor-start" data-editor-start>To edit, open this site from its start icon. See <a href="{{ rel }}editing.html">Editing this site</a>.</p>
+
+  <div class="editor-body" data-editor-body hidden>
+    <h1 class="editor-heading">Editing: <span data-editor-title></span></h1>
+    <p class="editor-path muted" data-editor-path></p>
+    <p class="editor-note" data-editor-message role="status" hidden></p>
+
+    <form class="editor-form" data-editor-form autocomplete="off">
+      <div class="editor-row">
+        <label>Title <input type="text" data-field="title">
+          <span class="muted">The heading inside the document. The name in the site's lists is set in the settings file.</span></label>
+        <label>Status <select data-field="status"></select></label>
+        <label>Owner <input type="text" data-field="owner"></label>
+        <label>Next review <input type="text" data-field="next-review"></label>
+      </div>
+      <div class="editor-row">
+        <label>Review <select data-field="review-kind"></select></label>
+        <label data-review-date-label>Approved on <input type="text" data-field="review-date"></label>
+        <label data-review-note-label>Review note <input type="text" data-field="review-note"></label>
+        <label data-review-whole-label>Review, as written <input type="text" data-field="review-whole"></label>
+      </div>
+      <p class="editor-last muted" data-last-edited-note></p>
+      <div class="editor-row" data-extra-rows></div>
+      <p class="editor-whole"><button type="button" data-whole-file>Edit the whole file as text</button>
+        <span class="muted">This shows the header table too, and hides the form. Only Cancel takes you back. Last edited and the approval choice still apply.</span></p>
+    </form>
+
+    <p class="editor-note" data-editor-mixed hidden>This file mixes Windows and Unix line endings. Saving a change will make them all the same.</p>
+
+    <div class="editor-panes">
+      <label class="editor-text">Text, as markdown
+        <textarea data-editor-text spellcheck="true" rows="26" wrap="soft"></textarea>
+      </label>
+      <div class="editor-view">
+        <h2 class="editor-view-heading">Preview</h2>
+        <article class="prose" data-editor-preview aria-label="Preview of the document"></article>
+      </div>
+    </div>
+
+    <ul class="editor-warnings" data-editor-warnings aria-label="Things to fix"></ul>
+
+    <fieldset class="editor-approved" data-approved-choice hidden>
+      <legend>This document is approved</legend>
+      <p>The approval covered the text as it was. Choose one before saving.</p>
+      <label><input type="radio" name="approved" value="keep"> Keep the approval line (a correction that changes no meaning)</label>
+      <label><input type="radio" name="approved" value="author"> Set Review to Author-reviewed</label>
+    </fieldset>
+
+    <div class="editor-clash" data-editor-clash hidden>
+      <p><button type="button" data-clash-copy>Copy my text</button> <button type="button" data-clash-load>Load the new version</button></p>
+    </div>
+    <div class="editor-old" data-editor-old hidden>
+      <label>Text you set aside, kept here until you discard it, so you can copy it back in
+        <textarea data-editor-old-text rows="8" readonly></textarea></label>
+      <p><button type="button" data-editor-old-drop>Discard</button></p>
+    </div>
+
+    <p class="editor-actions"><button type="button" data-save>Save</button> <button type="button" data-cancel>Cancel</button>
+      <span class="muted" data-editor-status role="status"></span></p>
+  </div>
+</section>
+{% endblock %}

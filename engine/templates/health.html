@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Site health: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>Site health</h1>
+{% if health_groups %}
+<p>The last build found {{ total }} thing{{ "" if total == 1 else "s" }} to look at. None of them stops the site working. Each is fixed in the file it names, then the site is rebuilt.</p>
+<div class="table-wrap" tabindex="0">
+<table class="list">
+  <thead><tr><th>Where</th><th>What to look at</th></tr></thead>
+  <tbody>
+  {% for g in health_groups %}
+  <tr>
+    <td>{% if g.href %}<a href="{{ rel }}{{ g.href }}">{{ g.source }}</a>{% else %}{{ g.source }}{% endif %}</td>
+    <td><ul class="plain">{% for msg in g.messages %}<li>{{ msg }}</li>{% endfor %}</ul></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>The last build found nothing to fix.</p>
+{% endif %}
+<p class="muted">The build checks that every listed file exists and has a complete header, that no review date has passed, that registers and crosswalks read cleanly, that no licensed standards text or work-tracker reference appears on a page, and that text is readable in both themes.</p>
+{% endblock %}
+{% block foot %}Built {{ built_on | date_words }}. {{ super() }}{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Open items: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>Open items</h1>
+<p class="muted">From the open items file{% if o.updated %}, updated {{ o.updated | date_words }}{% endif %}.</p>
+{% for w in o.warnings %}<p class="note">{{ w }}</p>{% endfor %}
+
+{% if o.sources %}
+<h2>Canonical sources outside this folder</h2>
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr>{% for col in o.sources[0].keys() %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in o.sources %}
+  <tr>{% for col, cell in row.items() %}<td>{{ cell | safe }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<h2>Open items</h2>
+{% if o.items %}
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Item</th><th>Due</th></tr></thead>
+  <tbody>
+  {% for i in o.items %}
+  <tr id="{{ i.id }}"><td>{{ i.html | safe }}</td><td class="when">{% if i.due %}{{ i.due | date_words }}{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="muted">None.</p>{% endif %}
+
+{% if o.has_queue %}
+<h2>{{ o.queue_heading }}</h2>
+{% if o.queue_intro_html %}<div class="prose">{{ o.queue_intro_html | safe }}</div>{% endif %}
+{% set waiting = o.queue | rejectattr("resolved") | list %}
+{% set resolved = o.queue | selectattr("resolved") | list %}
+<h3>Waiting</h3>
+{% if waiting %}
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Amendment</th><th>State</th><th>Needed by</th></tr></thead>
+  <tbody>
+  {% for q in waiting %}
+  <tr id="{{ q.id }}"><td>{{ q.amendment_html | safe }}</td><td>{{ q.state_html | safe }}</td><td>{{ q.needed_by_text }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="muted">Nothing is waiting.</p>{% endif %}
+<h3>Resolved</h3>
+{% if resolved %}
+<div class="table-wrap" tabindex="0">
+<table>
+  <thead><tr><th>Amendment</th><th>State</th><th>Needed by</th></tr></thead>
+  <tbody>
+  {% for q in resolved %}
+  <tr id="{{ q.id }}"><td>{{ q.amendment_html | safe }}</td><td>{{ q.state_html | safe }}</td><td>{{ q.needed_by_text }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}<p class="muted">None yet.</p>{% endif %}
+{% endif %}
+
+{% if o.rest_html %}
+<div class="prose">
+{{ o.rest_html | safe }}
+</div>
+{% endif %}
+{% endblock %}

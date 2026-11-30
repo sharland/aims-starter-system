@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Editing this site: {{ site_name }}{% endblock %}
+{% block main %}
+{% set who = editor if editor else "the person named in this site's settings" %}
+<section class="editing prose">
+<h1>Editing this site</h1>
+<p>One person edits this site; everyone else reads it.</p>
+
+<h2>Who edits this site</h2>
+<p>{% if editor %}{{ editor }}{% else %}The person named in this site's settings{% endif %} is the editor. Everyone else reads the site and does not change it.</p>
+
+<h2>If you want something changed</h2>
+<p>Ask {{ who }}. Say which document it is and what should be different.</p>
+
+<h2>For the editor</h2>
+<p>Start the site from the start icon in the site's folder: <code>start-site.cmd</code> on Windows, <code>start-site.command</code> on a Mac. If you prefer a command line, the command is <code>serve</code>. Then open a document and use one of two buttons at the top of its page. They appear only when the page comes from that running site.</p>
+<ul>
+  <li><strong>Edit</strong> opens the document in a form with a text box and a preview. It suits a fix to the wording, a date or an owner.</li>
+  <li><strong>Ask an AI</strong> opens a box where you say what should change and shows a ready-made instruction. Copy it and paste it into an AI assistant that can work on this folder. It suits a change that runs across several documents.</li>
+</ul>
+
+<h2>What a save does</h2>
+<p>Before it writes anything, a save puts a copy of the file as it was in the <code>edit-backups</code> folder, next to the site's settings file. Inside it, copies are filed by date and then by time, under the file's own path. To put a copy back, copy it over the document and rebuild the site. The folder also holds a short note saying the same. Copies are never removed for you, and you can delete them at any time. After a save the site is rebuilt, so the page you read is up to date.</p>
+
+<h2>When a save is refused</h2>
+<p>A save is refused if the file changed after you opened it, for example because an AI assistant edited it or a sync program updated it. Nothing is written. Your text stays on the screen, so copy it first. Then load the new version and put your changes back in.</p>
+
+<h2>What is not edited here</h2>
+<p>These are changed outside the site: registers, the site's settings file, reference texts, documents whose canonical copy is kept somewhere else, and adding or removing a document.</p>
+
+<h2>Why there is one editor</h2>
+<p>If two people save the same shared folder, the later save overwrites the earlier one. The site's server also has no sign-in, so it should run only on a computer that one person uses. For both reasons, only {{ who }} edits.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk register: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="registers">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html" aria-current="page">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="../groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html" aria-current="page">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> Risk register</nav>
+<h1>Risk register</h1>
+<p>The AI risks identified, how each is scored and treated, and who owns it. The method is in the risk method document.</p><p class="muted">Read from <a href="../../data/risks.csv">data/risks.csv</a>. To change a row, change it there and rebuild.</p>
+<p class="counts"><span class="count"><span class="chip chip-green">Treated</span> 2</span><span class="count"><span class="chip chip-green">Accepted</span> 1</span><span class="count"><span class="chip chip-amber">In progress</span> 2</span><span class="count"><span class="chip chip-red">Open</span> 1</span><span class="count muted">6 rows</span></p>
+<p class="filter"><label>Filter rows <input type="search" data-filter-for="reg-risks" autocomplete="off"></label> <span class="muted small" data-filter-count="reg-risks"></span></p>
+<div class="table-wrap" tabindex="0">
+<table class="list register" id="reg-risks" data-sortable>
+  <thead><tr><th><button type="button" class="sort">ID</button></th><th><button type="button" class="sort">Risk</button></th><th><button type="button" class="sort">AI system</button></th><th><button type="button" class="sort">Likelihood</button></th><th><button type="button" class="sort">Impact</button></th><th><button type="button" class="sort">Level</button></th><th><button type="button" class="sort">Treatment</button></th><th><button type="button" class="sort">Owner</button></th><th><button type="button" class="sort">Status</button></th><th><button type="button" class="sort">Review date</button></th></tr></thead>
+  <tbody>
+  <tr id="r-01">
+    <td>R-01</td>
+    <td>AI output containing errors is relied on, or passed on, without a person checking it.</td>
+    <td>AI-01 (general-purpose AI assistant)</td>
+    <td>Medium</td>
+    <td>Low</td>
+    <td>Low</td>
+    <td>The person who uses the output checks it and owns it. Text that leaves the organisation is checked against its source. Reminders at staff briefings.</td>
+    <td>Sam Carter</td>
+    <td><span class="chip chip-green">Treated</span></td>
+    <td>31 May 2027</td>
+  </tr>
+  <tr id="r-02">
+    <td>R-02</td>
+    <td>Confidential or personal data is pasted into an AI tool that should not have it.</td>
+    <td>All systems in use</td>
+    <td>Low</td>
+    <td>High</td>
+    <td>Medium</td>
+    <td>Business plan accounts only, with training on our content switched off. A short list of what must never be entered. Staff briefing still to be held.</td>
+    <td>Jo Patel</td>
+    <td><span class="chip chip-amber">In progress</span></td>
+    <td>31 May 2027</td>
+  </tr>
+  <tr id="r-03">
+    <td>R-03</td>
+    <td>People are recorded and transcribed without knowing.</td>
+    <td>AI-02 (meeting transcription service)</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>Announcement rule: the organiser says at the start that the meeting is being transcribed, and anyone may ask for it to be switched off. Internal meetings only.</td>
+    <td>Sam Carter</td>
+    <td><span class="chip chip-green">Treated</span></td>
+    <td>31 May 2027</td>
+  </tr>
+  <tr id="r-04">
+    <td>R-04</td>
+    <td>Insecure or incorrect code suggestions are accepted into our software.</td>
+    <td>AI-03 (code completion tool)</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>All code goes through the usual peer review and tests, whether or not a tool suggested it. Impact assessment and decision record still to be completed.</td>
+    <td>Jo Patel</td>
+    <td><span class="chip chip-red">Open</span></td>
+    <td>31 January 2027</td>
+  </tr>
+  <tr id="r-05">
+    <td>R-05</td>
+    <td>A supplier changes its data terms, for example to train on our content or to process it elsewhere.</td>
+    <td>All systems in use</td>
+    <td>Low</td>
+    <td>Medium</td>
+    <td>Low</td>
+    <td>Accepted at this level. The yearly supplier check and the suppliers' change notices are relied on to spot a change.</td>
+    <td>Sam Carter</td>
+    <td><span class="chip chip-green">Accepted</span></td>
+    <td>30 November 2027</td>
+  </tr>
+  <tr id="r-06">
+    <td>R-06</td>
+    <td>Staff use AI tools that have not been approved.</td>
+    <td>Tools outside the AI system register</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>Medium</td>
+    <td>The approved tools are listed in the staff AI channel. There is a quick route to propose a new tool. Staff briefing still to be held.</td>
+    <td>Sam Carter</td>
+    <td><span class="chip chip-amber">In progress</span></td>
+    <td>31 May 2027</td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

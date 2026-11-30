@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "_macros.html" import register_table %}
+{% block title %}{{ title }}: {{ site_name }}{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ rel }}registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> {{ title }}</nav>
+<h1>{{ title }}</h1>
+{% if reg.spec.intro %}<p>{{ reg.spec.intro }}</p>{% endif %}
+<p class="muted">Read from {% if reg.source_href %}<a href="{{ reg.source_href }}">{{ reg.source_label }}</a>{% else %}{{ reg.source_label }}{% endif %}. To change a row, change it there and rebuild.</p>
+{{ register_table(reg, rel) }}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cw_flags, cw_restore %}
+{% block title %}Crosswalk: {{ site_name }}{% endblock %}
+
+{# A column is hidden while its box is not ticked. The rule is written per framework because
+   it has to name the box. A browser too old to know :has() simply shows every column. #}
+{% block head %}
+<style>
+{% for c in crosswalks %}
+.cw:has(#cw-pick-{{ c.id }}:not(:checked)) [data-cw="{{ c.id }}"] { display: none !important; }
+{% endfor %}
+</style>
+{% endblock %}
+
+{# The table may use the whole width of the window. #}
+{% block body_attrs %} data-wide{% endblock %}
+
+{% macro cells(c, ref) %}
+{% for t in c.cells.get(ref, []) %}
+<div class="cw-t">{% if t.target %}{% if t.url %}<a href="{{ t.url }}" rel="noopener">{{ t.target }}</a>{% else %}{{ t.target }}{% endif %}{% else %}<span class="muted">No counterpart{% if t.relation or t.note %}:{% endif %}</span>{% endif %}{% if t.relation or t.note %} <span class="small muted">{{ [t.relation, t.note] | select | join("; ") }}</span>{% endif %}</div>
+{% endfor %}
+{% endmacro %}
+
+{% block main %}
+<h1>Crosswalk</h1>
+<p>How each clause and control of ISO/IEC 42001 lines up with other frameworks and laws. ISO/IEC 42001 is always the first column, and each reference in it opens that row on <a href="{{ rel }}clauses-and-controls.html">Clauses and controls</a>. {% if max_columns %}Choose up to {{ max_columns }} others{% else %}Choose which others{% endif %} to set beside it.</p>
+
+<div class="cw" data-cw-root data-store-key="{{ store_key }}" data-max="{{ max_columns }}">
+  {# The picker only chooses. What each framework is, and the full list with its filter, is
+     on the frameworks page, which shares the remembered choice. #}
+  <details class="cw-pick">
+    <summary>Frameworks shown<span class="cw-n">: <span data-cw-count>{{ crosswalks | selectattr("default") | list | length }} of {{ crosswalks | length }}</span></span></summary>
+    <div class="cw-picks">
+      {% for c in crosswalks %}
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-{{ c.id }}" value="{{ c.id }}" data-cw-pick{% if c.default %} checked{% endif %}>
+        <label for="cw-pick-{{ c.id }}">{{ c.title }}</label>
+        {% if c.kind or c.jurisdiction %}<span class="small muted">{{ [c.kind, c.jurisdiction] | select | join(", ") }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <p class="small muted"><span data-cw-message aria-live="polite">{% if max_columns %}Up to {{ max_columns }} at a time. {% endif %}Your choice is remembered in this browser.</span> <a href="{{ rel }}frameworks.html">About these frameworks</a></p>
+  </details>
+  {{ cw_restore(store_key, max_columns) }}
+
+  <p class="filter">
+    <label>Filter rows <input type="search" data-filter-for="cw-table" autocomplete="off"></label>
+    <label class="cw-only"><input type="checkbox" data-cw-only> Only rows with a mapping</label>
+    <span class="muted small" data-filter-count="cw-table"></span>
+  </p>
+
+  <div class="table-wrap" tabindex="0">
+  <table class="list cw-table" id="cw-table">
+    <thead>
+      <tr><th>ISO/IEC 42001</th>{% for c in crosswalks %}<th data-cw="{{ c.id }}">{{ c.title }}{% if c.flags %} <span class="cw-flags">{{ cw_flags(c) }}</span>{% endif %}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+    {% for g in std.groups %}
+    <tr class="cw-group" id="cw-{{ g.id | slug }}">
+      <th scope="row"><a href="{{ rel }}clauses-and-controls.html#{{ g.anchor }}">{{ g.id }}</a> {{ g.title }}</th>
+      {% for c in crosswalks %}<td data-cw="{{ c.id }}" data-label="{{ c.title }}"{% if not c.cells.get(g.id) %} class="cw-blank"{% endif %}>{{ cells(c, g.id) }}</td>{% endfor %}
+    </tr>
+    {% for r in g.rows %}
+    <tr id="cw-{{ r.ref | slug }}">
+      <td class="cw-ref"><a href="{{ rel }}clauses-and-controls.html#{{ r.anchor }}">{{ r.ref }}</a> <span class="cw-label">{{ r.label }}</span></td>
+      {% for c in crosswalks %}<td data-cw="{{ c.id }}" data-label="{{ c.title }}"{% if not c.cells.get(r.ref) %} class="cw-blank"{% endif %}>{{ cells(c, r.ref) }}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">A mapping shows where two texts deal with the same subject. It does not mean that meeting one satisfies the other. What each framework is, and who wrote its mapping, is on <a href="{{ rel }}frameworks.html">Frameworks</a>.</p>
+</div>
+{% endblock %}

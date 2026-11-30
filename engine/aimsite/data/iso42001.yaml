@@ -1,0 +1,272 @@
+# A plain-language map of an AI management system built to ISO/IEC 42001:2023.
+#
+# Everything here is written in our own words to explain what each part is for. It is
+# not the text of the standard and does not replace it: an organisation working towards
+# conformity needs its own licensed copy. Clause and control numbers are used only as
+# references.
+#
+# `steps` is the order a small organisation can sensibly work in. `refs` lists every
+# clause and Annex A control number the site recognises, with a short label, so that
+# crosswalk files and registers can be checked against it.
+
+steps:
+  - id: inventory
+    title: List the AI you use
+    refs: ["A.4"]
+    what: >
+      Write down every AI system the organisation uses or provides: what it is, who
+      supplies it, what it is used for, what data goes into it, and who owns it. Most
+      small organisations find more than they expected once they ask around.
+    produce: An AI system register with an owner against every entry.
+    needs: []
+    tip: Start with a spreadsheet. Ask every team what they have signed up to, including free tools.
+
+  - id: scope
+    title: Decide what the system covers
+    refs: ["4.1", "4.2", "4.3"]
+    what: >
+      Say what the organisation does, what it wants from AI, which role it plays (does it
+      only use other people's AI, or build AI into what it sells?), who has an interest
+      in how it uses AI, and where the boundary of the management system sits.
+    produce: A scope statement, a short note on context and a list of interested parties and what they expect.
+    needs: [inventory]
+    tip: The role decides most of what follows. An organisation that only uses third-party AI can set aside much of the development material.
+
+  - id: policy
+    title: Write the AI policy and get it approved
+    refs: ["5.1", "5.2", "A.2"]
+    what: >
+      A short policy that says how the organisation will and will not use AI, signed off
+      by whoever runs the organisation. Their approval is the evidence that leadership is
+      behind the system, so it matters more than the length of the document.
+    produce: An approved AI policy with a review date, and a record of who approved it and when.
+    needs: [scope]
+    tip: Two pages that staff will read beat twenty that they will not.
+
+  - id: roles
+    title: Name who is responsible
+    refs: ["5.3", "A.3"]
+    what: >
+      Say who is accountable for the management system, who owns each AI system, who
+      approves documents, and how anyone can raise a concern about AI use.
+    produce: A roles note with names, and a route for raising concerns.
+    needs: [policy]
+    tip: In a small organisation one person will hold several roles. Say so plainly, and say who reviews their work.
+
+  - id: impact
+    title: Assess the impact on people
+    refs: ["6.1.4", "8.4", "A.5"]
+    what: >
+      For each AI system, ask what its use could do to the people whose information it
+      handles or whose lives or work it touches, and to society more widely. This looks
+      outward at people; the risk assessment that follows looks at the organisation.
+    produce: A short impact assessment process, and a recorded assessment for each system in the register.
+    needs: [inventory, roles]
+    tip: For a low-risk internal tool an assessment can take minutes. Short is fine; missing is not.
+
+  - id: risk
+    title: Assess and treat the AI risks
+    refs: ["6.1.1", "6.1.2", "6.1.3", "8.2", "8.3"]
+    what: >
+      Decide how risk will be scored and what level is acceptable, then identify the
+      risks that come from the organisation's AI use, score them, and decide what to do
+      about each one.
+    produce: A risk method, a risk register with an owner and a treatment for every risk, and a record of who accepted what remains.
+    needs: [impact]
+    tip: If an information security risk method already exists, extend it rather than inventing a second one.
+
+  - id: soa
+    title: Produce the Statement of Applicability
+    refs: ["6.1.3"]
+    what: >
+      Go through every Annex A control and record whether it applies, why or why not,
+      and how far it is in place. It is the document an auditor asks for first.
+    produce: A Statement of Applicability covering all the controls, each with a reason and a status.
+    needs: [risk]
+    tip: A control excluded with a clear reason is acceptable. A control with no reason is a finding.
+
+  - id: objectives
+    title: Set objectives and how they will be measured
+    refs: ["6.2", "6.3", "9.1", "A.9.3"]
+    what: >
+      Pick a few things the organisation wants its AI management to achieve, say how each
+      will be measured and when, and decide how changes to the system itself will be
+      planned.
+    produce: A handful of measurable objectives with owners and dates, and somewhere to record the results.
+    needs: [policy]
+    tip: Three or four objectives that are actually measured are worth more than a long list.
+
+  - id: use
+    title: Control how AI is used day to day
+    refs: ["8.1", "A.9.2", "A.9.4", "A.6", "A.7"]
+    what: >
+      Put the rules into practice: how a new AI use is proposed and approved, what each
+      system may and may not be used for, what data it may see, and how that is checked.
+      An organisation that builds AI also needs to cover design, testing, release and the
+      data used for development.
+    produce: A decision record for each AI use case, with its conditions, and evidence that the conditions hold.
+    needs: [policy, impact]
+    tip: Record the uses that were refused as well as those approved. A refusal shows the process works.
+
+  - id: suppliers
+    title: Look at suppliers and customers
+    refs: ["A.10"]
+    what: >
+      Check what each AI supplier does with the organisation's data and what they take
+      responsibility for, and check what the organisation has promised its own customers
+      about AI.
+    produce: A supplier assessment for each AI provider, and a note of customer commitments that affect AI use.
+    needs: [inventory]
+    tip: Read the supplier's data terms for the plan actually in use. Free and business plans often differ.
+
+  - id: people
+    title: Make sure people know what to do
+    refs: ["7.1", "7.2", "7.3", "A.4.6"]
+    what: >
+      Work out what the people who use or oversee AI need to know, give them that, and
+      keep a record. Make sure the system has the time and resources it needs.
+    produce: A note of who needs what knowledge, a record of training or acknowledgement, and a statement of resources.
+    needs: [policy, roles]
+    tip: An annual read-and-acknowledge of the policy, with a record, is a sound starting point.
+
+  - id: communication
+    title: Decide who is told what
+    refs: ["7.4", "A.8"]
+    what: >
+      Plan what is communicated about AI, to whom, when and by whom: staff, customers,
+      suppliers and anyone affected. Include how outsiders can report a problem and how
+      incidents are communicated.
+    produce: A communication plan, guidance for staff on each tool, and a published way for outsiders to raise a concern.
+    needs: [roles]
+    tip: Say where staff should ask questions. An unanswered question becomes an unrecorded workaround.
+
+  - id: documents
+    title: Keep documents under control
+    refs: ["7.5"]
+    what: >
+      Give every document an owner, a status, a version and a review date, and make sure
+      people can find the current one.
+    produce: A document register and a simple rule for versions, reviews and approval.
+    needs: [roles]
+    tip: This site reads the status, owner and dates from each document's header, so the register maintains itself.
+
+  - id: events
+    title: Learn from problems
+    refs: ["10.2", "A.8.4", "A.3.3"]
+    what: >
+      When something goes wrong with AI use, or nearly does, record it, fix the cause,
+      and check the fix worked.
+    produce: An event log, and a corrective-action log showing each action through to closure.
+    needs: [roles, communication]
+    tip: Record near misses as well. They are cheaper lessons than incidents.
+
+  - id: review
+    title: Audit, review and improve
+    refs: ["9.2", "9.3", "10.1"]
+    what: >
+      Once the system has run for a while, have someone independent check it against its
+      own rules and the standard, then have leadership review the results and decide
+      what to change.
+    produce: An internal audit plan and report, and minutes of a management review with decisions and actions.
+    needs: [soa, objectives, events]
+    tip: The auditor should not audit their own work. In a small team, swap with a colleague or use someone outside.
+
+  - id: system
+    title: Tie it together
+    refs: ["4.4"]
+    what: >
+      Show how the parts work as one system: an index that lists every document against
+      the clause it serves, and a short account of how they feed each other.
+    produce: An index with a clause table, kept current.
+    needs: []
+    tip: This site's overview and its Clauses and controls page are filled from that index.
+
+# The clause headings the "Clauses and controls" page groups its rows under. The Annex A
+# areas (A.2 to A.10) are the groups for the controls and are listed among the refs below.
+groups:
+  - {id: "4", title: Context}
+  - {id: "5", title: Leadership}
+  - {id: "6", title: Planning}
+  - {id: "7", title: Support}
+  - {id: "8", title: Operation}
+  - {id: "9", title: Evaluation}
+  - {id: "10", title: Improvement}
+
+refs:
+  # Clauses 4 to 10
+  - {id: "4.1", label: Context and the organisation's AI role}
+  - {id: "4.2", label: Interested parties and what they expect}
+  - {id: "4.3", label: Scope of the management system}
+  - {id: "4.4", label: The management system as a whole}
+  - {id: "5.1", label: Leadership and commitment}
+  - {id: "5.2", label: AI policy}
+  - {id: "5.3", label: "Roles, responsibilities and authorities"}
+  - {id: "6.1", label: Planning for risks and opportunities}
+  - {id: "6.1.1", label: Risk planning in general}
+  - {id: "6.1.2", label: AI risk assessment}
+  - {id: "6.1.3", label: AI risk treatment and the Statement of Applicability}
+  - {id: "6.1.4", label: AI system impact assessment}
+  - {id: "6.2", label: AI objectives and plans to reach them}
+  - {id: "6.3", label: Planning changes to the system}
+  - {id: "7.1", label: Resources}
+  - {id: "7.2", label: Competence}
+  - {id: "7.3", label: Awareness}
+  - {id: "7.4", label: Communication}
+  - {id: "7.5", label: Documented information}
+  - {id: "8.1", label: Operational planning and control}
+  - {id: "8.2", label: Carrying out AI risk assessments}
+  - {id: "8.3", label: Carrying out AI risk treatment}
+  - {id: "8.4", label: Carrying out impact assessments}
+  - {id: "9.1", label: Monitoring and measurement}
+  - {id: "9.2", label: Internal audit}
+  - {id: "9.3", label: Management review}
+  - {id: "10.1", label: Continual improvement}
+  - {id: "10.2", label: Nonconformity and corrective action}
+  # Annex A control areas and controls
+  - {id: "A.2", label: Policies for AI}
+  - {id: "A.2.2", label: An AI policy exists}
+  - {id: "A.2.3", label: The AI policy fits with other policies}
+  - {id: "A.2.4", label: The AI policy is reviewed}
+  - {id: "A.3", label: Internal organisation}
+  - {id: "A.3.2", label: AI roles and responsibilities are assigned}
+  - {id: "A.3.3", label: People can report concerns}
+  - {id: "A.4", label: Resources for AI systems}
+  - {id: "A.4.2", label: Resources are documented}
+  - {id: "A.4.3", label: Data resources}
+  - {id: "A.4.4", label: Tooling resources}
+  - {id: "A.4.5", label: System and computing resources}
+  - {id: "A.4.6", label: Human resources}
+  - {id: "A.5", label: Assessing the impacts of AI systems}
+  - {id: "A.5.2", label: An impact assessment process exists}
+  - {id: "A.5.3", label: Impact assessments are documented}
+  - {id: "A.5.4", label: Impact on individuals and groups is assessed}
+  - {id: "A.5.5", label: Impact on society is assessed}
+  - {id: "A.6", label: AI system life cycle}
+  - {id: "A.6.1.2", label: Objectives for responsible development}
+  - {id: "A.6.1.3", label: Processes for responsible design and development}
+  - {id: "A.6.2.2", label: Requirements and specification}
+  - {id: "A.6.2.3", label: Design and development are documented}
+  - {id: "A.6.2.4", label: Verification and validation}
+  - {id: "A.6.2.5", label: Deployment}
+  - {id: "A.6.2.6", label: Operation and monitoring}
+  - {id: "A.6.2.7", label: Technical documentation}
+  - {id: "A.6.2.8", label: Event logs are recorded}
+  - {id: "A.7", label: Data for AI systems}
+  - {id: "A.7.2", label: Data for development and enhancement}
+  - {id: "A.7.3", label: How data is acquired}
+  - {id: "A.7.4", label: Data quality}
+  - {id: "A.7.5", label: Data provenance}
+  - {id: "A.7.6", label: Data preparation}
+  - {id: "A.8", label: Information for interested parties}
+  - {id: "A.8.2", label: Documentation and information for users}
+  - {id: "A.8.3", label: External reporting of problems}
+  - {id: "A.8.4", label: Communicating incidents}
+  - {id: "A.8.5", label: Information owed to interested parties}
+  - {id: "A.9", label: Use of AI systems}
+  - {id: "A.9.2", label: Processes for responsible use}
+  - {id: "A.9.3", label: Objectives for responsible use}
+  - {id: "A.9.4", label: Intended use}
+  - {id: "A.10", label: Third-party and customer relationships}
+  - {id: "A.10.2", label: Responsibilities are allocated}
+  - {id: "A.10.3", label: Suppliers}
+  - {id: "A.10.4", label: Customers}

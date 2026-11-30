@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document control: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="document" data-doc-id="document-control">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li class="current">
+        <a href="../groups/management-system.html">Management system</a>
+        <ul class="side-entries">
+          <li><a href="../docs/aims-index.html">AIMS index</a></li>
+          <li><a href="../docs/scope.html">Scope</a></li>
+          <li><a href="../docs/context-and-interested-parties.html">Context and interested parties</a></li>
+          <li><a href="../docs/roles-and-responsibilities.html">Roles and responsibilities</a></li>
+          <li><a href="../docs/risk-method.html">AI risk method</a></li>
+          <li><a href="../docs/statement-of-applicability.html">Statement of Applicability</a></li>
+          <li><a href="../docs/objectives.html">Objectives and measures</a></li>
+          <li><a href="../docs/competence-and-awareness.html">Competence and awareness</a></li>
+          <li><a href="../docs/communication-plan.html">Communication plan</a></li>
+          <li><a href="../docs/document-control.html" aria-current="page">Document control</a></li>
+          <li><a href="../docs/operational-control.html">Operational control</a></li>
+          <li><a href="../docs/supplier-and-customer-management.html">Suppliers and customers</a></li>
+          <li><a href="../docs/internal-audit-programme.html">Internal audit programme</a></li>
+          <li><a href="../docs/management-review.html">Management review</a></li>
+          <li><a href="../docs/nonconformity-and-corrective-action.html">Nonconformity and corrective action</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../groups/management-system.html">Management system</a> <span aria-hidden="true">&rsaquo;</span> Document control</nav>
+<h1 class="doc-title">Document control</h1>
+
+<dl class="hdr">
+  <div><dt>Status</dt><dd><span class="chip chip-amber">Draft</span></dd></div>
+  <div><dt>Review</dt><dd><span class="chip chip-amber">Author-reviewed</span></dd></div>
+  <div><dt>Owner</dt><dd>Sam Carter</dd></div>
+  <div><dt>Last edited</dt><dd>20 November 2026</dd></div>
+  <div><dt>Next review</dt><dd>31 May 2027</dd></div>
+  <div class="extra"><dt>Version</dt><dd>0.1</dd></div>
+  <div class="extra"><dt>Addresses</dt><dd>ISO/IEC 42001:2023 clause 7.5</dd></div>
+</dl>
+
+<div class="actions">
+  <a href="../../content/aims/document-control.md">Open the source file <span class="ext" aria-hidden="true">&#8599;</span></a>
+  <button type="button" data-copy-link>Copy link</button>
+  <button type="button" data-print>Print</button>
+  <a class="button" data-edit href="../edit.html?doc=document-control" hidden>Edit</a>
+  <button type="button" aria-expanded="false" aria-controls="ai-panel" data-ask-ai hidden>Ask an AI</button>
+</div>
+<section class="ai-panel" id="ai-panel" data-ai-panel data-slot="&lt;what should change&gt;" data-date-slot="&lt;today&#39;s date&gt;" hidden>
+  <label>What should change? <textarea data-ai-change rows="3"></textarea></label>
+  <pre data-ai-prompt>Please edit one document in this folder.
+
+File: content/aims/document-control.md  (Document control)
+Change wanted: &lt;what should change&gt;
+
+Rules:
+- Change only this file unless I ask for more.
+- Keep the table directly under the title. If you change the text below it, set its
+  &#34;Last edited&#34; row to today&#39;s date, written like &lt;today&#39;s date&gt;.
+- When you have finished, rebuild the site: python engine/build.py
+- Tell me what you changed.
+</pre>
+  <p><button type="button" data-ai-copy>Copy the instruction</button> <span data-ai-status class="muted"></span></p>
+</section>
+
+
+
+<article class="prose">
+<blockquote>
+<p><strong>Adapting this document.</strong> Set the retention periods in section 6 to match your legal and contractual duties, and say where your documents really live. Keep the header rows and their allowed values exactly as written, because the site reads them.</p>
+</blockquote>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>This is how Example Co writes, approves, stores and keeps the documents and records of its AIMS, so that people work from the current version and old versions can still be found.</p>
+<h2 id="2-the-standard-header">2. The standard header</h2>
+<p>Every AIMS document starts with its title and then a table with these rows.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>What it means</th>
+<th>Allowed values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status</strong></td>
+<td>Where the document is in its life</td>
+<td><code>Draft</code> (being written, not yet a rule), <code>In use</code> (approved and in force), <code>Superseded</code> (replaced, kept for the record), <code>Not approved</code> (proposed and turned down, kept for the record)</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>Who has checked this version</td>
+<td><code>Author-reviewed</code> (only the writer has checked it), <code>Independently reviewed</code> (checked by someone other than the writer, normally Jo Patel), or <code>Approved by</code> followed by the approver's name and the date</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>The person who keeps the document correct</td>
+<td>A name</td>
+</tr>
+<tr>
+<td><strong>Last edited</strong></td>
+<td>The date of the most recent change</td>
+<td>A date written as day, month, year</td>
+</tr>
+<tr>
+<td><strong>Next review</strong></td>
+<td>When the document must next be looked at. The site marks it as due soon, then overdue</td>
+<td>A date. Policy, management system and process documents carry this row, set to the next management review unless the document sets its own; records and decision records do not need it</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>The version number</td>
+<td>See section 3</td>
+</tr>
+<tr>
+<td><strong>Addresses</strong></td>
+<td>The clauses and controls of the standard the document helps to meet</td>
+<td>Clause and control numbers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each document ends with a revision history table showing version, date and what changed.</p>
+<h2 id="3-versions">3. Versions</h2>
+<ul>
+<li>Drafts are numbered 0.1, 0.2 and so on.</li>
+<li>The first approved version is 1.0.</li>
+<li>A small change that does not alter what people must do, such as a correction or clarification, raises the second number: 1.1, 1.2.</li>
+<li>A change to what people must do, or to who is responsible, raises the first number: 2.0.</li>
+</ul>
+<p>Every change gets a line in the revision history. When a new version is approved, the old one is marked Superseded and kept.</p>
+<h2 id="4-review-and-approval">4. Review and approval</h2>
+<ol>
+<li>The owner writes or edits the document. Its Review row reads Author-reviewed.</li>
+<li>Jo Patel checks it for accuracy, clarity and fit with the rest of the AIMS. The row then reads Independently reviewed.</li>
+<li>The approver named in <a href="../docs/roles-and-responsibilities.html">roles and responsibilities</a> approves it. The row records their name and the date, and Status changes to In use.</li>
+</ol>
+<p>A document is a rule only when its Status is In use. Every document is reviewed at least once a year, before the <a href="../docs/management-review.html">management review</a>, and whenever the activity it describes changes. A review that changes nothing is still noted in the revision history.</p>
+<h2 id="5-where-documents-live">5. Where documents live</h2>
+<p>AIMS documents are text files kept in the shared drive. The site that presents the AIMS reads the header rows of every document and lists them all on its Documents page, which serves as our document register. Nobody needs to keep a separate list.</p>
+<p>All staff can read the documents. Only Sam Carter and Jo Patel can change them. The storage keeps earlier versions and is backed up. Printed or downloaded copies are not controlled.</p>
+<p>Documents from outside that we rely on, such as supplier terms and assurance reports, are saved with the date they were obtained and noted in the supplier register.</p>
+<h2 id="6-records-and-retention">6. Records and retention</h2>
+<p>Records are evidence of what was done, such as decision records, impact assessments, the AI event log and audit reports. Once complete they are not edited. A correction is added as a new dated entry.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kind of record</th>
+<th>Kept for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Superseded versions of documents</td>
+<td>Three years after being replaced</td>
+</tr>
+<tr>
+<td>Decision records, impact assessments and risk assessments</td>
+<td>The life of the AI system, plus three years</td>
+</tr>
+<tr>
+<td>AI event log and corrective action log entries</td>
+<td>Three years after the entry is closed</td>
+</tr>
+<tr>
+<td>Audit reports and management review minutes</td>
+<td>At least three years</td>
+</tr>
+<tr>
+<td>Staff acknowledgements and competence records</td>
+<td>While the person works for us, plus one year</td>
+</tr>
+</tbody>
+</table></div>
+<p>Records containing personal data are kept no longer than these periods. At the end of the period Sam Carter deletes them, unless a legal claim or contract requires longer.</p>
+<h2 id="revision-history">Revision history</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>20 November 2026</td>
+<td>Exemplar text from the starter pack</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+<aside class="rail" aria-label="About this document">
+  <h2>On this page</h2>
+  <ul data-toc>
+    <li class="level-2"><a href="#1-purpose">1. Purpose</a></li>
+    <li class="level-2"><a href="#2-the-standard-header">2. The standard header</a></li>
+    <li class="level-2"><a href="#3-versions">3. Versions</a></li>
+    <li class="level-2"><a href="#4-review-and-approval">4. Review and approval</a></li>
+    <li class="level-2"><a href="#5-where-documents-live">5. Where documents live</a></li>
+    <li class="level-2"><a href="#6-records-and-retention">6. Records and retention</a></li>
+    <li class="level-2"><a href="#revision-history">Revision history</a></li>
+  </ul>
+  <h2>Satisfies</h2>
+  <ul>
+    <li><a href="../clauses-and-controls.html#ref-7-5">7.5</a> <span class="muted">Control documents and records</span></li>
+  </ul>
+  <h2>Cited by</h2>
+  <ul>
+    <li><a href="../docs/competence-and-awareness.html">Competence and awareness</a></li>
+    <li><a href="../docs/aims-index.html">Example Co AI Management System: Index</a></li>
+    <li><a href="../docs/operational-control.html">Operational control</a></li>
+  </ul>
+  <h2>Kept in</h2>
+  <p>This folder, <code>content/aims</code></p>
+</aside>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

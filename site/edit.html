@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit a document: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="edit" data-wide>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="guide.html">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<section class="editor" data-editor>
+  <p class="editor-start" data-editor-start>To edit, open this site from its start icon. See <a href="editing.html">Editing this site</a>.</p>
+
+  <div class="editor-body" data-editor-body hidden>
+    <h1 class="editor-heading">Editing: <span data-editor-title></span></h1>
+    <p class="editor-path muted" data-editor-path></p>
+    <p class="editor-note" data-editor-message role="status" hidden></p>
+
+    <form class="editor-form" data-editor-form autocomplete="off">
+      <div class="editor-row">
+        <label>Title <input type="text" data-field="title">
+          <span class="muted">The heading inside the document. The name in the site's lists is set in the settings file.</span></label>
+        <label>Status <select data-field="status"></select></label>
+        <label>Owner <input type="text" data-field="owner"></label>
+        <label>Next review <input type="text" data-field="next-review"></label>
+      </div>
+      <div class="editor-row">
+        <label>Review <select data-field="review-kind"></select></label>
+        <label data-review-date-label>Approved on <input type="text" data-field="review-date"></label>
+        <label data-review-note-label>Review note <input type="text" data-field="review-note"></label>
+        <label data-review-whole-label>Review, as written <input type="text" data-field="review-whole"></label>
+      </div>
+      <p class="editor-last muted" data-last-edited-note></p>
+      <div class="editor-row" data-extra-rows></div>
+      <p class="editor-whole"><button type="button" data-whole-file>Edit the whole file as text</button>
+        <span class="muted">This shows the header table too, and hides the form. Only Cancel takes you back. Last edited and the approval choice still apply.</span></p>
+    </form>
+
+    <p class="editor-note" data-editor-mixed hidden>This file mixes Windows and Unix line endings. Saving a change will make them all the same.</p>
+
+    <div class="editor-panes">
+      <label class="editor-text">Text, as markdown
+        <textarea data-editor-text spellcheck="true" rows="26" wrap="soft"></textarea>
+      </label>
+      <div class="editor-view">
+        <h2 class="editor-view-heading">Preview</h2>
+        <article class="prose" data-editor-preview aria-label="Preview of the document"></article>
+      </div>
+    </div>
+
+    <ul class="editor-warnings" data-editor-warnings aria-label="Things to fix"></ul>
+
+    <fieldset class="editor-approved" data-approved-choice hidden>
+      <legend>This document is approved</legend>
+      <p>The approval covered the text as it was. Choose one before saving.</p>
+      <label><input type="radio" name="approved" value="keep"> Keep the approval line (a correction that changes no meaning)</label>
+      <label><input type="radio" name="approved" value="author"> Set Review to Author-reviewed</label>
+    </fieldset>
+
+    <div class="editor-clash" data-editor-clash hidden>
+      <p><button type="button" data-clash-copy>Copy my text</button> <button type="button" data-clash-load>Load the new version</button></p>
+    </div>
+    <div class="editor-old" data-editor-old hidden>
+      <label>Text you set aside, kept here until you discard it, so you can copy it back in
+        <textarea data-editor-old-text rows="8" readonly></textarea></label>
+      <p><button type="button" data-editor-old-drop>Discard</button></p>
+    </div>
+
+    <p class="editor-actions"><button type="button" data-save>Save</button> <button type="button" data-cancel>Cancel</button>
+      <span class="muted" data-editor-status role="status"></span></p>
+  </div>
+</section>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/site.js?v=f0ca3185"></script>
+<script src="assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_table %}
+{% block title %}Document register: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>{{ site_name }}: handover copy</h1>
+<p>This is a self-contained copy of the management system site as it stood on {{ built_on | date_words }}. Every page and listed attachment is inside this folder; nothing links back to the organisation's own systems. Start from the <a href="{{ rel }}index.html">overview</a> or <a href="{{ rel }}clauses-and-controls.html">the clauses and controls</a>.</p>
+<h2>Document register</h2>
+{% for s in sections %}
+<h3>{{ s.name }}</h3>
+{{ doc_table(s.rows, rel, review_names) }}
+{% endfor %}
+{% endblock %}
+{% block foot %}Built {{ built_on | date_words }}. {{ super() }}{% endblock %}

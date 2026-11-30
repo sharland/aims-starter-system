@@ -1,0 +1,40 @@
+site:
+  name: Example AIMS
+  theme: plain
+  company_line: "**Example Company Ltd**"
+  approver:
+    name: Sam Reviewer
+    queue_heading: waiting for sam
+  lives:
+    wiki: the wiki
+  tickets: [TASK]
+  codes:
+    pattern: '\bAI-\d{2}\b'
+    tool_words: [Chatbot, Transcriber]
+  inventory:
+    url: "https://inventory.example.org/"
+
+groups:
+  - Management system
+  - Records and evidence
+  - Reference texts
+
+elsewhere:
+  - [AI inventory, "https://inventory.example.org/"]
+
+exclude:
+  - company/reference/iso-42001
+
+entries:
+  - id: aims-index
+    title: AIMS index
+    group: Management system
+    source: company/aims/README.md
+  - id: a
+    title: Document A
+    group: Management system
+    source: company/aims/a.md
+  - id: b
+    title: Document B
+    group: Records and evidence
+    source: company/records/b.md

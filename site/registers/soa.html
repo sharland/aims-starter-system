@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement of Applicability: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="registers">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html" aria-current="page">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="../groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html" aria-current="page">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> Statement of Applicability</nav>
+<h1>Statement of Applicability</h1>
+<p>Every Annex A control, whether it applies and why, and how far it is in place. Approval and version are recorded in the Statement of Applicability document.</p><p class="muted">Read from <a href="../../data/soa.csv">data/soa.csv</a>. To change a row, change it there and rebuild.</p>
+<p class="counts"><span class="count"><span class="chip chip-amber">Partly implemented</span> 26</span><span class="count"><span class="chip chip-red">Not implemented</span> 3</span><span class="count"><span class="chip chip-grey">Not applicable</span> 9</span><span class="count muted">38 rows</span></p>
+<p class="filter"><label>Filter rows <input type="search" data-filter-for="reg-soa" autocomplete="off"></label> <span class="muted small" data-filter-count="reg-soa"></span></p>
+<div class="table-wrap" tabindex="0">
+<table class="list register" id="reg-soa" data-sortable>
+  <thead><tr><th><button type="button" class="sort">Control</button></th><th><button type="button" class="sort">What it asks for</button></th><th><button type="button" class="sort">Applicable</button></th><th><button type="button" class="sort">Justification</button></th><th><button type="button" class="sort">Implementation status</button></th><th><button type="button" class="sort">Evidence</button></th></tr></thead>
+  <tbody>
+  <tr id="a-2-2">
+    <td>A.2.2</td>
+    <td>A written policy on AI</td>
+    <td>Yes</td>
+    <td>Everyone who uses AI at work needs one set of rules to follow.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/ai-policy.html">ai-policy.md</a></td>
+  </tr>
+  <tr id="a-2-3">
+    <td>A.2.3</td>
+    <td>AI policy fits other policies</td>
+    <td>Yes</td>
+    <td>AI use touches our information security, data protection and personnel rules, so they must agree.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/ai-policy.html">ai-policy.md</a></td>
+  </tr>
+  <tr id="a-2-4">
+    <td>A.2.4</td>
+    <td>AI policy reviewed on schedule</td>
+    <td>Yes</td>
+    <td>The policy has to keep up with new tools, new uses and new law.</td>
+    <td><span class="chip chip-red">Not implemented</span></td>
+    <td><a href="../docs/management-review.html">management-review.md</a></td>
+  </tr>
+  <tr id="a-3-2">
+    <td>A.3.2</td>
+    <td>Named people for AI responsibilities</td>
+    <td>Yes</td>
+    <td>In a small team it must be clear who decides, who checks and who runs the AIMS.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/roles-and-responsibilities.html">roles-and-responsibilities.md</a></td>
+  </tr>
+  <tr id="a-3-3">
+    <td>A.3.3</td>
+    <td>A way to raise concerns</td>
+    <td>Yes</td>
+    <td>Staff and outsiders need a safe route to report worries about our use of AI.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/roles-and-responsibilities.html">roles-and-responsibilities.md</a></td>
+  </tr>
+  <tr id="a-4-2">
+    <td>A.4.2</td>
+    <td>List what AI use depends on</td>
+    <td>Yes</td>
+    <td>We need to know which tools, data and people each AI use relies on.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the AI system register</td>
+  </tr>
+  <tr id="a-4-3">
+    <td>A.4.3</td>
+    <td>Record the data AI uses</td>
+    <td>Yes</td>
+    <td>What goes into each tool decides most of the risk.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the AI system register</td>
+  </tr>
+  <tr id="a-4-4">
+    <td>A.4.4</td>
+    <td>Record the AI tools used</td>
+    <td>Yes</td>
+    <td>Tools that are not listed cannot be assessed or controlled.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the AI system register</td>
+  </tr>
+  <tr id="a-4-5">
+    <td>A.4.5</td>
+    <td>Record where AI runs</td>
+    <td>Yes</td>
+    <td>All our AI runs on suppliers' services, and we need to know where data is processed.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the supplier register</td>
+  </tr>
+  <tr id="a-4-6">
+    <td>A.4.6</td>
+    <td>Record the people and skills needed</td>
+    <td>Yes</td>
+    <td>Safe use depends on staff who know the rules and the limits of the tools.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/competence-and-awareness.html">competence-and-awareness.md</a></td>
+  </tr>
+  <tr id="a-5-2">
+    <td>A.5.2</td>
+    <td>A process for assessing impact</td>
+    <td>Yes</td>
+    <td>Each use of AI is assessed for its effect on people before it starts.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/impact-assessment-process.html">ai-impact-assessment-process.md</a></td>
+  </tr>
+  <tr id="a-5-3">
+    <td>A.5.3</td>
+    <td>Keep impact assessment records</td>
+    <td>Yes</td>
+    <td>A written record lets us show and revisit the reasoning.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/impact-assessment-record.html">ai-impact-assessment-record.md</a></td>
+  </tr>
+  <tr id="a-5-4">
+    <td>A.5.4</td>
+    <td>Assess effects on people and groups</td>
+    <td>Yes</td>
+    <td>Our tools process information about staff and could affect customers and applicants.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/impact-assessment-process.html">ai-impact-assessment-process.md</a></td>
+  </tr>
+  <tr id="a-5-5">
+    <td>A.5.5</td>
+    <td>Assess effects on wider society</td>
+    <td>Yes</td>
+    <td>Proposed uses are tested against high-risk areas such as employment decisions.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/impact-assessment-process.html">ai-impact-assessment-process.md</a></td>
+  </tr>
+  <tr id="a-6-1-2">
+    <td>A.6.1.2</td>
+    <td>Goals for building AI responsibly</td>
+    <td>No</td>
+    <td>We do not design or develop AI systems. We only use tools supplied by others.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-1-3">
+    <td>A.6.1.3</td>
+    <td>Processes for designing and building AI</td>
+    <td>No</td>
+    <td>We do not design or develop AI systems. We only use tools supplied by others.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-2">
+    <td>A.6.2.2</td>
+    <td>Written requirements for new AI</td>
+    <td>No</td>
+    <td>We do not specify or build AI systems. What we need from a tool is set out in its decision record.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-3">
+    <td>A.6.2.3</td>
+    <td>Design and build documentation kept</td>
+    <td>No</td>
+    <td>We do not design or build AI systems, so there is no design to document.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-4">
+    <td>A.6.2.4</td>
+    <td>Testing AI before release</td>
+    <td>No</td>
+    <td>We do not release AI systems. Suppliers test their own products and we check their output in use.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-5">
+    <td>A.6.2.5</td>
+    <td>A plan for deploying AI</td>
+    <td>No</td>
+    <td>We do not deploy AI systems of our own. Adopting a supplier's tool is controlled by the decision record.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-6">
+    <td>A.6.2.6</td>
+    <td>Running and monitoring an AI system</td>
+    <td>No</td>
+    <td>Suppliers operate and monitor the systems. Our own use of them is controlled under A.9.2 to A.9.4.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-7">
+    <td>A.6.2.7</td>
+    <td>Technical documentation for AI built</td>
+    <td>No</td>
+    <td>We do not build AI systems. We rely on the documentation our suppliers publish.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-6-2-8">
+    <td>A.6.2.8</td>
+    <td>Keep logs of AI events</td>
+    <td>Yes</td>
+    <td>We keep our own event log and the usage records our tools make available.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/ai-event-log.html">ai-event-log.md</a></td>
+  </tr>
+  <tr id="a-7-2">
+    <td>A.7.2</td>
+    <td>Manage data used to build AI</td>
+    <td>No</td>
+    <td>We do not train, tune or improve AI models with data.</td>
+    <td><span class="chip chip-grey">Not applicable</span></td>
+    <td><a href="../docs/scope.html">scope.md</a></td>
+  </tr>
+  <tr id="a-7-3">
+    <td>A.7.3</td>
+    <td>Know how data is obtained</td>
+    <td>Yes</td>
+    <td>Data we put into a tool must be ours to use for that purpose.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/operational-control.html">operational-control.md</a></td>
+  </tr>
+  <tr id="a-7-4">
+    <td>A.7.4</td>
+    <td>Check data is good enough</td>
+    <td>Yes</td>
+    <td>Poor or out-of-date input gives poor output, so staff check what they feed a tool.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/operational-control.html">operational-control.md</a></td>
+  </tr>
+  <tr id="a-7-5">
+    <td>A.7.5</td>
+    <td>Know where data came from</td>
+    <td>Yes</td>
+    <td>We record the source of the data each tool is given.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the AI system register</td>
+  </tr>
+  <tr id="a-7-6">
+    <td>A.7.6</td>
+    <td>Prepare data before it is used</td>
+    <td>Yes</td>
+    <td>Personal and confidential details are removed before text goes into a tool.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/operational-control.html">operational-control.md</a></td>
+  </tr>
+  <tr id="a-8-2">
+    <td>A.8.2</td>
+    <td>Give users the information they need</td>
+    <td>Yes</td>
+    <td>Staff need to know what each tool is for, its limits and its conditions of use.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/competence-and-awareness.html">competence-and-awareness.md</a></td>
+  </tr>
+  <tr id="a-8-3">
+    <td>A.8.3</td>
+    <td>Let outsiders report problems</td>
+    <td>Yes</td>
+    <td>Customers and others must be able to tell us when our use of AI affects them.</td>
+    <td><span class="chip chip-red">Not implemented</span></td>
+    <td><a href="../docs/communication-plan.html">communication-plan.md</a></td>
+  </tr>
+  <tr id="a-8-4">
+    <td>A.8.4</td>
+    <td>Tell people about AI incidents</td>
+    <td>Yes</td>
+    <td>Customers and staff affected by an AI event must be told promptly.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/nonconformity-and-corrective-action.html">nonconformity-and-corrective-action.md</a></td>
+  </tr>
+  <tr id="a-8-5">
+    <td>A.8.5</td>
+    <td>Meet duties to inform others</td>
+    <td>Yes</td>
+    <td>Contracts and law may require us to tell customers or regulators how we use AI.</td>
+    <td><span class="chip chip-red">Not implemented</span></td>
+    <td><a href="../docs/communication-plan.html">communication-plan.md</a></td>
+  </tr>
+  <tr id="a-9-2">
+    <td>A.9.2</td>
+    <td>Processes for using AI responsibly</td>
+    <td>Yes</td>
+    <td>Every use of AI is proposed, assessed, decided and reviewed in the same way.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/operational-control.html">operational-control.md</a></td>
+  </tr>
+  <tr id="a-9-3">
+    <td>A.9.3</td>
+    <td>Goals for using AI responsibly</td>
+    <td>Yes</td>
+    <td>Our objectives say what responsible use means for us and how we measure it.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/objectives.html">objectives.md</a></td>
+  </tr>
+  <tr id="a-9-4">
+    <td>A.9.4</td>
+    <td>Use AI only as intended</td>
+    <td>Yes</td>
+    <td>Each tool is used within its supplier's terms and its own conditions of use.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/decision-record-template.html">ai-use-case-decision-record-template.md</a></td>
+  </tr>
+  <tr id="a-10-2">
+    <td>A.10.2</td>
+    <td>Agree who is responsible for what</td>
+    <td>Yes</td>
+    <td>Responsibility is shared between our suppliers, ourselves and our customers and must be clear.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/supplier-and-customer-management.html">supplier-and-customer-management.md</a></td>
+  </tr>
+  <tr id="a-10-3">
+    <td>A.10.3</td>
+    <td>Check and manage AI suppliers</td>
+    <td>Yes</td>
+    <td>All our AI comes from suppliers, so their terms and conduct decide much of our risk.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td>the supplier register</td>
+  </tr>
+  <tr id="a-10-4">
+    <td>A.10.4</td>
+    <td>Keep AI promises to customers</td>
+    <td>Yes</td>
+    <td>We have made commitments to customers about how AI is used in their work.</td>
+    <td><span class="chip chip-amber">Partly implemented</span></td>
+    <td><a href="../docs/supplier-and-customer-management.html">supplier-and-customer-management.md</a></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

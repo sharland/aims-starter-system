@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ reference_group }}: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>{{ reference_group }}</h1>
+<p class="muted">The standards and legal texts the management system quotes from. Official legal texts are rendered with their attribution; licensed standards are named only.</p>
+{% for f in folders %}
+<section id="{{ f.entry.id }}">
+  <h2>{{ f.entry.title }}</h2>
+  {% if not f.entry.source %}
+  <p class="note">{{ licensed_line }}.{% if lives_names[f.entry.id] %} Held on {{ lives_names[f.entry.id] }}.{% endif %}</p>
+  {% else %}
+  {% if f.entry.attribution %}<p class="attribution">{{ f.entry.attribution }}</p>{% endif %}
+  {% if f.readme_html %}<div class="prose">{{ f.readme_html | safe }}</div>{% endif %}
+  {% if f.files %}
+  <ul>
+    {% for e in f.files %}
+    <li><a href="{{ rel }}docs/{{ e.id }}.html">{{ e.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">No markdown files in this folder.</p>{% endif %}
+  {% endif %}
+</section>
+{% else %}
+<p class="muted">No reference texts are listed. To add one, put its markdown files in a folder and add an entry for the folder with <code>scan: true</code> and an <code>attribution</code> line.</p>
+{% endfor %}
+{% endblock %}

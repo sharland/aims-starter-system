@@ -1,0 +1,277 @@
+# Settings for your AI management system site.
+#
+# Start with the "organisation" block: put your own names in and rebuild. Those values
+# replace every {{org.something}} written in the documents and data files, so the
+# exemplar text reads as yours from the first build.
+#
+# Paths in this file are relative to this folder and use forward slashes.
+
+organisation:
+  name: Example Company Ltd                 # the legal name
+  short_name: Example Co                    # the everyday name
+  activity: provides bookkeeping software to small businesses    # completes a sentence that starts with short_name
+  top_management: Morgan Lee                # the person who runs the organisation
+  top_management_role: Managing Director
+  aims_owner: Sam Carter                    # the person who runs the AI management system
+  aims_owner_role: Operations Lead
+  reviewer: Jo Patel                        # independently reviews the owner's work
+  security_lead: Jo Patel                   # responsible for information security
+  concerns_email: ai-concerns@example.com   # where anyone can raise a concern about AI use
+  staff_channel: the staff AI channel       # reads after "in": "announced in the staff AI channel"
+  document_store: the shared drive          # where the documents are kept
+
+site:
+  name: "{{org.short_name}} AIMS"
+  lang: en-GB
+  theme: plain                              # a folder under engine/themes/
+  placeholders: true                        # fill {{org.something}} in documents and data
+  # Who signs things off. The sign-off queue is the section of the open items file whose
+  # heading starts with queue_heading.
+  approver:
+    name: "{{org.top_management}}"
+    queue_heading: waiting for sign-off
+  inventory:
+    label: AI system register
+    # url: "https://register.example.com/"   # set this if your register's master copy lives in another system
+  # relative: links to source files work wherever this folder sits.
+  # none: no links to source files (use this if you publish only the site/ folder).
+  source_links: relative
+  review_due_days: 30                       # a review is "due soon" this many days before its Next review date
+
+  # Optional. Uncomment what applies to you.
+  # lives:                                  # other places a document's master copy can live
+  #   intranet: the intranet
+  # tickets: [TASK]                         # work-tracker prefixes; references like TASK-12 are kept off the site
+  # codes:                                  # require a tool name beside every register code, once per page
+  #   pattern: '\bAI-\d{2}\b'
+  #   tool_words: [assistant, transcription, completion]
+
+paths:
+  root: .
+  content: content
+  data: data
+  out: site
+  state: .build
+  handover: handover
+
+sources:
+  index: content/aims/README.md
+  open_items: content/records/aims-open-items.md
+
+# Switch a page off by setting it to false.
+features:
+  guide: true       # the "Where to start" page
+  owners: true      # documents grouped by owner
+  health: true      # the list of things the build found to fix
+
+# Buttons on the Site maintenance page (the link at the foot of every page) and, for the
+# editor, on each document page. They work only when the site is opened through serve.cmd,
+# serve.sh or the start-site files, and only on this computer.
+actions:
+  rebuild: true     # build the site again after you change a file
+  reset: true       # remove the example material and leave empty templates (see below)
+  edit: true        # edit a document in the browser and save it (see "Editing" in the README)
+
+# The document editor: who is named as the editor on the Editing this site page, the command that
+# builds the site again, and house rules given to the AI with every edit request.
+edit:
+  editor: "{{org.aims_owner}}"
+  build_command: "python engine/build.py"
+  ai_rules: []
+
+# The reset to empty templates. It deletes the documents and register rows marked as
+# examples, takes out the marked passages, and, with "organisation: true", sets each
+# value in the organisation block to the prompt below. A copy of every file it changes is
+# kept in reset-backups/ first. You can also run it with: build.cmd --reset
+reset:
+  organisation: true
+  prompts:
+    name: "[Your company's legal name]"
+    short_name: "[Your company]"
+    activity: "[what your organisation does]"
+    top_management: "[The person who runs the organisation]"
+    top_management_role: "[their job title]"
+    aims_owner: "[The person who runs the AI management system]"
+    aims_owner_role: "[their job title]"
+    reviewer: "[The person who reviews the AIMS owner's work]"
+    security_lead: "[The person responsible for information security]"
+    concerns_email: "[address for concerns about AI]"
+    staff_channel: "[the place where staff announcements are posted]"
+    document_store: "[the place where your documents are kept]"
+
+# Registers: tables kept as data files in data/ (open them in any spreadsheet program,
+# save as CSV). Each becomes a page. "required" columns are flagged when left empty.
+registers:
+  - id: systems
+    title: AI system register
+    kind: systems
+    file: inventory.csv
+    example: rows
+    required: [Owner, Impact assessment]
+    intro: Every AI system the organisation uses or has considered, with its owner and where its assessment and decision stand.
+  - id: soa
+    title: Statement of Applicability
+    kind: soa
+    file: soa.csv
+    example: {keep: [Control, What it asks for]}
+    status_column: Implementation status
+    required: [Justification]
+    intro: Every Annex A control, whether it applies and why, and how far it is in place. Approval and version are recorded in the Statement of Applicability document.
+  - id: risks
+    title: Risk register
+    kind: risks
+    file: risks.csv
+    example: rows
+    required: [Owner, Treatment]
+    intro: The AI risks identified, how each is scored and treated, and who owns it. The method is in the risk method document.
+  - id: actions
+    title: Corrective action log
+    kind: actions
+    file: actions.csv
+    example: rows
+    required: [Owner, Due]
+  - id: suppliers
+    title: Supplier register
+    kind: table
+    file: suppliers.csv
+    example: rows
+    required: [Owner]
+
+# Crosswalks: how ISO/IEC 42001 lines up with other frameworks and laws, on the Crosswalk
+# page. "library" switches on mappings that ship with the site. Any file you put in
+# data/crosswalks/ is added to the list with no entry here (see the README in that folder),
+# and a file of your own with the same id as a library entry replaces it.
+# "default" is what a reader sees before choosing for themselves; "max_columns" is how
+# many can be set beside ISO/IEC 42001 at once (0 means no limit).
+crosswalks:
+  library: [eu-ai-act, nist-ai-rmf, iso-27001, en-18286, ico-ai-guidance]
+  default: [eu-ai-act, nist-ai-rmf, iso-27001]
+  max_columns: 0
+
+groups:
+  - Policy
+  - Management system
+  - Processes
+  - Decision records
+  - Records and evidence
+  - Reference texts
+
+# Links shown in the sidebar under "Elsewhere", as [label, url] pairs.
+elsewhere: []
+
+# Folders and files never read, indexed or listed. A folder here whose name contains
+# "iso" is read for one purpose only: to check that none of its text appears on a page.
+exclude:
+  - content/reference/README.md
+  - content/reference/iso-42001
+
+# Every document the site shows. To add one: put the file under content/, give it the
+# standard header, and add an entry here.
+entries:
+  # Policy
+  - id: ai-policy
+    title: AI policy
+    group: Policy
+    source: content/aims/ai-policy.md
+
+  # Management system
+  - id: aims-index
+    title: AIMS index
+    group: Management system
+    source: content/aims/README.md
+  - id: scope
+    title: Scope
+    group: Management system
+    source: content/aims/scope.md
+  - id: context-and-interested-parties
+    title: Context and interested parties
+    group: Management system
+    source: content/aims/context-and-interested-parties.md
+  - id: roles-and-responsibilities
+    title: Roles and responsibilities
+    group: Management system
+    source: content/aims/roles-and-responsibilities.md
+  - id: risk-method
+    title: AI risk method
+    group: Management system
+    source: content/aims/risk-method.md
+  - id: statement-of-applicability
+    title: Statement of Applicability
+    group: Management system
+    source: content/aims/statement-of-applicability.md
+  - id: objectives
+    title: Objectives and measures
+    group: Management system
+    source: content/aims/objectives.md
+  - id: competence-and-awareness
+    title: Competence and awareness
+    group: Management system
+    source: content/aims/competence-and-awareness.md
+  - id: communication-plan
+    title: Communication plan
+    group: Management system
+    source: content/aims/communication-plan.md
+  - id: document-control
+    title: Document control
+    group: Management system
+    source: content/aims/document-control.md
+  - id: operational-control
+    title: Operational control
+    group: Management system
+    source: content/aims/operational-control.md
+  - id: supplier-and-customer-management
+    title: Suppliers and customers
+    group: Management system
+    source: content/aims/supplier-and-customer-management.md
+  - id: internal-audit-programme
+    title: Internal audit programme
+    group: Management system
+    source: content/aims/internal-audit-programme.md
+  - id: management-review
+    title: Management review
+    group: Management system
+    source: content/aims/management-review.md
+  - id: nonconformity-and-corrective-action
+    title: Nonconformity and corrective action
+    group: Management system
+    source: content/aims/nonconformity-and-corrective-action.md
+
+  # Processes
+  - id: impact-assessment-process
+    title: AI impact assessment process
+    group: Processes
+    source: content/aims/processes/ai-impact-assessment-process.md
+  - id: impact-assessment-record
+    title: AI impact assessment record
+    group: Processes
+    source: content/aims/processes/ai-impact-assessment-record.md
+  - id: decision-record-template
+    title: AI use case decision record template
+    group: Processes
+    source: content/aims/processes/ai-use-case-decision-record-template.md
+
+  # Decision records
+  - id: decision-drafting-assistant-v1
+    title: "Drafting assistant (AI-01), version 1"
+    group: Decision records
+    source: content/aims/decision-records/ai-use-case-drafting-assistant-v1.md
+    example: true
+  - id: decision-cv-screening-v1
+    title: "CV screening (AI-04), version 1: declined"
+    group: Decision records
+    source: content/aims/decision-records/ai-use-case-cv-screening-v1.md
+    example: true
+
+  # Records and evidence
+  - id: ai-event-log
+    title: AI event log
+    group: Records and evidence
+    source: content/records/ai-event-log.md
+
+  # Reference texts. A standard you hold under licence is named here and never reproduced.
+  # To show an official legal text, put its markdown files in a folder under
+  # content/reference/ and add an entry with "scan: true" and an "attribution" line.
+  - id: iso-42001
+    title: "ISO/IEC 42001:2023"
+    group: Reference texts
+    source: ""

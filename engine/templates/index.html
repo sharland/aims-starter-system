@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip %}
+{% block title %}{{ site_name }}: overview{% endblock %}
+{% block main %}
+<h1 class="visually-hidden">Overview</h1>
+<dl class="summary">
+  <div><dt>Documents</dt><dd><a href="{{ rel }}documents.html">{{ ov.documents }}</a></dd></div>
+  <div><dt>Independently reviewed</dt><dd>{{ ov.independently_reviewed }}</dd></div>
+  <div><dt>Open items</dt><dd><a href="{{ rel }}open-items.html">{{ ov.open_items }}</a></dd></div>
+  <div><dt>{{ ov.waiting_label[0] | upper }}{{ ov.waiting_label[1:] }}</dt><dd>{{ ov.waiting }}</dd></div>
+  {% if ov.reviews_dated %}<div><dt>Reviews overdue</dt><dd>{{ ov.reviews_overdue }}</dd></div>{% endif %}
+  <div class="wide"><dt>Next date</dt><dd>{% if ov.next_due %}<a href="{{ rel }}{{ ov.next_due.href }}">{{ ov.next_due.due | date_words }}</a> <span class="what">{{ ov.next_due.label }}</span>{% else %}<span class="muted">none set</span>{% endif %}</dd></div>
+</dl>
+
+<div class="two">
+  <section class="box">
+    <h2>Changed this week</h2>
+    {% if ov.changed %}
+    <ul class="rows">
+      {% for c in ov.changed[:8] %}
+      <li><a href="{{ rel }}docs/{{ c.doc.entry.id }}.html">{{ c.doc.entry.title }}</a> <span class="when">{{ c.on | date_words }}</span>{% if c.note %}<span class="what">{{ c.note }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% if ov.changed | length > 8 %}<p class="small muted">And {{ ov.changed | length - 8 }} more. The <a href="{{ rel }}documents.html">documents</a> page sorts by date.</p>{% endif %}
+    {% else %}<p class="muted">No document's Last edited date falls in the last seven days.</p>{% endif %}
+  </section>
+  <section class="box">
+    <h2>Due and waiting</h2>
+    {% if ov.due %}
+    <ul class="rows">
+      {% for d in ov.due %}
+      <li><a href="{{ rel }}{{ d.href }}">{{ d.label }}</a> <span class="when{% if d.overdue %} late{% endif %}">{{ d.due | date_words }}{% if d.overdue %}, overdue{% endif %}</span>{% if d.note %}<span class="what">{{ d.note }}</span>{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="muted">Nothing dated in the open items file or the sign-off queue, and no review is due.</p>{% endif %}
+  </section>
+</div>
+
+{% if guide and guide.next_steps %}
+<section class="next">
+  <h2>What to do next</h2>
+  <ol class="steps-short">
+    {% for s in guide.next_steps %}
+    <li><a href="{{ rel }}guide.html#step-{{ s.id }}">{{ s.title }}</a> <span class="muted">{{ s.state_name | lower }}{% if s.waiting_on %}; comes after: {{ s.waiting_on | map(attribute="title") | join("; ") }}{% endif %}</span></li>
+    {% endfor %}
+  </ol>
+  <p class="small muted">{{ guide.done }} of {{ guide.steps | length }} steps are in place. <a href="{{ rel }}guide.html">See the whole path</a>.</p>
+</section>
+{% endif %}
+
+<h2><a href="{{ rel }}clauses-and-controls.html">Clauses and controls</a></h2>
+<div class="two">
+  <section class="box">
+    <h3><a href="{{ rel }}clauses-and-controls.html#clauses">Clauses 4 to 10</a></h3>
+    <table class="std-sum">
+      {% for g in std.clause_groups %}
+      <tr><td><a href="{{ rel }}clauses-and-controls.html#{{ g.anchor }}">{{ g.id }} {{ g.title }}</a></td><td>{% for label, colour, n in g.counts %}<span class="count">{{ chip(label, colour) }} {{ n }}</span> {% endfor %}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+  <section class="box">
+    <h3><a href="{{ rel }}clauses-and-controls.html#controls">Annex A controls</a></h3>
+    <table class="std-sum">
+      {% for g in std.control_groups %}
+      <tr><td><a href="{{ rel }}clauses-and-controls.html#{{ g.anchor }}">{{ g.id }} {{ g.title }}</a></td><td>{% for label, colour, n in g.counts %}<span class="count">{{ chip(label, colour) }} {{ n }}</span> {% endfor %}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}
+{% block foot %}Built {{ built_on | date_words }}. {{ super() }}{% endblock %}

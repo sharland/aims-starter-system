@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to start: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="guide">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="guide.html" aria-current="page">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<h1>Where to start</h1>
+<p>An AI management system is built in a sensible order: know what AI you use, decide what the system covers, then assess, control, check and improve. Each step below says in plain language what it is for and what you end up with. Where a step stands is read from the clause table in the index, so it changes as the documents do.</p>
+<p class="muted">0 of 16 steps are in place. The notes are a guide in our own words; they do not replace the standard, which you need your own copy of.</p>
+
+<h2>Next</h2>
+<ol class="steps-short">
+  <li><a href="#step-inventory">List the AI you use</a> <span class="muted">in progress</span></li>
+  <li><a href="#step-scope">Decide what the system covers</a> <span class="muted">in progress; comes after: List the AI you use</span></li>
+  <li><a href="#step-policy">Write the AI policy and get it approved</a> <span class="muted">in progress; comes after: Decide what the system covers</span></li>
+  <li><a href="#step-roles">Name who is responsible</a> <span class="muted">in progress; comes after: Write the AI policy and get it approved</span></li>
+</ol>
+
+<h2>The whole path</h2>
+<ol class="steps">
+  <li id="step-inventory" class="step">
+    <h3>List the AI you use <span class="chip chip-amber">In progress</span></h3>
+    <p>Write down every AI system the organisation uses or provides: what it is, who supplies it, what it is used for, what data goes into it, and who owns it. Most small organisations find more than they expected once they ask around.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>An AI system register with an owner against every entry.</dd></div>
+      <div><dt>Clauses</dt><dd>A.4 <span class="muted">Resources for AI systems</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Start with a spreadsheet. Ask every team what they have signed up to, including free tools.</dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-7-2">7.2, 7.3, A.4.6</a> Staff competence and awareness <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#group-a-4">A.4</a> Record resources for AI systems <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-scope" class="step">
+    <h3>Decide what the system covers <span class="chip chip-amber">In progress</span></h3>
+    <p>Say what the organisation does, what it wants from AI, which role it plays (does it only use other people&#39;s AI, or build AI into what it sells?), who has an interest in how it uses AI, and where the boundary of the management system sits.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A scope statement, a short note on context and a list of interested parties and what they expect.</dd></div>
+      <div><dt>Clauses</dt><dd>4.1 <span class="muted">Context and the organisation&#39;s AI role</span>; 4.2 <span class="muted">Interested parties and what they expect</span>; 4.3 <span class="muted">Scope of the management system</span></dd></div>
+<div><dt>Worth knowing</dt><dd>The role decides most of what follows. An organisation that only uses third-party AI can set aside much of the development material.</dd></div><div><dt>Comes after</dt><dd><a href="#step-inventory">List the AI you use</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-4-1">4.1</a> Understand context and AI role <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-4-2">4.2</a> Interested parties and their expectations <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-4-3">4.3</a> Define the AIMS scope <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-policy" class="step">
+    <h3>Write the AI policy and get it approved <span class="chip chip-amber">In progress</span></h3>
+    <p>A short policy that says how the organisation will and will not use AI, signed off by whoever runs the organisation. Their approval is the evidence that leadership is behind the system, so it matters more than the length of the document.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>An approved AI policy with a review date, and a record of who approved it and when.</dd></div>
+      <div><dt>Clauses</dt><dd>5.1 <span class="muted">Leadership and commitment</span>; 5.2 <span class="muted">AI policy</span>; A.2 <span class="muted">Policies for AI</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Two pages that staff will read beat twenty that they will not.</dd></div><div><dt>Comes after</dt><dd><a href="#step-scope">Decide what the system covers</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-5-1">5.1, 7.1</a> Leadership commitment and resources <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-5-2">5.2, A.2</a> AI policy and its review <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-roles" class="step">
+    <h3>Name who is responsible <span class="chip chip-amber">In progress</span></h3>
+    <p>Say who is accountable for the management system, who owns each AI system, who approves documents, and how anyone can raise a concern about AI use.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A roles note with names, and a route for raising concerns.</dd></div>
+      <div><dt>Clauses</dt><dd>5.3 <span class="muted">Roles, responsibilities and authorities</span>; A.3 <span class="muted">Internal organisation</span></dd></div>
+<div><dt>Worth knowing</dt><dd>In a small organisation one person will hold several roles. Say so plainly, and say who reviews their work.</dd></div><div><dt>Comes after</dt><dd><a href="#step-policy">Write the AI policy and get it approved</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-5-3">5.3, A.3</a> Roles, authorities and reporting concerns <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-impact" class="step">
+    <h3>Assess the impact on people <span class="chip chip-amber">In progress</span></h3>
+    <p>For each AI system, ask what its use could do to the people whose information it handles or whose lives or work it touches, and to society more widely. This looks outward at people; the risk assessment that follows looks at the organisation.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A short impact assessment process, and a recorded assessment for each system in the register.</dd></div>
+      <div><dt>Clauses</dt><dd>6.1.4 <span class="muted">AI system impact assessment</span>; 8.4 <span class="muted">Carrying out impact assessments</span>; A.5 <span class="muted">Assessing the impacts of AI systems</span></dd></div>
+<div><dt>Worth knowing</dt><dd>For a low-risk internal tool an assessment can take minutes. Short is fine; missing is not.</dd></div><div><dt>Comes after</dt><dd><a href="#step-inventory">List the AI you use</a>, <a href="#step-roles">Name who is responsible</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-6-1-4">6.1.4, A.5</a> Assess impacts on people <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-8-4">8.4</a> Carry out impact assessments <span class="chip chip-amber">Partly</span> <span class="small">Two of three systems assessed</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-risk" class="step">
+    <h3>Assess and treat the AI risks <span class="chip chip-amber">In progress</span></h3>
+    <p>Decide how risk will be scored and what level is acceptable, then identify the risks that come from the organisation&#39;s AI use, score them, and decide what to do about each one.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A risk method, a risk register with an owner and a treatment for every risk, and a record of who accepted what remains.</dd></div>
+      <div><dt>Clauses</dt><dd>6.1.1 <span class="muted">Risk planning in general</span>; 6.1.2 <span class="muted">AI risk assessment</span>; 6.1.3 <span class="muted">AI risk treatment and the Statement of Applicability</span>; 8.2 <span class="muted">Carrying out AI risk assessments</span>; 8.3 <span class="muted">Carrying out AI risk treatment</span></dd></div>
+<div><dt>Worth knowing</dt><dd>If an information security risk method already exists, extend it rather than inventing a second one.</dd></div><div><dt>Comes after</dt><dd><a href="#step-impact">Assess the impact on people</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-6-1-1">6.1.1, 6.1.2</a> Identify and assess AI risks <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-6-1-3">6.1.3</a> Treat risks and select controls <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-8-2">8.2, 8.3</a> Carry out risk assessment and treatment <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-soa" class="step">
+    <h3>Produce the Statement of Applicability <span class="chip chip-amber">In progress</span></h3>
+    <p>Go through every Annex A control and record whether it applies, why or why not, and how far it is in place. It is the document an auditor asks for first.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A Statement of Applicability covering all the controls, each with a reason and a status.</dd></div>
+      <div><dt>Clauses</dt><dd>6.1.3 <span class="muted">AI risk treatment and the Statement of Applicability</span></dd></div>
+<div><dt>Worth knowing</dt><dd>A control excluded with a clear reason is acceptable. A control with no reason is a finding.</dd></div><div><dt>Comes after</dt><dd><a href="#step-risk">Assess and treat the AI risks</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-6-1-3">6.1.3</a> Treat risks and select controls <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-objectives" class="step">
+    <h3>Set objectives and how they will be measured <span class="chip chip-amber">In progress</span></h3>
+    <p>Pick a few things the organisation wants its AI management to achieve, say how each will be measured and when, and decide how changes to the system itself will be planned.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A handful of measurable objectives with owners and dates, and somewhere to record the results.</dd></div>
+      <div><dt>Clauses</dt><dd>6.2 <span class="muted">AI objectives and plans to reach them</span>; 6.3 <span class="muted">Planning changes to the system</span>; 9.1 <span class="muted">Monitoring and measurement</span>; A.9.3 <span class="muted">Objectives for responsible use</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Three or four objectives that are actually measured are worth more than a long list.</dd></div><div><dt>Comes after</dt><dd><a href="#step-policy">Write the AI policy and get it approved</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-6-2">6.2, A.9.3</a> Measurable objectives for AI use <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-6-3">6.3</a> Plan changes to the AIMS <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-9-1">9.1</a> Monitor and measure performance <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-use" class="step">
+    <h3>Control how AI is used day to day <span class="chip chip-amber">In progress</span></h3>
+    <p>Put the rules into practice: how a new AI use is proposed and approved, what each system may and may not be used for, what data it may see, and how that is checked. An organisation that builds AI also needs to cover design, testing, release and the data used for development.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A decision record for each AI use case, with its conditions, and evidence that the conditions hold.</dd></div>
+      <div><dt>Clauses</dt><dd>8.1 <span class="muted">Operational planning and control</span>; A.9.2 <span class="muted">Processes for responsible use</span>; A.9.4 <span class="muted">Intended use</span>; A.6 <span class="muted">AI system life cycle</span>; A.7 <span class="muted">Data for AI systems</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Record the uses that were refused as well as those approved. A refusal shows the process works.</dd></div><div><dt>Comes after</dt><dd><a href="#step-policy">Write the AI policy and get it approved</a>, <a href="#step-impact">Assess the impact on people</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-8-1">8.1, A.9.2, A.9.4</a> Control how AI is used <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#group-a-6">A.6, A.7</a> Life cycle and data controls <span class="chip chip-amber">Partly</span> <span class="small">Development controls are excluded because Example Co does not build AI; event logs and data handling apply</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-suppliers" class="step">
+    <h3>Look at suppliers and customers <span class="chip chip-amber">In progress</span></h3>
+    <p>Check what each AI supplier does with the organisation&#39;s data and what they take responsibility for, and check what the organisation has promised its own customers about AI.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A supplier assessment for each AI provider, and a note of customer commitments that affect AI use.</dd></div>
+      <div><dt>Clauses</dt><dd>A.10 <span class="muted">Third-party and customer relationships</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Read the supplier&#39;s data terms for the plan actually in use. Free and business plans often differ.</dd></div><div><dt>Comes after</dt><dd><a href="#step-inventory">List the AI you use</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#group-a-10">A.10</a> Supplier and customer responsibilities <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-people" class="step">
+    <h3>Make sure people know what to do <span class="chip chip-amber">In progress</span></h3>
+    <p>Work out what the people who use or oversee AI need to know, give them that, and keep a record. Make sure the system has the time and resources it needs.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A note of who needs what knowledge, a record of training or acknowledgement, and a statement of resources.</dd></div>
+      <div><dt>Clauses</dt><dd>7.1 <span class="muted">Resources</span>; 7.2 <span class="muted">Competence</span>; 7.3 <span class="muted">Awareness</span>; A.4.6 <span class="muted">Human resources</span></dd></div>
+<div><dt>Worth knowing</dt><dd>An annual read-and-acknowledge of the policy, with a record, is a sound starting point.</dd></div><div><dt>Comes after</dt><dd><a href="#step-policy">Write the AI policy and get it approved</a>, <a href="#step-roles">Name who is responsible</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-5-1">5.1, 7.1</a> Leadership commitment and resources <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-7-2">7.2, 7.3, A.4.6</a> Staff competence and awareness <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#group-a-4">A.4</a> Record resources for AI systems <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-communication" class="step">
+    <h3>Decide who is told what <span class="chip chip-amber">In progress</span></h3>
+    <p>Plan what is communicated about AI, to whom, when and by whom: staff, customers, suppliers and anyone affected. Include how outsiders can report a problem and how incidents are communicated.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A communication plan, guidance for staff on each tool, and a published way for outsiders to raise a concern.</dd></div>
+      <div><dt>Clauses</dt><dd>7.4 <span class="muted">Communication</span>; A.8 <span class="muted">Information for interested parties</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Say where staff should ask questions. An unanswered question becomes an unrecorded workaround.</dd></div><div><dt>Comes after</dt><dd><a href="#step-roles">Name who is responsible</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-7-4">7.4, A.8</a> Internal and external communication <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-documents" class="step">
+    <h3>Keep documents under control <span class="chip chip-amber">In progress</span></h3>
+    <p>Give every document an owner, a status, a version and a review date, and make sure people can find the current one.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>A document register and a simple rule for versions, reviews and approval.</dd></div>
+      <div><dt>Clauses</dt><dd>7.5 <span class="muted">Documented information</span></dd></div>
+<div><dt>Worth knowing</dt><dd>This site reads the status, owner and dates from each document&#39;s header, so the register maintains itself.</dd></div><div><dt>Comes after</dt><dd><a href="#step-roles">Name who is responsible</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-7-5">7.5</a> Control documents and records <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-events" class="step">
+    <h3>Learn from problems <span class="chip chip-amber">In progress</span></h3>
+    <p>When something goes wrong with AI use, or nearly does, record it, fix the cause, and check the fix worked.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>An event log, and a corrective-action log showing each action through to closure.</dd></div>
+      <div><dt>Clauses</dt><dd>10.2 <span class="muted">Nonconformity and corrective action</span>; A.8.4 <span class="muted">Communicating incidents</span>; A.3.3 <span class="muted">People can report concerns</span></dd></div>
+<div><dt>Worth knowing</dt><dd>Record near misses as well. They are cheaper lessons than incidents.</dd></div><div><dt>Comes after</dt><dd><a href="#step-roles">Name who is responsible</a>, <a href="#step-communication">Decide who is told what</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-5-3">5.3, A.3</a> Roles, authorities and reporting concerns <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-7-4">7.4, A.8</a> Internal and external communication <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li><li><a href="clauses-and-controls.html#ref-10-2">10.2</a> Nonconformity and corrective action <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-review" class="step">
+    <h3>Audit, review and improve <span class="chip chip-amber">In progress</span></h3>
+    <p>Once the system has run for a while, have someone independent check it against its own rules and the standard, then have leadership review the results and decide what to change.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>An internal audit plan and report, and minutes of a management review with decisions and actions.</dd></div>
+      <div><dt>Clauses</dt><dd>9.2 <span class="muted">Internal audit</span>; 9.3 <span class="muted">Management review</span>; 10.1 <span class="muted">Continual improvement</span></dd></div>
+<div><dt>Worth knowing</dt><dd>The auditor should not audit their own work. In a small team, swap with a colleague or use someone outside.</dd></div><div><dt>Comes after</dt><dd><a href="#step-soa">Produce the Statement of Applicability</a>, <a href="#step-objectives">Set objectives and how they will be measured</a>, <a href="#step-events">Learn from problems</a></dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-9-2">9.2</a> Internal audit <span class="chip chip-red">Open</span> <span class="small">First internal audit not yet held</span></li><li><a href="clauses-and-controls.html#ref-9-3">9.3</a> Management review <span class="chip chip-red">Open</span> <span class="small">First management review not yet held</span></li><li><a href="clauses-and-controls.html#ref-10-1">10.1</a> Continual improvement <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+  <li id="step-system" class="step">
+    <h3>Tie it together <span class="chip chip-amber">In progress</span></h3>
+    <p>Show how the parts work as one system: an index that lists every document against the clause it serves, and a short account of how they feed each other.</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>An index with a clause table, kept current.</dd></div>
+      <div><dt>Clauses</dt><dd>4.4 <span class="muted">The management system as a whole</span></dd></div>
+<div><dt>Worth knowing</dt><dd>This site&#39;s overview and its Clauses and controls page are filled from that index.</dd></div>      <div><dt>In the index</dt><dd><ul class="plain"><li><a href="clauses-and-controls.html#ref-4-4">4.4</a> Establish and maintain the AIMS <span class="chip chip-amber">Draft</span> <span class="small">Exemplar text; adapt and approve</span></li></ul></dd></div>
+    </dl>
+  </li>
+</ol>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/site.js?v=f0ca3185"></script>
+<script src="assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

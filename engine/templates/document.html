@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip, review_mark %}
+{% block title %}{{ title }}: {{ site_name }}{% endblock %}
+{% block body_attrs %} data-doc-id="{{ entry.id }}"{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ rel }}{{ group_href(entry.group) }}">{{ entry.group }}</a> <span aria-hidden="true">&rsaquo;</span> {{ title }}</nav>
+<h1 class="doc-title">{{ title }}</h1>
+
+{% if not entry.attribution %}
+<dl class="hdr">
+  <div><dt>Status</dt><dd>{% if header and header.status %}{{ chip(header.status, header.status | status_colour) }}{% else %}<span class="muted">not recorded</span>{% endif %}</dd></div>
+  <div><dt>Review</dt><dd>{% if header and header.review %}{{ chip(header.review_kind, header.review_kind | review_colour) }}{% if ";" in header.review %}<div class="caption">{{ header.review.split(";", 1)[1] | trim | safe }}</div>{% endif %}{% else %}<span class="muted">not recorded</span>{% endif %}</dd></div>
+  <div><dt>Owner</dt><dd>{% if header and header.owner %}{{ header.owner | safe }}{% else %}<span class="muted">not recorded</span>{% endif %}</dd></div>
+  <div><dt>Last edited</dt><dd>{% if header and header.last_edited %}{{ header.last_edited | date_words }}{% else %}<span class="muted">not recorded</span>{% endif %}</dd></div>
+  {% if header and header.next_review %}
+  <div><dt>Next review</dt><dd>{{ header.next_review | date_words }}{{ review_mark(review_state, review_names) }}</dd></div>
+  {% endif %}
+  {% if header %}{% for label, value in header.extra %}
+  <div class="extra"><dt>{{ label }}</dt><dd>{{ value | safe }}</dd></div>
+  {% endfor %}{% endif %}
+</dl>
+{% endif %}
+
+<div class="actions">
+  {% if show_source and source_href %}
+  <a href="{{ source_href }}">{% if doc %}Open the source file{% else %}Open this file{% endif %} <span class="ext" aria-hidden="true">&#8599;</span></a>
+  {% endif %}
+  <button type="button" data-copy-link>Copy link</button>
+  <button type="button" data-print>Print</button>
+  {% if editable %}
+  <a class="button" data-edit href="{{ rel }}edit.html?doc={{ entry.id }}" hidden>Edit</a>
+  <button type="button" aria-expanded="false" aria-controls="ai-panel" data-ask-ai hidden>Ask an AI</button>
+  {% endif %}
+</div>
+{% if editable %}
+<section class="ai-panel" id="ai-panel" data-ai-panel data-slot="{{ change_slot }}" data-date-slot="{{ date_slot }}" hidden>
+  <label>What should change? <textarea data-ai-change rows="3"></textarea></label>
+  <pre data-ai-prompt>{{ ai_prompt }}</pre>
+  <p><button type="button" data-ai-copy>Copy the instruction</button> <span data-ai-status class="muted"></span></p>
+</section>
+{% endif %}
+
+{% if entry.lives != "local" and lives_name %}
+<p class="note">The canonical copy lives in {{ lives_name }}{% if entry.url %}: <a href="{{ entry.url }}" rel="noopener">{{ entry.url }}</a>{% endif %}.{% if doc %} The text below is the local mirror{% for label, value in header.extra if label.lower().endswith(" version") %}, matching page version {{ value | safe }}{% endfor %}.{% else %} No content is fetched; use the link.{% endif %}</p>
+{% endif %}
+
+{% if entry.attribution %}
+<p class="attribution">{{ entry.attribution }}</p>
+{% endif %}
+
+{% if doc %}
+<article class="prose">
+{{ doc.html | safe }}
+</article>
+{% elif is_image and show_source %}
+<figure class="preview"><img src="{{ source_href }}" alt="{{ title }}"></figure>
+{% elif is_pdf and show_source %}
+<iframe class="preview pdf" src="{{ source_href }}" title="{{ title }}"></iframe>
+{% elif show_source %}
+<p class="muted">This file opens in its own application.</p>
+{% else %}
+<p class="muted">This file is kept in the folder at <code>{{ entry.source }}</code> and is not part of this copy.</p>
+{% endif %}
+{% endblock %}
+
+{% block rail %}
+<aside class="rail" aria-label="About this document">
+  {% if doc and doc.headings %}
+  <h2>On this page</h2>
+  <ul data-toc>
+    {% for level, text, anchor in doc.headings %}
+    <li class="level-{{ level }}"><a href="#{{ anchor }}">{{ text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <h2>Satisfies</h2>
+  {% if satisfies %}
+  <ul>
+    {% for row in satisfies %}
+    <li><a href="{{ rel }}clauses-and-controls.html{% if row.anchor %}#{{ row.anchor }}{% endif %}">{{ row.clause }}</a> <span class="muted">{{ row.requirement }}</span></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">No clause row cites this document.</p>{% endif %}
+  <h2>Cited by</h2>
+  {% if cited_by %}
+  <ul>
+    {% for d in cited_by %}
+    <li><a href="{{ rel }}docs/{{ d.entry.id }}.html">{{ d.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="muted">No listed document links here.</p>{% endif %}
+  <h2>Kept in</h2>
+  <p>{% if entry.lives != "local" and lives_name %}{{ lives_name[0] | upper }}{{ lives_name[1:] }}{% if entry.url %} (<a href="{{ entry.url }}" rel="noopener">link</a>){% endif %}{% if lives_in %}; mirror in <code>{{ lives_in }}</code>{% endif %}{% elif lives_in %}This folder, <code>{{ lives_in }}</code>{% else %}<span class="muted">not held here</span>{% endif %}</p>
+</aside>
+{% endblock %}

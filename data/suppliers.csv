@@ -1,0 +1,4 @@
+Supplier,Service,Data shared,Trains on our data,Where processed,Terms reviewed,Owner,Status
+Assistant provider,AI-01 (general-purpose AI assistant) on a business plan,"Prompts and internal documents that staff enter. No customer confidential information.",No under the business plan terms,"The supplier's European data region, with support access from other countries under its data transfer terms",6 November 2026,{{org.aims_owner}},Approved
+Transcription provider,AI-02 (meeting transcription service),"Audio, transcripts and summaries of internal meetings, with attendees' names.",No,The supplier's European data region,6 November 2026,{{org.aims_owner}},Approved
+Code tool provider,AI-03 (code completion tool),Source code open in the developer's editor and the prompts typed there.,"Not by default, setting still to be confirmed for every account",Not yet confirmed,13 November 2026,{{org.security_lead}},Under review

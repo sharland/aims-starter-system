@@ -1,0 +1,39 @@
+Control,What it asks for,Applicable,Justification,Implementation status,Evidence
+A.2.2,A written policy on AI,Yes,"Everyone who uses AI at work needs one set of rules to follow.",Partly implemented,ai-policy.md
+A.2.3,AI policy fits other policies,Yes,"AI use touches our information security, data protection and personnel rules, so they must agree.",Partly implemented,ai-policy.md
+A.2.4,AI policy reviewed on schedule,Yes,"The policy has to keep up with new tools, new uses and new law.",Not implemented,management-review.md
+A.3.2,Named people for AI responsibilities,Yes,"In a small team it must be clear who decides, who checks and who runs the AIMS.",Partly implemented,roles-and-responsibilities.md
+A.3.3,A way to raise concerns,Yes,"Staff and outsiders need a safe route to report worries about our use of AI.",Partly implemented,roles-and-responsibilities.md
+A.4.2,List what AI use depends on,Yes,"We need to know which tools, data and people each AI use relies on.",Partly implemented,the AI system register
+A.4.3,Record the data AI uses,Yes,"What goes into each tool decides most of the risk.",Partly implemented,the AI system register
+A.4.4,Record the AI tools used,Yes,"Tools that are not listed cannot be assessed or controlled.",Partly implemented,the AI system register
+A.4.5,Record where AI runs,Yes,"All our AI runs on suppliers' services, and we need to know where data is processed.",Partly implemented,the supplier register
+A.4.6,Record the people and skills needed,Yes,"Safe use depends on staff who know the rules and the limits of the tools.",Partly implemented,competence-and-awareness.md
+A.5.2,A process for assessing impact,Yes,"Each use of AI is assessed for its effect on people before it starts.",Partly implemented,ai-impact-assessment-process.md
+A.5.3,Keep impact assessment records,Yes,"A written record lets us show and revisit the reasoning.",Partly implemented,ai-impact-assessment-record.md
+A.5.4,Assess effects on people and groups,Yes,"Our tools process information about staff and could affect customers and applicants.",Partly implemented,ai-impact-assessment-process.md
+A.5.5,Assess effects on wider society,Yes,"Proposed uses are tested against high-risk areas such as employment decisions.",Partly implemented,ai-impact-assessment-process.md
+A.6.1.2,Goals for building AI responsibly,No,"We do not design or develop AI systems. We only use tools supplied by others.",Not applicable,scope.md
+A.6.1.3,Processes for designing and building AI,No,"We do not design or develop AI systems. We only use tools supplied by others.",Not applicable,scope.md
+A.6.2.2,Written requirements for new AI,No,"We do not specify or build AI systems. What we need from a tool is set out in its decision record.",Not applicable,scope.md
+A.6.2.3,Design and build documentation kept,No,"We do not design or build AI systems, so there is no design to document.",Not applicable,scope.md
+A.6.2.4,Testing AI before release,No,"We do not release AI systems. Suppliers test their own products and we check their output in use.",Not applicable,scope.md
+A.6.2.5,A plan for deploying AI,No,"We do not deploy AI systems of our own. Adopting a supplier's tool is controlled by the decision record.",Not applicable,scope.md
+A.6.2.6,Running and monitoring an AI system,No,"Suppliers operate and monitor the systems. Our own use of them is controlled under A.9.2 to A.9.4.",Not applicable,scope.md
+A.6.2.7,Technical documentation for AI built,No,"We do not build AI systems. We rely on the documentation our suppliers publish.",Not applicable,scope.md
+A.6.2.8,Keep logs of AI events,Yes,"We keep our own event log and the usage records our tools make available.",Partly implemented,ai-event-log.md
+A.7.2,Manage data used to build AI,No,"We do not train, tune or improve AI models with data.",Not applicable,scope.md
+A.7.3,Know how data is obtained,Yes,"Data we put into a tool must be ours to use for that purpose.",Partly implemented,operational-control.md
+A.7.4,Check data is good enough,Yes,"Poor or out-of-date input gives poor output, so staff check what they feed a tool.",Partly implemented,operational-control.md
+A.7.5,Know where data came from,Yes,"We record the source of the data each tool is given.",Partly implemented,the AI system register
+A.7.6,Prepare data before it is used,Yes,"Personal and confidential details are removed before text goes into a tool.",Partly implemented,operational-control.md
+A.8.2,Give users the information they need,Yes,"Staff need to know what each tool is for, its limits and its conditions of use.",Partly implemented,competence-and-awareness.md
+A.8.3,Let outsiders report problems,Yes,"Customers and others must be able to tell us when our use of AI affects them.",Not implemented,communication-plan.md
+A.8.4,Tell people about AI incidents,Yes,"Customers and staff affected by an AI event must be told promptly.",Partly implemented,nonconformity-and-corrective-action.md
+A.8.5,Meet duties to inform others,Yes,"Contracts and law may require us to tell customers or regulators how we use AI.",Not implemented,communication-plan.md
+A.9.2,Processes for using AI responsibly,Yes,"Every use of AI is proposed, assessed, decided and reviewed in the same way.",Partly implemented,operational-control.md
+A.9.3,Goals for using AI responsibly,Yes,"Our objectives say what responsible use means for us and how we measure it.",Partly implemented,objectives.md
+A.9.4,Use AI only as intended,Yes,"Each tool is used within its supplier's terms and its own conditions of use.",Partly implemented,ai-use-case-decision-record-template.md
+A.10.2,Agree who is responsible for what,Yes,"Responsibility is shared between our suppliers, ourselves and our customers and must be clear.",Partly implemented,supplier-and-customer-management.md
+A.10.3,Check and manage AI suppliers,Yes,"All our AI comes from suppliers, so their terms and conduct decide much of our risk.",Partly implemented,the supplier register
+A.10.4,Keep AI promises to customers,Yes,"We have made commitments to customers about how AI is used in their work.",Partly implemented,supplier-and-customer-management.md

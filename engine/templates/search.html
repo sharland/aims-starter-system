@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Search: {{ site_name }}{% endblock %}
+{% block main %}
+<h1 data-search-query>Search</h1>
+<p class="muted">Documents whose title matches come first, then the exact phrase, then body matches. The organisation's documents are listed before legal texts. Nothing leaves the browser.</p>
+<p class="filter" data-search-tools hidden><label>Show <select data-search-group><option value="">all groups</option></select></label> <span class="muted" data-search-count></span></p>
+<div class="results" data-search-results aria-live="polite"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ rel }}assets/search-index.js?v={{ index_v }}"></script>
+<script src="{{ rel }}assets/site.js?v={{ asset_v }}"></script>
+{% endblock %}

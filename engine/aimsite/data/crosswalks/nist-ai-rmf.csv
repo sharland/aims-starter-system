@@ -1,0 +1,77 @@
+# title: NIST AI RMF
+# version: AI RMF 1.0 (NIST AI 100-1)
+# kind: framework
+# jurisdiction: United States
+# url: https://www.nist.gov/itl/ai-risk-management-framework
+# link GOVERN: https://airc.nist.gov/airmf-resources/playbook/govern/
+# link MAP: https://airc.nist.gov/airmf-resources/playbook/map/
+# link MEASURE: https://airc.nist.gov/airmf-resources/playbook/measure/
+# link MANAGE: https://airc.nist.gov/airmf-resources/playbook/manage/
+# attribution: An indicative mapping written for this pack from the published framework in November 2026. It is not NIST's own crosswalk and not an official correspondence.
+# note: The framework is voluntary and is organised into four functions (Govern, Map, Measure, Manage), each divided into numbered subcategories. NIST publishes one page per function, so each link opens the function that holds the subcategory.
+ref,target,relation,note
+4.1,MAP 1.1; GOVERN 1.1,related,Intended purpose and context; legal and regulatory requirements understood
+4.2,GOVERN 5.1; MAP 5.2,related,Feedback from and engagement with people outside the team
+4.3,MAP 1.1; MAP 3.3,related,
+4.4,GOVERN 1.4,related,The risk management process set out in transparent policies and procedures
+5.1,GOVERN 2.3,partial,Executive leadership takes responsibility for decisions about AI risk
+5.2,GOVERN 1.1; GOVERN 1.2,partial,
+5.3,GOVERN 2.1,equivalent,Roles and responsibilities documented and clear
+6.1.1,GOVERN 1.3; MAP 1.5,partial,Level of risk management set by risk tolerance
+6.1.2,MAP 5.1,partial,Likelihood and magnitude of each identified impact
+6.1.3,MANAGE 1.2; MANAGE 1.3; MANAGE 1.4,partial,"Treatment prioritised, responses planned, residual risk documented"
+6.1.4,MAP 5.1; MAP 3.2,partial,"Impacts on individuals, groups, communities and society"
+6.2,MAP 1.3; MEASURE 1.1,related,
+6.3,GOVERN 1.5,related,Monitoring and periodic review of the process is planned
+7.1,MANAGE 2.1,related,Resources needed to manage risk are taken into account
+7.2,GOVERN 2.2,partial,Training for staff and partners
+7.3,GOVERN 2.2; GOVERN 4.1,related,
+7.4,GOVERN 4.2; MANAGE 4.3,related,
+7.5,GOVERN 1.4,related,
+8.1,GOVERN 1.4,related,
+8.2,MAP 5.1,partial,
+8.3,MANAGE 1.3; MANAGE 1.4,partial,
+8.4,MAP 5.1,partial,
+9.1,MEASURE 1.1; MANAGE 4.1,partial,Metrics chosen; monitoring after deployment planned
+9.2,MEASURE 1.3,related,Assessment by people independent of those who built the system
+9.3,GOVERN 1.5; GOVERN 2.3,related,
+10.1,MANAGE 4.2,partial,Continual improvement built into system updates
+10.2,MANAGE 4.3; MANAGE 2.3,partial,Incidents and errors tracked and responded to
+A.2.2,GOVERN 1.1; GOVERN 1.2,partial,
+A.2.3,GOVERN 1.2,related,
+A.2.4,GOVERN 1.5,related,
+A.3.2,GOVERN 2.1,equivalent,
+A.3.3,GOVERN 4.3; GOVERN 5.1,related,
+A.4.2,GOVERN 1.6,partial,An inventory of AI systems
+A.4.3,GOVERN 1.6; MAP 4.1,related,
+A.4.4,GOVERN 1.6; MAP 4.1,related,
+A.4.5,GOVERN 1.6,related,
+A.4.6,GOVERN 2.1; MAP 1.2; MAP 3.4,related,
+A.5.2,MAP 5.1,partial,
+A.5.3,MAP 5.1,partial,
+A.5.4,MAP 5.1; MEASURE 2.11,partial,Fairness and bias evaluated
+A.5.5,MAP 5.1; MEASURE 2.12,partial,Environmental impact assessed
+A.6.1.2,GOVERN 1.2,related,
+A.6.1.3,GOVERN 1.4,related,
+A.6.2.2,MAP 1.6,partial,System requirements elicited and understood
+A.6.2.3,MAP 2.1; MAP 2.2,partial,
+A.6.2.4,MEASURE 2.1; MEASURE 2.3; MEASURE 2.5,partial,"Test, evaluation, verification and validation"
+A.6.2.5,MANAGE 1.1,related,A decision is made on whether deployment should go ahead
+A.6.2.6,MEASURE 2.4; MANAGE 4.1,partial,Behaviour monitored in production
+A.6.2.7,MAP 2.2; GOVERN 1.4,related,
+A.6.2.8,MANAGE 4.1,related,
+A.7.2,MAP 2.3,related,
+A.7.3,MAP 4.1; GOVERN 6.1,related,
+A.7.4,MAP 2.3; MEASURE 2.11,related,
+A.7.5,none,,No subcategory deals with data provenance on its own
+A.7.6,MAP 2.3,related,
+A.8.2,MAP 2.2; MEASURE 2.9,related,
+A.8.3,GOVERN 5.1; MEASURE 3.3,partial,Ways for users and affected people to report problems
+A.8.4,MANAGE 4.3; GOVERN 4.3,partial,
+A.8.5,GOVERN 4.2,related,
+A.9.2,GOVERN 1.4; MAP 3.5; MANAGE 2.4,partial,Human oversight; the means to switch a system off
+A.9.3,MAP 1.3; GOVERN 1.2,related,
+A.9.4,MAP 1.1; MAP 3.3,partial,
+A.10.2,GOVERN 6.1; GOVERN 2.1,partial,
+A.10.3,GOVERN 6.1; GOVERN 6.2; MANAGE 3.1,partial,Third-party risk policies and monitoring
+A.10.4,MAP 5.2; GOVERN 5.2,related,

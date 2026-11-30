@@ -1,0 +1,78 @@
+organisation:
+  name: Example Company Ltd                 # the legal name
+  short_name: Example Co
+  aims_owner: Sam Carter
+site:
+  name: "{{org.short_name}} AIMS"
+  theme: plain
+  placeholders: true
+  lives: {elsewhere-test: the wiki}
+paths: {root: ., content: content, data: data, out: site, state: .build}
+sources:
+  index: content/aims/README.md
+  open_items: content/records/aims-open-items.md
+features: {guide: true, owners: true, health: true}
+actions:
+  rebuild: true
+  reset: true
+  edit: true
+edit:
+  editor: "{{org.aims_owner}}"
+  build_command: "python engine/build.py"
+  ai_rules: ["Keep sentences short."]
+reset:
+  organisation: true
+  prompts:
+    name: "[Your company's legal name]"
+    short_name: "[Your company's everyday name]"
+registers:
+  - id: systems
+    title: AI system register
+    kind: systems
+    file: inventory.csv
+    example: rows
+  - id: soa
+    title: Statement of Applicability
+    kind: soa
+    file: soa.csv
+    status_column: Implementation status
+    example: {keep: [Control, What it asks for]}
+groups: [Management system, Decision records, Records and evidence]
+entries:
+  - id: aims-index
+    title: AIMS index
+    group: Management system
+    source: content/aims/README.md
+  - id: policy
+    title: AI policy
+    group: Management system
+    source: content/aims/policy.md
+  - id: plain
+    title: Document control
+    group: Management system
+    source: content/aims/plain.md
+  - id: crlf
+    title: Line endings
+    group: Management system
+    source: content/aims/crlf.md
+  - id: bare
+    title: Bare document
+    group: Management system
+    source: content/aims/bare.md
+  - id: remote
+    title: Remote document
+    group: Management system
+    source: content/aims/remote.md
+    lives: elsewhere-test
+    url: https://wiki.example.org/remote
+
+  # Decision records
+  - id: decision-example-v1
+    title: Decision record, drafting assistant
+    group: Decision records
+    source: content/aims/decision-records/example-v1.md
+    example: true
+  - id: event-log
+    title: AI event log
+    group: Records and evidence
+    source: content/records/event-log.md

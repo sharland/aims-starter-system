@@ -1,0 +1,8 @@
+# Made by building, serving or testing. None of it is part of the pack.
+.build/
+.venv/
+handover/
+reset-backups/
+edit-backups/
+__pycache__/
+.pytest_cache/

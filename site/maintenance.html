@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site maintenance: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="maintenance">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="guide.html">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<section class="maint" data-actions data-site-name="Example Co AIMS">
+<h1>Site maintenance</h1>
+<p>These actions change files in this folder.</p>
+<h2>Rebuild the site</h2>
+<p>Reads every document and data file again and rewrites the pages of this site. The command is <code>build</code>.</p>
+<p><button type="button" data-action="rebuild" disabled>Rebuild the site</button></p>
+<h2>Reset this site to empty templates</h2>
+<details class="maint-reset">
+  <summary>Show what a reset would do</summary>
+  <div class="warning" role="note"><strong>Warning</strong>. This removes all example material from this site: every example register row, the example decision records, log entries and open items, and the names in your settings. It is for starting your own system from the templates. Do not run it on a site that holds your real records.</div>
+  <dl class="maint-plan">
+    <dt>What will be removed</dt>
+    <dd><ul class="plain"><li>4 registers emptied (16 rows)</li><li>1 register cleared of its answers (38 rows)</li><li>2 documents removed</li><li>38 passages in 12 documents</li><li>12 names in the settings</li></ul></dd>
+    <dt>A copy is saved to</dt>
+    <dd><code>reset-backups</code>, in a folder named for the date and time</dd>
+    <dt>To undo</dt>
+    <dd>Copy that folder's contents back over this folder and rebuild.</dd>
+  </dl>
+  <p>The command is <code>build --reset</code>.</p>
+  <p class="maint-confirm"><label>Type the site name to confirm <input type="text" data-confirm autocomplete="off" spellcheck="false"></label> <span class="muted">Site name: <strong>Example Co AIMS</strong></span></p>
+  <p><button type="button" data-action="reset" disabled>Reset this site</button></p>
+</details>
+<p class="muted" data-action-status>To use these buttons, start the site with the serve command and open the address it prints. Otherwise run the command shown.</p>
+</section>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/site.js?v=f0ca3185"></script>
+<script src="assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

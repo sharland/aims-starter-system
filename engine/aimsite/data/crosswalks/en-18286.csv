@@ -1,0 +1,40 @@
+# title: EN 18286
+# version: EN 18286:2026
+# kind: standard
+# jurisdiction: European Union
+# url: https://standards.cencenelec.eu/
+# access: paid
+# depth: outline
+# obtain: A national member of CEN https://standards.cencenelec.eu/ords/f?p=CEN:5; How European Standards are sold https://www.cencenelec.eu/european-standardization/european-standards/obtaining-european-standards/
+# attribution: A coarse, indicative mapping written for this pack in November 2026 from public summaries of the standard. The standard's own text was not available to the author. It is not an official correspondence.
+# note: EN 18286 sets out a quality management system for providers of high-risk AI systems under the EU AI Act. Only its top-level clauses are mapped here, because that is all public descriptions support, and rows left empty mean "not mapped", not "no counterpart". The standard itself is reported to carry an annex setting its clauses against ISO/IEC 42001: if you hold a copy, use that annex to complete or correct this file.
+ref,target,relation,note
+4.1,Clause 4,related,The quality management system and the regulatory requirements that apply
+4.2,Annex A,related,Consulting interested parties about risks to fundamental rights and to health and safety
+4.3,Clause 4,related,Scope of the quality management system
+4.4,Clause 4,related,
+5.1,Clause 5,related,Top management's role
+5.2,Clause 5,related,A quality policy
+5.3,Clause 5,related,Roles and authorities
+6.1.1,Clause 6,related,Risks to the quality management system itself
+6.2,Clause 6,related,Quality objectives
+6.3,Clause 10,related,Planning of changes
+7.1,Clause 7,related,
+7.2,Clause 7,related,
+7.3,Clause 7,related,
+7.4,Clause 7,related,
+7.5,Clause 4,related,Documented information
+8.1,Clause 8; Clause 9,related,Realising each AI system; operating and controlling it
+9.1,Clause 9,related,Monitoring after the system is on the market
+9.3,Clause 10,related,Management review
+10.2,Clause 9,related,Handling non-compliance
+A.2.2,Clause 5,related,
+A.3.2,Clause 5,related,
+A.6.1.3,Clause 8,related,Life cycle processes for each AI system
+A.6.2.2,Clause 8,related,
+A.6.2.3,Clause 8,related,
+A.6.2.4,Clause 8,related,
+A.6.2.5,Clause 9,related,Placing on the market
+A.6.2.6,Clause 9,related,Post-market monitoring
+A.8.4,Clause 9,related,Reporting serious incidents
+A.10.3,Clause 9,related,Supply chain

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ rel }}assets/site.css?v={{ asset_v }}">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}"{% block body_attrs %}{% endblock %}>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="{{ rel }}index.html">{% if has_logo %}<img class="logo" src="{{ rel }}assets/logo.svg?v={{ asset_v }}" alt="">{% endif %}<span>{{ site_name }}</span></a>
+  <nav class="topnav" aria-label="Main">
+    {% for label, href, id in nav %}
+    <a href="{{ rel }}{{ href }}"{% if page == id %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  <form class="search" action="{{ rel }}search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    {# The column runs the height of the page; this inner block is what stays in view. #}
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      {% for label, href, id in standard_links %}
+      <li{% if id == "frameworks" %} class="side-sub"{% endif %}><a href="{{ rel }}{{ href }}"{% if key == id %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      {% for g in groups %}
+      <li{% if g.current %} class="current"{% endif %}>
+        <a href="{{ rel }}{{ g.href }}">{{ g.name }}</a>
+        {% if g.current and g.entries %}
+        <ul class="side-entries">
+          {% for e in g.entries %}
+          <li><a href="{{ rel }}{{ entry_href(e) }}"{% if entry is defined and entry and entry.id == e.id %} aria-current="page"{% endif %}>{{ e.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      {% for label, href, id in register_links %}
+      <li><a href="{{ rel }}{{ href }}"{% if key == id %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+    {% if elsewhere %}
+    <h2 class="side-heading">Elsewhere</h2>
+    <ul class="side-groups">
+      {% for label, href in elsewhere %}
+      <li><a href="{{ href }}" rel="noopener">{{ label }} <span class="ext" aria-hidden="true">&#8599;</span></a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  {% block rail %}{% endblock %}
+</div>
+<footer class="foot">{% block foot %}Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest.{% endblock %}{% if show_health %} <a href="{{ rel }}health.html">Site health</a>{% endif %}{% if show_maintenance %} <a href="{{ rel }}maintenance.html">Site maintenance</a>{% endif %}{% if show_edit %} <a href="{{ rel }}editing.html">Editing this site</a>{% endif %}</footer>
+{% block scripts %}
+<script src="{{ rel }}assets/site.js?v={{ asset_v }}"></script>
+{% if show_edit %}
+<script src="{{ rel }}assets/edit.js?v={{ asset_v }}"></script>
+{% endif %}
+{% endblock %}
+</body>
+</html>

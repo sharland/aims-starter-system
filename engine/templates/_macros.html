@@ -1,0 +1,80 @@
+{% macro chip(label, colour) %}<span class="chip chip-{{ colour }}">{{ label }}</span>{% endmacro %}
+
+{% macro review_mark(state, names) %}{% if state in ("overdue", "soon") %} <span class="chip chip-{{ 'red' if state == 'overdue' else 'amber' }}">{{ names[state] }}</span>{% endif %}{% endmacro %}
+
+{# The document register: one row per listed document. Columns for Version and Next review
+   appear only when some row has a value. #}
+{% macro doc_table(rows, rel, names) %}
+{% set has_version = rows | selectattr("header") | selectattr("header.version") | list | length > 0 %}
+{% set has_review = rows | selectattr("header") | selectattr("header.next_review") | list | length > 0 %}
+<div class="table-wrap" tabindex="0">
+<table class="list" data-sortable>
+  <thead><tr>{% for c in (["Document"] + (["Version"] if has_version else []) + ["Status", "Review", "Owner", "Last edited"] + (["Next review"] if has_review else []) + ["Kept in"]) %}<th><button type="button" class="sort">{{ c }}</button></th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td><a href="{{ rel }}{{ r.href }}">{{ r.entry.title }}</a>{% if not r.entry.is_markdown and r.entry.source %} <span class="muted small">file</span>{% endif %}</td>
+    {% if has_version %}<td>{% if r.header and r.header.version %}{{ r.header.version | safe }}{% endif %}</td>{% endif %}
+    <td>{% if r.header and r.header.status %}{{ chip(r.header.status, r.header.status | status_colour) }}{% else %}<span class="muted">not recorded</span>{% endif %}</td>
+    <td>{% if r.header and r.header.review_kind %}{{ chip(r.header.review_kind, r.header.review_kind | review_colour) }}{% else %}<span class="muted">not recorded</span>{% endif %}</td>
+    <td>{% if r.header and r.header.owner %}{{ r.header.owner | safe }}{% else %}<span class="muted">not recorded</span>{% endif %}</td>
+    <td>{% if r.header and r.header.last_edited %}<span data-sort="{{ r.header.last_edited.isoformat() }}">{{ r.header.last_edited | date_words }}</span>{% else %}<span class="muted">not recorded</span>{% endif %}</td>
+    {% if has_review %}<td>{% if r.header and r.header.next_review %}<span data-sort="{{ r.header.next_review.isoformat() }}">{{ r.header.next_review | date_words }}</span>{{ review_mark(r.review_state, names) }}{% endif %}</td>{% endif %}
+    <td>{% if r.entry.lives != "local" and r.lives_name %}{{ r.lives_name[0] | upper }}{{ r.lives_name[1:] }}{% elif r.lives_in %}<code>{{ r.lives_in }}</code>{% endif %}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{# One register as a filterable, sortable table with its counts above it. #}
+{% macro register_table(reg, rel) %}
+{% set has_maps = reg.rows | selectattr("maps") | list | length > 0 %}
+{% if reg.counts %}
+<p class="counts">{% for label, colour, n in reg.counts %}<span class="count">{{ chip(label, colour) }} {{ n }}</span>{% endfor %}<span class="count muted">{{ reg.rows | length }} rows</span>{% if reg.missing_total %}<span class="count">{{ chip("Missing detail", "red") }} {{ reg.missing_total }}</span>{% endif %}</p>
+{% else %}
+<p class="counts muted">{{ reg.rows | length }} rows{% if reg.missing_total %}, {{ reg.missing_total }} with missing detail{% endif %}</p>
+{% endif %}
+<p class="filter"><label>Filter rows <input type="search" data-filter-for="reg-{{ reg.spec.id }}" autocomplete="off"></label> <span class="muted small" data-filter-count="reg-{{ reg.spec.id }}"></span></p>
+<div class="table-wrap" tabindex="0">
+<table class="list register" id="reg-{{ reg.spec.id }}" data-sortable>
+  <thead><tr>{% for c in reg.columns %}<th><button type="button" class="sort">{{ c }}</button></th>{% endfor %}{% if has_maps %}<th><button type="button" class="sort">Maps to</button></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for row in reg.rows %}
+  <tr id="{{ row.id }}">
+    {% for cell in row.cells %}
+    <td>{% if loop.index0 == reg.status_index and row.status %}{{ chip(row.status, row.colour) }}{% elif not cell and reg.columns[loop.index0] in row.missing %}{{ chip("Missing", "red") }}{% else %}{{ cell | safe }}{% endif %}</td>
+    {% endfor %}
+    {% if has_maps %}<td>{% for x in row.maps %}<a href="{{ rel }}{{ x.href }}">{{ x.title }}</a> ({{ x.n }}){% if not loop.last %}, {% endif %}{% endfor %}</td>{% endif %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if not reg.rows %}<p class="muted">No rows yet.</p>{% endif %}
+{% endmacro %}
+
+{# Small labels beside a framework's name: its text is sold, or it is mapped in outline only. #}
+{% macro cw_flags(c) %}{% for label, why in c.flags %}<span class="cw-flag" title="{{ why }}">{{ label }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% endmacro %}
+
+{# The crosswalk and the frameworks page share one remembered choice. This ticks the
+   remembered boxes and writes the count, and is placed straight after the boxes so that
+   nothing below them moves once it has run. #}
+{% macro cw_restore(store_key, max_columns) %}
+<script>
+(function () {
+  var boxes = document.querySelectorAll("[data-cw-pick]");
+  try {
+    var saved = localStorage.getItem({{ store_key | tojson }});
+    if (saved) {
+      var known = Array.prototype.map.call(boxes, function (b) { return b.value; });
+      var want = JSON.parse(saved).filter(function (id) { return known.indexOf(id) !== -1; }){% if max_columns %}.slice(0, {{ max_columns }}){% endif %};
+      if (want.length) { Array.prototype.forEach.call(boxes, function (b) { b.checked = want.indexOf(b.value) !== -1; }); }
+    }
+  } catch (e) {}
+  var chosen = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cw-count]"), function (el) { el.textContent = chosen + " of " + boxes.length; });
+})();
+</script>
+{% endmacro %}

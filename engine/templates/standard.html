@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip %}
+{% block title %}Clauses and controls: {{ site_name }}{% endblock %}
+
+{# What one source row says about a reference. #}
+{% macro detail_block(d) %}
+<div class="std-block">
+  <h4>{% if d.href %}<a href="{{ d.href }}">{{ d.source }}</a>{% else %}{{ d.source }}{% endif %} <span class="muted small">row {{ d.ref_text }}{% if d.inherited %}, which covers the whole of its group{% endif %}</span></h4>
+  <dl class="std-fields">
+    {% for label, value in d.fields %}
+    <div><dt>{{ label }}</dt><dd>{{ value | safe }}</dd></div>
+    {% endfor %}
+  </dl>
+</div>
+{% endmacro %}
+
+{% macro group_block(g) %}
+<section class="std-group" id="{{ g.anchor }}">
+  <h3><span class="std-gid">{{ g.id }}</span> {{ g.title }}{% if g.counts %} <span class="counts">{% for label, colour, n in g.counts %}<span class="count">{{ chip(label, colour) }} {{ n }}</span>{% endfor %}</span>{% endif %}</h3>
+  {% if g.details %}
+  <details class="std-area">
+    <summary>What the sources say about {{ g.id }} as a whole</summary>
+    <div class="std-detail">{% for d in g.details %}{{ detail_block(d) }}{% endfor %}</div>
+  </details>
+  {% endif %}
+  {% for r in g.rows %}
+  <details class="std-row" id="{{ r.anchor }}">
+    <summary>
+      <span class="std-ref">{{ r.ref }}</span>
+      <span class="std-label">{{ r.label }}</span>
+      <span class="std-status">{{ chip(r.status, r.colour) }}{% if r.status_from %} <span class="small muted">{{ r.status_from }}</span>{% endif %}</span>
+      <span class="std-sat">{{ r.satisfied_html | safe }}</span>
+    </summary>
+    <div class="std-detail">
+      {% for d in r.details %}{{ detail_block(d) }}{% endfor %}
+      {% for n in r.notes %}
+      <div class="std-block">
+        <h4>What it is for</h4>
+        <p>{{ n.what }}</p>
+        <p><span class="muted">You end up with:</span> {{ n.produce }}</p>
+        {% if has_guide %}<p class="small"><a href="{{ rel }}guide.html#step-{{ n.id }}">Where this sits in "Where to start": {{ n.title }}</a></p>{% endif %}
+      </div>
+      {% endfor %}
+      {% if r.maps %}
+      <div class="std-block">
+        <h4>Maps to</h4>
+        <ul class="plain">
+          {% for x in r.maps %}
+          <li><a href="{{ rel }}crosswalk.html#cw-{{ r.ref | slug }}">{{ x.title }}</a>{% if x.outline %} <span class="small muted">(outline only)</span>{% endif %}: {% for t in x.targets %}{{ t.target or "no counterpart" }}{% if not loop.last %}; {% endif %}{% endfor %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if not r.details and not r.notes and not r.maps %}
+      <p class="muted">Nothing in the index, the registers or the documents names this reference yet.</p>
+      {% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% block main %}
+<h1>Clauses and controls</h1>
+<p>Every clause of ISO/IEC 42001 and every Annex A control, with where each stands and what satisfies it. Select a row to see what the index, the registers and the documents say about it.{% if has_guide %} New to this? Begin with <a href="{{ rel }}guide.html">Where to start</a>.{% endif %}</p>
+
+<div class="jump">
+  <a href="#clauses">Clauses 4 to 10</a>
+  <a href="#controls">Annex A controls</a>
+  {% if has_crosswalk %}<a href="{{ rel }}crosswalk.html">Crosswalk</a>{% endif %}
+  <label>Filter <input type="search" data-std-filter autocomplete="off"></label>
+  <button type="button" data-std-open>Open all</button>
+  <span class="muted small" data-std-count aria-live="polite"></span>
+</div>
+
+<section id="clauses" class="std-part">
+  <h2>Clauses 4 to 10</h2>
+  <p class="counts">{% for label, colour, n in std.totals("clause") %}<span class="count">{{ chip(label, colour) }} {{ n }}</span>{% endfor %}</p>
+  {% for g in std.clause_groups %}{{ group_block(g) }}{% endfor %}
+</section>
+
+<section id="controls" class="std-part">
+  <h2>Annex A controls</h2>
+  <p class="counts">{% for label, colour, n in std.totals("control") %}<span class="count">{{ chip(label, colour) }} {{ n }}</span>{% endfor %}</p>
+  {% for g in std.control_groups %}{{ group_block(g) }}{% endfor %}
+</section>
+
+{% if std.unplaced %}
+<section id="not-placed" class="std-part">
+  <h2>Not placed</h2>
+  <p class="muted">Rows of the sources that name no clause or control this page knows, so they could not be put against one.</p>
+  {% for d in std.unplaced %}{{ detail_block(d) }}{% endfor %}
+</section>
+{% endif %}
+
+<p class="small muted">The descriptions on this page are in our own words. They are a guide to what each clause and control is about, not the text of the standard, which remains the authority.</p>
+{% endblock %}

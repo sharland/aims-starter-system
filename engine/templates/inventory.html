@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import register_table %}
+{% block title %}{{ inventory_label }}: {{ site_name }}{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ rel }}registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> {{ inventory_label }}</nav>
+<h1>{{ inventory_label }}</h1>
+{% if inventory_url %}
+<p>The inventory of AI systems in use lives at <a href="{{ inventory_url }}" rel="noopener">{{ inventory_url }}</a>. Changes are made there.</p>
+{% endif %}
+{% if reg %}
+{% if reg.spec.intro %}<p>{{ reg.spec.intro }}</p>{% elif inventory_url %}<p class="muted">The table below is the export in <code>{{ data_dir }}/</code>; the live inventory is the record.</p>{% endif %}
+{{ register_table(reg, rel) }}
+{% else %}
+<p class="muted">No list of AI systems is present yet. To show one here, put <code>inventory.csv</code> (or <code>.yaml</code> or <code>.json</code>) in <code>{{ data_dir }}/</code> and rebuild. Any columns are shown; one should be named like "Name".</p>
+{% endif %}
+{% endblock %}

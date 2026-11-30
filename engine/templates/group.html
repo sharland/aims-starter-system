@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import doc_table %}
+{% block title %}{{ group }}: {{ site_name }}{% endblock %}
+{% block main %}
+<nav class="crumb" aria-label="Breadcrumb"><a href="{{ rel }}documents.html">Documents</a> <span aria-hidden="true">&rsaquo;</span> {{ group }}</nav>
+<h1>{{ group }}</h1>
+{% if rows %}
+{{ doc_table(rows, rel, review_names) }}
+{% else %}
+<p class="muted">Nothing is listed in this group yet. Add an entry for it in the manifest.</p>
+{% endif %}
+{% endblock %}

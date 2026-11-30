@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Site maintenance: {{ site_name }}{% endblock %}
+{% block main %}
+<section class="maint" data-actions data-site-name="{{ site_name }}">
+<h1>Site maintenance</h1>
+<p>These actions change files in this folder.</p>
+{% if rebuild_on %}
+<h2>Rebuild the site</h2>
+<p>Reads every document and data file again and rewrites the pages of this site. The command is <code>build</code>.</p>
+<p><button type="button" data-action="rebuild" disabled>Rebuild the site</button></p>
+{% endif %}
+{% if plan %}
+<h2>Reset this site to empty templates</h2>
+<details class="maint-reset">
+  <summary>Show what a reset would do</summary>
+  <div class="warning" role="note"><strong>{{ warning_word }}</strong>. {{ warning_text }}</div>
+  {% if not plan.empty or plan.problems %}
+  <dl class="maint-plan">
+    {% if removal_lines %}
+    <dt>What will be removed</dt>
+    <dd><ul class="plain">{% for line in removal_lines %}<li>{{ line }}</li>{% endfor %}</ul></dd>
+    {% endif %}
+    <dt>A copy is saved to</dt>
+    <dd><code>{{ plan.backup_to }}</code>, in a folder named for the date and time</dd>
+    <dt>To undo</dt>
+    <dd>Copy that folder's contents back over this folder and rebuild.</dd>
+  </dl>
+  {% endif %}
+  {% if plan.problems %}
+  <p>The reset cannot run until these are fixed:</p>
+  <ul class="plain maint-problems">{% for p in plan.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+  {% elif plan.empty %}
+  <p>Nothing on this site is marked as example material. There is nothing to reset.</p>
+  {% else %}
+  <p>The command is <code>build --reset</code>.</p>
+  <p class="maint-confirm"><label>Type the site name to confirm <input type="text" data-confirm autocomplete="off" spellcheck="false"></label> <span class="muted">Site name: <strong>{{ site_name }}</strong></span></p>
+  <p><button type="button" data-action="reset" disabled>Reset this site</button></p>
+  {% endif %}
+</details>
+{% endif %}
+<p class="muted" data-action-status>To use these buttons, start the site with the serve command and open the address it prints. Otherwise run the command shown.</p>
+</section>
+{% endblock %}

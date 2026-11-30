@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_macros.html" import cw_flags, cw_restore %}
+{% block title %}Frameworks: {{ site_name }}{% endblock %}
+
+{% block main %}
+<h1>Frameworks</h1>
+<p>The frameworks and laws that the <a href="{{ rel }}crosswalk.html">Crosswalk</a> can set beside ISO/IEC 42001, and what each mapping is. <span class="fw-js">Tick the ones to show there{% if max_columns %}, up to {{ max_columns }} at a time{% endif %}. The choice is remembered in this browser.</span></p>
+
+<div class="fw" data-cw-root data-store-key="{{ store_key }}" data-max="{{ max_columns }}">
+  <p class="filter">
+    <label>Filter frameworks <input type="search" data-filter-for="frameworks-table" autocomplete="off"></label>
+    <span class="muted small" data-filter-count="frameworks-table"></span>
+    <span class="small muted fw-count">Shown in the crosswalk: <span data-cw-count>{{ crosswalks | selectattr("default") | list | length }} of {{ crosswalks | length }}</span></span>
+  </p>
+  <p class="small muted" data-cw-message aria-live="polite"></p>
+
+  <div class="table-wrap" tabindex="0">
+  {# The table's id has no "fw-" in front, so it can never be the id of a framework's entry below. #}
+  <table class="list fw-table" id="frameworks-table" data-sortable>
+    <thead>
+      <tr><th class="fw-show">Show</th>{% for h in ["Framework", "Kind", "Jurisdiction", "Version", "Mapped"] %}<th><button type="button" class="sort">{{ h }}</button></th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+    {% for c in crosswalks %}
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show {{ c.title }} in the crosswalk" id="cw-pick-{{ c.id }}" value="{{ c.id }}" data-cw-pick{% if c.default %} checked{% endif %}></td>
+      <td><a href="#fw-{{ c.id }}">{{ c.title }}</a>{% if c.flags %} <span class="cw-flags">{{ cw_flags(c) }}</span>{% endif %}</td>
+      <td>{{ c.kind }}</td>
+      <td>{{ c.jurisdiction }}</td>
+      <td>{{ c.version }}</td>
+      <td><span data-sort="{{ c.mapped }}">{{ c.mapped }} of {{ std.rows | length }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {{ cw_restore(store_key, max_columns) }}
+
+  <h2>About these mappings</h2>
+  <dl class="cw-about">
+    {% for c in crosswalks %}
+    <div id="fw-{{ c.id }}">
+      <dt>{{ c.title }}{% if c.version %} <span class="muted small">{{ c.version }}</span>{% endif %}</dt>
+      <dd>
+        {% if c.note %}{{ c.note }} {% endif %}{% if c.attribution %}{{ c.attribution }} {% endif %}
+        {% for label, why in c.flags %}<span class="cw-flag">{{ label }}</span> {{ why }} {% endfor %}
+        {% if c.obtain %}Get the text from: {% for label, url in c.obtain %}<a href="{{ url }}" rel="noopener">{{ label }} <span class="ext" aria-hidden="true">&#8599;</span></a>{% if not loop.last %}, {% endif %}{% endfor %}. {% endif %}
+        {% if c.url %}<a href="{{ c.url }}" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>. {% endif %}
+        <span class="muted">Read from {% if c.source_href %}<a href="{{ c.source_href }}">{{ c.source_label }}</a>{% elif c.origin == "library" %}the library that ships with the site{% else %}{{ c.source_label }}{% endif %}.</span>
+      </dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <p class="small muted">A mapping shows where two texts deal with the same subject. It does not mean that meeting one satisfies the other. To add a framework, put a file in <code>{{ data_dir }}/crosswalks/</code>; it appears in the list above on the next build.</p>
+</div>
+{% endblock %}

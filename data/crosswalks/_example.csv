@@ -1,0 +1,14 @@
+# title: Example Framework
+# version: 2026 edition
+# kind: framework
+# url: https://www.example.org/framework/
+# link EF: https://www.example.org/framework/requirement-{number}
+# attribution: Mapping made in-house; not an official correspondence
+# note: Sample data showing the shape of a crosswalk. Copy this file, rename it without the leading underscore, and replace the rows.
+ref,target,relation,note
+4.3,EF-1.1,equivalent,Both ask for a defined scope
+5.2,EF-2.1; EF-2.2,partial,The other framework splits policy and commitment into two requirements
+6.1.2,EF-3.4,equivalent,
+6.1.4,none,,No counterpart: impact on people and society is particular to AI management
+A.5.2,none,,
+A.10.3,EF-7.2,related,Supplier assessment; the other framework is not specific to AI

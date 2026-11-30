@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip %}
+{% block title %}Where to start: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>Where to start</h1>
+<p>An AI management system is built in a sensible order: know what AI you use, decide what the system covers, then assess, control, check and improve. Each step below says in plain language what it is for and what you end up with. Where a step stands is read from the clause table in the index, so it changes as the documents do.</p>
+<p class="muted">{{ guide.done }} of {{ guide.steps | length }} steps are in place. The notes are a guide in our own words; they do not replace the standard, which you need your own copy of.</p>
+
+{% if guide.next_steps %}
+<h2>Next</h2>
+<ol class="steps-short">
+  {% for s in guide.next_steps %}
+  <li><a href="#step-{{ s.id }}">{{ s.title }}</a> <span class="muted">{{ s.state_name | lower }}{% if s.waiting_on %}; comes after: {{ s.waiting_on | map(attribute="title") | join("; ") }}{% endif %}</span></li>
+  {% endfor %}
+</ol>
+{% endif %}
+
+<h2>The whole path</h2>
+<ol class="steps">
+  {% for s in guide.steps %}
+  <li id="step-{{ s.id }}" class="step">
+    <h3>{{ s.title }} {{ chip(s.state_name, s.colour) }}</h3>
+    <p>{{ s.what }}</p>
+    <dl class="step-facts">
+      <div><dt>You end up with</dt><dd>{{ s.produce }}</dd></div>
+      <div><dt>Clauses</dt><dd>{% for r in s.refs %}{{ r }}{% if guide.labels.get(r) %} <span class="muted">{{ guide.labels[r] }}</span>{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>
+      {% if s.tip %}<div><dt>Worth knowing</dt><dd>{{ s.tip }}</dd></div>{% endif %}
+      {% if s.waiting_on %}<div><dt>Comes after</dt><dd>{% for w in s.waiting_on %}<a href="#step-{{ w.id }}">{{ w.title }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      <div><dt>In the index</dt><dd>{% if s.rows %}<ul class="plain">{% for r in s.rows %}<li><a href="{{ rel }}clauses-and-controls.html{% if r.anchor %}#{{ r.anchor }}{% endif %}">{{ r.clause }}</a> {{ r.requirement }}{% if r.label %} {{ chip(r.label, r.colour) }}{% endif %}{% if r.note %} <span class="small">{{ r.note }}</span>{% endif %}</li>{% endfor %}</ul>{% else %}<span class="muted">No row of the clause table names these clauses yet. Add one to the index when the work starts.</span>{% endif %}</dd></div>
+    </dl>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}

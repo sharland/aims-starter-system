@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrective action log: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="registers">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html" aria-current="page">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="../groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html" aria-current="page">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../registers.html">Registers</a> <span aria-hidden="true">&rsaquo;</span> Corrective action log</nav>
+<h1>Corrective action log</h1>
+<p class="muted">Read from <a href="../../data/actions.csv">data/actions.csv</a>. To change a row, change it there and rebuild.</p>
+<p class="counts"><span class="count"><span class="chip chip-green">Closed</span> 1</span><span class="count"><span class="chip chip-amber">In progress</span> 1</span><span class="count"><span class="chip chip-red">Open</span> 1</span><span class="count muted">3 rows</span></p>
+<p class="filter"><label>Filter rows <input type="search" data-filter-for="reg-actions" autocomplete="off"></label> <span class="muted small" data-filter-count="reg-actions"></span></p>
+<div class="table-wrap" tabindex="0">
+<table class="list register" id="reg-actions" data-sortable>
+  <thead><tr><th><button type="button" class="sort">ID</button></th><th><button type="button" class="sort">Raised</button></th><th><button type="button" class="sort">Source</button></th><th><button type="button" class="sort">What was found</button></th><th><button type="button" class="sort">Action</button></th><th><button type="button" class="sort">Owner</button></th><th><button type="button" class="sort">Due</button></th><th><button type="button" class="sort">Status</button></th></tr></thead>
+  <tbody>
+  <tr id="ca-01">
+    <td>CA-01</td>
+    <td>11 November 2026</td>
+    <td>AI event log, 11 November 2026</td>
+    <td>A summary drafted with AI-01 (general-purpose AI assistant) was pasted into a customer update without being checked and gave a delivery date nobody had agreed. It was caught before sending.</td>
+    <td>Reminder of the review rule posted in the staff AI channel. New condition in the AI-01 decision record: text that leaves the organisation is checked against its source. Checked on 20 November 2026 that staff had seen the reminder.</td>
+    <td>Sam Carter</td>
+    <td>20 November 2026</td>
+    <td><span class="chip chip-green">Closed</span></td>
+  </tr>
+  <tr id="ca-02">
+    <td>CA-02</td>
+    <td>17 November 2026</td>
+    <td>AI event log, 17 November 2026</td>
+    <td>A meeting was transcribed with AI-02 (meeting transcription service) without the announcement at the start.</td>
+    <td>Switch on the service's automatic recording notice for every meeting and add a line to the meeting invitation template. Check after one month that the notice appears.</td>
+    <td>Jo Patel</td>
+    <td>18 December 2026</td>
+    <td><span class="chip chip-amber">In progress</span></td>
+  </tr>
+  <tr id="ca-03">
+    <td>CA-03</td>
+    <td>20 November 2026</td>
+    <td>Check of the AI system register</td>
+    <td>AI-03 (code completion tool) is in use without an impact assessment or a decision record.</td>
+    <td>Run the impact assessment, finish the supplier check and write the decision record. No new users are added until this is done.</td>
+    <td>Jo Patel</td>
+    <td>18 December 2026</td>
+    <td><span class="chip chip-red">Open</span></td>
+  </tr>
+  </tbody>
+</table>
+</div>
+
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

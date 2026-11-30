@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip %}
+{% block title %}Registers: {{ site_name }}{% endblock %}
+{% block main %}
+<h1>Registers</h1>
+<p class="muted">Tables the management system keeps: what AI is in use, which controls apply, what the risks are and what is being done about them. Each is read from a document or a data file, never typed into this site.</p>
+<div class="table-wrap" tabindex="0">
+<table class="list">
+  <thead><tr><th>Register</th><th>Rows</th><th>Where it stands</th><th>Read from</th></tr></thead>
+  <tbody>
+  <tr>
+    <td><a href="{{ rel }}inventory.html">{{ inventory_label }}</a></td>
+    {% if inventory %}
+    <td>{{ inventory.rows | length }}</td>
+    <td>{% for label, colour, n in inventory.counts %}{{ chip(label, colour) }} {{ n }}{% if not loop.last %} &nbsp; {% endif %}{% endfor %}</td>
+    <td>{{ inventory.source_label }}</td>
+    {% else %}
+    <td></td><td class="muted">No list in the data folder yet</td><td></td>
+    {% endif %}
+  </tr>
+  {% for r in registers %}
+  <tr>
+    <td><a href="{{ rel }}{{ r.href }}">{{ r.spec.title }}</a></td>
+    <td>{{ r.rows | length }}</td>
+    <td>{% for label, colour, n in r.counts %}{{ chip(label, colour) }} {{ n }}{% if not loop.last %} &nbsp; {% endif %}{% endfor %}{% if r.missing_total %} &nbsp; {{ chip("Missing detail", "red") }} {{ r.missing_total }}{% endif %}</td>
+    <td>{{ r.source_label }}</td>
+  </tr>
+  {% endfor %}
+  {% if owners_on %}
+  <tr><td><a href="{{ rel }}owners.html">Owners</a></td><td></td><td class="muted">Documents by the person who owns them</td><td>Document headers</td></tr>
+  {% endif %}
+  </tbody>
+</table>
+</div>
+
+<h2 id="crosswalks">Clauses, controls and crosswalks</h2>
+<p>The clauses and the Annex A controls have their own page, <a href="{{ rel }}clauses-and-controls.html">Clauses and controls</a>, which brings together what the index, the Statement of Applicability and the other sources say about each one.{% if has_crosswalk %} How they line up with other frameworks and laws is on the <a href="{{ rel }}crosswalk.html">Crosswalk</a> page.{% else %} A crosswalk to another framework is one file in <code>{{ data_dir }}/crosswalks/</code> with the columns <code>ref</code>, <code>target</code>, <code>relation</code> and <code>note</code>; once one is there, a Crosswalk page appears.{% endif %}</p>
+{% endblock %}

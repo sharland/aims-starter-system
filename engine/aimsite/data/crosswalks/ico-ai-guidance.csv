@@ -1,0 +1,40 @@
+# title: ICO guidance on AI
+# version: Guidance on AI and data protection (last updated March 2023)
+# kind: guidance
+# jurisdiction: United Kingdom
+# url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/
+# link Accountability: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/
+# link Transparency: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-transparency-in-ai/
+# link Lawfulness: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/
+# link Accuracy: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/
+# link Fairness: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/
+# link Fairness in the AI lifecycle: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/annex-a-fairness-in-the-ai-lifecycle/
+# link Security: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/
+# link Individual rights: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/
+# link Risk toolkit: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/
+# attribution: A coarse, indicative mapping written for this pack in November 2026. It is not the regulator's own mapping and is not legal advice.
+# note: The UK has no single AI law. This is the data protection regulator's guidance on using AI that handles personal data, and it is mapped by chapter only. It matters only where an AI system processes personal data. The regulator has said the guidance is under review following changes to UK data protection law.
+ref,target,relation,note
+4.1,Accountability and governance,related,Understanding your role as controller or processor for each AI use
+4.2,Individual rights,related,The people whose data an AI system handles
+5.1,Accountability and governance,related,Senior management is accountable for data protection in AI
+5.3,Accountability and governance,related,
+6.1.2,Accountability and governance; Risk toolkit,partial,A data protection impact assessment identifies and assesses the risks
+6.1.3,Risk toolkit,related,Practical steps for reducing each risk
+6.1.4,Accountability and governance; Fairness,partial,The data protection impact assessment looks at the effect on individuals
+7.2,Accountability and governance,related,
+A.4.3,Security and data minimisation,related,Using no more personal data than the purpose needs
+A.5.2,Accountability and governance,partial,
+A.5.4,Fairness; Individual rights,partial,
+A.6.2.4,Accuracy,related,Statistical accuracy of a model's outputs
+A.6.2.6,Accuracy; Fairness in the AI lifecycle,related,
+A.7.2,Security and data minimisation; Fairness in the AI lifecycle,related,
+A.7.3,Lawfulness,related,A lawful basis for collecting and using the data
+A.7.4,Accuracy,related,
+A.7.6,Security and data minimisation,related,
+A.8.2,Transparency,related,
+A.8.5,Transparency; Individual rights,partial,Telling people how their data is used and honouring their rights
+A.9.2,Lawfulness,related,
+A.9.4,Lawfulness,related,Using personal data only for the purpose it was collected for
+A.10.2,Accountability and governance,partial,Who is controller and who is processor in an AI supply chain
+A.10.3,Accountability and governance,related,

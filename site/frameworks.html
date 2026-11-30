@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="crosswalk">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html" aria-current="page">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html" aria-current="page">Frameworks</a></li>
+      <li><a href="guide.html">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<h1>Frameworks</h1>
+<p>The frameworks and laws that the <a href="crosswalk.html">Crosswalk</a> can set beside ISO/IEC 42001, and what each mapping is. <span class="fw-js">Tick the ones to show there. The choice is remembered in this browser.</span></p>
+
+<div class="fw" data-cw-root data-store-key="aims-crosswalks-example-co-aims" data-max="0">
+  <p class="filter">
+    <label>Filter frameworks <input type="search" data-filter-for="frameworks-table" autocomplete="off"></label>
+    <span class="muted small" data-filter-count="frameworks-table"></span>
+    <span class="small muted fw-count">Shown in the crosswalk: <span data-cw-count>3 of 5</span></span>
+  </p>
+  <p class="small muted" data-cw-message aria-live="polite"></p>
+
+  <div class="table-wrap" tabindex="0">
+  <table class="list fw-table" id="frameworks-table" data-sortable>
+    <thead>
+      <tr><th class="fw-show">Show</th><th><button type="button" class="sort">Framework</button></th><th><button type="button" class="sort">Kind</button></th><th><button type="button" class="sort">Jurisdiction</button></th><th><button type="button" class="sort">Version</button></th><th><button type="button" class="sort">Mapped</button></th></tr>
+    </thead>
+    <tbody>
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show EU AI Act in the crosswalk" id="cw-pick-eu-ai-act" value="eu-ai-act" data-cw-pick checked></td>
+      <td><a href="#fw-eu-ai-act">EU AI Act</a></td>
+      <td>law</td>
+      <td>European Union</td>
+      <td>Regulation (EU) 2024/1689</td>
+      <td><span data-sort="60">60 of 65</span></td>
+    </tr>
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show NIST AI RMF in the crosswalk" id="cw-pick-nist-ai-rmf" value="nist-ai-rmf" data-cw-pick checked></td>
+      <td><a href="#fw-nist-ai-rmf">NIST AI RMF</a></td>
+      <td>framework</td>
+      <td>United States</td>
+      <td>AI RMF 1.0 (NIST AI 100-1)</td>
+      <td><span data-sort="64">64 of 65</span></td>
+    </tr>
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show ISO/IEC 27001 in the crosswalk" id="cw-pick-iso-27001" value="iso-27001" data-cw-pick checked></td>
+      <td><a href="#fw-iso-27001">ISO/IEC 27001</a> <span class="cw-flags"><span class="cw-flag" title="The text is sold, not published, so a reference here cannot link to the clause itself.">Paid standard</span></span></td>
+      <td>standard</td>
+      <td>International</td>
+      <td>ISO/IEC 27001:2022</td>
+      <td><span data-sort="58">58 of 65</span></td>
+    </tr>
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show EN 18286 in the crosswalk" id="cw-pick-en-18286" value="en-18286" data-cw-pick></td>
+      <td><a href="#fw-en-18286">EN 18286</a> <span class="cw-flags"><span class="cw-flag" title="The text is sold, not published, so a reference here cannot link to the clause itself.">Paid standard</span> <span class="cw-flag" title="Mapped at the level of whole clauses, without the text to hand. Check it against a licensed copy before relying on it.">Outline only</span></span></td>
+      <td>standard</td>
+      <td>European Union</td>
+      <td>EN 18286:2026</td>
+      <td><span data-sort="29">29 of 65</span></td>
+    </tr>
+    <tr>
+      <td class="fw-show"><input type="checkbox" aria-label="Show ICO guidance on AI in the crosswalk" id="cw-pick-ico-ai-guidance" value="ico-ai-guidance" data-cw-pick></td>
+      <td><a href="#fw-ico-ai-guidance">ICO guidance on AI</a></td>
+      <td>guidance</td>
+      <td>United Kingdom</td>
+      <td>Guidance on AI and data protection (last updated March 2023)</td>
+      <td><span data-sort="23">23 of 65</span></td>
+    </tr>
+    </tbody>
+  </table>
+  </div>
+  <script>
+(function () {
+  var boxes = document.querySelectorAll("[data-cw-pick]");
+  try {
+    var saved = localStorage.getItem("aims-crosswalks-example-co-aims");
+    if (saved) {
+      var known = Array.prototype.map.call(boxes, function (b) { return b.value; });
+      var want = JSON.parse(saved).filter(function (id) { return known.indexOf(id) !== -1; });
+      if (want.length) { Array.prototype.forEach.call(boxes, function (b) { b.checked = want.indexOf(b.value) !== -1; }); }
+    }
+  } catch (e) {}
+  var chosen = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cw-count]"), function (el) { el.textContent = chosen + " of " + boxes.length; });
+})();
+</script>
+
+
+  <h2>About these mappings</h2>
+  <dl class="cw-about">
+    <div id="fw-eu-ai-act">
+      <dt>EU AI Act <span class="muted small">Regulation (EU) 2024/1689</span></dt>
+      <dd>
+Most duties in the Act fall on providers and deployers of high-risk AI systems, and the note beside each reference says which. If your systems are not high-risk, few of these articles bind you, though Articles 4 and 50 apply more widely. Links open the text as first published in 2024; an amending regulation in 2026 moved some application dates. An indicative mapping written for this pack from the published text in November 2026. It is not an official correspondence and is not legal advice. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>.         <span class="muted">Read from the library that ships with the site.</span>
+      </dd>
+    </div>
+    <div id="fw-nist-ai-rmf">
+      <dt>NIST AI RMF <span class="muted small">AI RMF 1.0 (NIST AI 100-1)</span></dt>
+      <dd>
+The framework is voluntary and is organised into four functions (Govern, Map, Measure, Manage), each divided into numbered subcategories. NIST publishes one page per function, so each link opens the function that holds the subcategory. An indicative mapping written for this pack from the published framework in November 2026. It is not NIST&#39;s own crosswalk and not an official correspondence. <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>.         <span class="muted">Read from the library that ships with the site.</span>
+      </dd>
+    </div>
+    <div id="fw-iso-27001">
+      <dt>ISO/IEC 27001 <span class="muted small">ISO/IEC 27001:2022</span></dt>
+      <dd>
+The two standards share the same clause structure for clauses 4 to 10, so an organisation that already runs an information security management system can extend most of those clauses rather than start again. The Annex A controls differ more: several AI controls have no counterpart at all. An indicative mapping written for this pack in November 2026. It is not an official correspondence. ISO publishes no free page for each clause, so every link opens the standard&#39;s catalogue page. <span class="cw-flag">Paid standard</span> The text is sold, not published, so a reference here cannot link to the clause itself. Get the text from: <a href="https://www.iso.org/standard/27001" rel="noopener">ISO store <span class="ext" aria-hidden="true">&#8599;</span></a>, <a href="https://www.iso.org/about/members" rel="noopener">Your national standards body <span class="ext" aria-hidden="true">&#8599;</span></a>. <a href="https://www.iso.org/standard/27001" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>.         <span class="muted">Read from the library that ships with the site.</span>
+      </dd>
+    </div>
+    <div id="fw-en-18286">
+      <dt>EN 18286 <span class="muted small">EN 18286:2026</span></dt>
+      <dd>
+EN 18286 sets out a quality management system for providers of high-risk AI systems under the EU AI Act. Only its top-level clauses are mapped here, because that is all public descriptions support, and rows left empty mean &#34;not mapped&#34;, not &#34;no counterpart&#34;. The standard itself is reported to carry an annex setting its clauses against ISO/IEC 42001: if you hold a copy, use that annex to complete or correct this file. A coarse, indicative mapping written for this pack in November 2026 from public summaries of the standard. The standard&#39;s own text was not available to the author. It is not an official correspondence. <span class="cw-flag">Paid standard</span> The text is sold, not published, so a reference here cannot link to the clause itself. <span class="cw-flag">Outline only</span> Mapped at the level of whole clauses, without the text to hand. Check it against a licensed copy before relying on it. Get the text from: <a href="https://standards.cencenelec.eu/ords/f?p=CEN:5" rel="noopener">A national member of CEN <span class="ext" aria-hidden="true">&#8599;</span></a>, <a href="https://www.cencenelec.eu/european-standardization/european-standards/obtaining-european-standards/" rel="noopener">How European Standards are sold <span class="ext" aria-hidden="true">&#8599;</span></a>. <a href="https://standards.cencenelec.eu/" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>.         <span class="muted">Read from the library that ships with the site.</span>
+      </dd>
+    </div>
+    <div id="fw-ico-ai-guidance">
+      <dt>ICO guidance on AI <span class="muted small">Guidance on AI and data protection (last updated March 2023)</span></dt>
+      <dd>
+The UK has no single AI law. This is the data protection regulator&#39;s guidance on using AI that handles personal data, and it is mapped by chapter only. It matters only where an AI system processes personal data. The regulator has said the guidance is under review following changes to UK data protection law. A coarse, indicative mapping written for this pack in November 2026. It is not the regulator&#39;s own mapping and is not legal advice. <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/" rel="noopener">Its own site <span class="ext" aria-hidden="true">&#8599;</span></a>.         <span class="muted">Read from the library that ships with the site.</span>
+      </dd>
+    </div>
+  </dl>
+  <p class="small muted">A mapping shows where two texts deal with the same subject. It does not mean that meeting one satisfies the other. To add a framework, put a file in <code>data/crosswalks/</code>; it appears in the list above on the next build.</p>
+</div>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/site.js?v=f0ca3185"></script>
+<script src="assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

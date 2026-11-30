@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI risk method: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="document" data-doc-id="risk-method">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li class="current">
+        <a href="../groups/management-system.html">Management system</a>
+        <ul class="side-entries">
+          <li><a href="../docs/aims-index.html">AIMS index</a></li>
+          <li><a href="../docs/scope.html">Scope</a></li>
+          <li><a href="../docs/context-and-interested-parties.html">Context and interested parties</a></li>
+          <li><a href="../docs/roles-and-responsibilities.html">Roles and responsibilities</a></li>
+          <li><a href="../docs/risk-method.html" aria-current="page">AI risk method</a></li>
+          <li><a href="../docs/statement-of-applicability.html">Statement of Applicability</a></li>
+          <li><a href="../docs/objectives.html">Objectives and measures</a></li>
+          <li><a href="../docs/competence-and-awareness.html">Competence and awareness</a></li>
+          <li><a href="../docs/communication-plan.html">Communication plan</a></li>
+          <li><a href="../docs/document-control.html">Document control</a></li>
+          <li><a href="../docs/operational-control.html">Operational control</a></li>
+          <li><a href="../docs/supplier-and-customer-management.html">Suppliers and customers</a></li>
+          <li><a href="../docs/internal-audit-programme.html">Internal audit programme</a></li>
+          <li><a href="../docs/management-review.html">Management review</a></li>
+          <li><a href="../docs/nonconformity-and-corrective-action.html">Nonconformity and corrective action</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../groups/management-system.html">Management system</a> <span aria-hidden="true">&rsaquo;</span> AI risk method</nav>
+<h1 class="doc-title">AI risk method</h1>
+
+<dl class="hdr">
+  <div><dt>Status</dt><dd><span class="chip chip-amber">Draft</span></dd></div>
+  <div><dt>Review</dt><dd><span class="chip chip-amber">Author-reviewed</span></dd></div>
+  <div><dt>Owner</dt><dd>Sam Carter</dd></div>
+  <div><dt>Last edited</dt><dd>20 November 2026</dd></div>
+  <div><dt>Next review</dt><dd>31 May 2027</dd></div>
+  <div class="extra"><dt>Version</dt><dd>0.1</dd></div>
+  <div class="extra"><dt>Addresses</dt><dd>ISO/IEC 42001:2023 clauses 6.1.1, 6.1.2, 6.1.3, 8.2 and 8.3</dd></div>
+</dl>
+
+<div class="actions">
+  <a href="../../content/aims/risk-method.md">Open the source file <span class="ext" aria-hidden="true">&#8599;</span></a>
+  <button type="button" data-copy-link>Copy link</button>
+  <button type="button" data-print>Print</button>
+  <a class="button" data-edit href="../edit.html?doc=risk-method" hidden>Edit</a>
+  <button type="button" aria-expanded="false" aria-controls="ai-panel" data-ask-ai hidden>Ask an AI</button>
+</div>
+<section class="ai-panel" id="ai-panel" data-ai-panel data-slot="&lt;what should change&gt;" data-date-slot="&lt;today&#39;s date&gt;" hidden>
+  <label>What should change? <textarea data-ai-change rows="3"></textarea></label>
+  <pre data-ai-prompt>Please edit one document in this folder.
+
+File: content/aims/risk-method.md  (AI risk method)
+Change wanted: &lt;what should change&gt;
+
+Rules:
+- Change only this file unless I ask for more.
+- Keep the table directly under the title. If you change the text below it, set its
+  &#34;Last edited&#34; row to today&#39;s date, written like &lt;today&#39;s date&gt;.
+- When you have finished, rebuild the site: python engine/build.py
+- Tell me what you changed.
+</pre>
+  <p><button type="button" data-ai-copy>Copy the instruction</button> <span data-ai-status class="muted"></span></p>
+</section>
+
+
+
+<article class="prose">
+<blockquote>
+<p><strong>Adapting this document.</strong> Rewrite the impact descriptions in section 3 in terms that mean something in your business, and decide who may accept which level of risk. Keep the scales small: three levels are enough for an organisation this size.</p>
+</blockquote>
+<h2 id="1-purpose">1. Purpose</h2>
+<p>This is how Example Co finds, rates and deals with the risks of using AI. Using one method every time keeps results consistent and comparable from year to year. The risks themselves are kept in the risk register, not in this document.</p>
+<h2 id="2-finding-risks">2. Finding risks</h2>
+<p>For each AI system in the AI system register, and for the AIMS as a whole, Sam Carter and the system owner ask what could go wrong for:</p>
+<ul>
+<li><strong>people</strong>, such as customers, staff and anyone described in the information we process;</li>
+<li><strong>Example Co</strong>, such as a contract breach, legal penalty, lost work or damaged reputation;</li>
+<li><strong>society more widely</strong>, such as spreading false information.</li>
+</ul>
+<p>Useful prompts are confidentiality, accuracy, fairness, over-reliance on output, intellectual property, supplier changes and security. The <a href="../docs/impact-assessment-process.html">impact assessment</a> for the system is the main source for risks to people. We also note opportunities, meaning ways AI could improve our work, and pass them to the <a href="../docs/objectives.html">objectives</a>.</p>
+<p>Each risk gets a short description, the system it relates to and an owner.</p>
+<h2 id="3-rating-risks">3. Rating risks</h2>
+<p>Rate likelihood and impact from 1 to 3, with existing safeguards taken into account.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Likelihood</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Unlikely. Not expected in the next two years</td>
+<td>Minor. Inconvenience or rework, put right within days, no lasting effect on anyone</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Possible. Could happen in the next two years</td>
+<td>Moderate. Real harm or distress to a person, a customer complaint, a contract breach or a reportable data incident</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Likely. Expected within a year, or has happened before</td>
+<td>Serious. Lasting harm to a person, legal action or a fine, or loss of a major customer</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiply the two to get the score. In the risk register the three levels are written Low, Medium and High, for likelihood and for impact alike.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 or 2</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>3 or 4</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>6 or 9</td>
+<td>High</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-acceptance-criteria">4. Acceptance criteria</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>What we do</th>
+<th>Who can accept it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>Accept and keep an eye on it</td>
+<td>Sam Carter</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Treat it if a reasonable safeguard exists. Otherwise accept it with a written reason</td>
+<td>Morgan Lee</td>
+</tr>
+<tr>
+<td>High</td>
+<td>Not accepted. Treat it until it is medium or lower, or stop the use</td>
+<td>Nobody</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any risk with an impact of 3 on a person goes to Morgan Lee, whatever its score.</p>
+<h2 id="5-when-assessments-are-run">5. When assessments are run</h2>
+<ul>
+<li>Before a new AI use is approved (see <a href="../docs/operational-control.html">operational control</a>).</li>
+<li>When a tool or its use changes in a way that matters: new kinds of information, new features, new supplier terms, or new people affected.</li>
+<li>After an AI event or a serious concern.</li>
+<li>For the whole register, once a year before the <a href="../docs/management-review.html">management review</a>.</li>
+</ul>
+<h2 id="6-treating-risks">6. Treating risks</h2>
+<p>For each risk above low, the risk owner picks one or more options:</p>
+<ul>
+<li><strong>avoid</strong> it by not doing the activity, or by narrowing the use;</li>
+<li><strong>reduce</strong> it with a safeguard, such as a setting, a rule, a check or training;</li>
+<li><strong>share</strong> it, for example through supplier contract terms;</li>
+<li><strong>accept</strong> it under section 4.</li>
+</ul>
+<p>The treatment, the person responsible and the due date are written in the risk register, which serves as the risk treatment plan. Once the safeguard is in place the risk is rated again. That second rating is the residual risk. The person named in section 4 accepts it, and their name and the date go in the register.</p>
+<h2 id="7-link-to-the-statement-of-applicability">7. Link to the Statement of Applicability</h2>
+<p>Sam Carter compares the chosen safeguards with the controls in Annex A of the standard to check nothing needed has been missed. Each Annex A control is then marked as applied or excluded, with a reason, in the Statement of Applicability register. The <a href="../docs/statement-of-applicability.html">Statement of Applicability</a> explains the rules. A safeguard we need that is not in Annex A is added to the register as our own control.</p>
+<blockquote>
+<p><strong>If you build AI.</strong> A developer also has to assess risks across the life cycle of each system it builds, including data quality, testing and release. This method can be reused, but those risk sources are not covered here.</p>
+</blockquote>
+<h2 id="revision-history">Revision history</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>20 November 2026</td>
+<td>Exemplar text from the starter pack</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+<aside class="rail" aria-label="About this document">
+  <h2>On this page</h2>
+  <ul data-toc>
+    <li class="level-2"><a href="#1-purpose">1. Purpose</a></li>
+    <li class="level-2"><a href="#2-finding-risks">2. Finding risks</a></li>
+    <li class="level-2"><a href="#3-rating-risks">3. Rating risks</a></li>
+    <li class="level-2"><a href="#4-acceptance-criteria">4. Acceptance criteria</a></li>
+    <li class="level-2"><a href="#5-when-assessments-are-run">5. When assessments are run</a></li>
+    <li class="level-2"><a href="#6-treating-risks">6. Treating risks</a></li>
+    <li class="level-2"><a href="#7-link-to-the-statement-of-applicability">7. Link to the Statement of Applicability</a></li>
+    <li class="level-2"><a href="#revision-history">Revision history</a></li>
+  </ul>
+  <h2>Satisfies</h2>
+  <ul>
+    <li><a href="../clauses-and-controls.html#ref-6-1-1">6.1.1, 6.1.2</a> <span class="muted">Identify and assess AI risks</span></li>
+    <li><a href="../clauses-and-controls.html#ref-6-1-3">6.1.3</a> <span class="muted">Treat risks and select controls</span></li>
+    <li><a href="../clauses-and-controls.html#ref-8-2">8.2, 8.3</a> <span class="muted">Carry out risk assessment and treatment</span></li>
+  </ul>
+  <h2>Cited by</h2>
+  <ul>
+    <li><a href="../docs/impact-assessment-process.html">AI impact assessment process</a></li>
+    <li><a href="../docs/decision-record-template.html">AI use case decision record template</a></li>
+    <li><a href="../docs/context-and-interested-parties.html">Context and interested parties</a></li>
+    <li><a href="../docs/aims-index.html">Example Co AI Management System: Index</a></li>
+    <li><a href="../docs/operational-control.html">Operational control</a></li>
+    <li><a href="../docs/roles-and-responsibilities.html">Roles and responsibilities</a></li>
+    <li><a href="../docs/statement-of-applicability.html">Statement of Applicability</a></li>
+    <li><a href="../docs/supplier-and-customer-management.html">Supplier and customer management</a></li>
+  </ul>
+  <h2>Kept in</h2>
+  <p>This folder, <code>content/aims</code></p>
+</aside>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

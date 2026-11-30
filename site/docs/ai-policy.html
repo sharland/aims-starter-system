@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI policy: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="document" data-doc-id="ai-policy">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li class="current">
+        <a href="../groups/policy.html">Policy</a>
+        <ul class="side-entries">
+          <li><a href="../docs/ai-policy.html" aria-current="page">AI policy</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="../groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../groups/policy.html">Policy</a> <span aria-hidden="true">&rsaquo;</span> AI policy</nav>
+<h1 class="doc-title">AI policy</h1>
+
+<dl class="hdr">
+  <div><dt>Status</dt><dd><span class="chip chip-amber">Draft</span></dd></div>
+  <div><dt>Review</dt><dd><span class="chip chip-amber">Author-reviewed</span></dd></div>
+  <div><dt>Owner</dt><dd>Sam Carter</dd></div>
+  <div><dt>Last edited</dt><dd>20 November 2026</dd></div>
+  <div><dt>Next review</dt><dd>30 November 2027</dd></div>
+  <div class="extra"><dt>Version</dt><dd>0.1</dd></div>
+  <div class="extra"><dt>Addresses</dt><dd>ISO/IEC 42001:2023 clause 5.2; Annex A controls A.2.2, A.2.3 and A.2.4</dd></div>
+</dl>
+
+<div class="actions">
+  <a href="../../content/aims/ai-policy.md">Open the source file <span class="ext" aria-hidden="true">&#8599;</span></a>
+  <button type="button" data-copy-link>Copy link</button>
+  <button type="button" data-print>Print</button>
+  <a class="button" data-edit href="../edit.html?doc=ai-policy" hidden>Edit</a>
+  <button type="button" aria-expanded="false" aria-controls="ai-panel" data-ask-ai hidden>Ask an AI</button>
+</div>
+<section class="ai-panel" id="ai-panel" data-ai-panel data-slot="&lt;what should change&gt;" data-date-slot="&lt;today&#39;s date&gt;" hidden>
+  <label>What should change? <textarea data-ai-change rows="3"></textarea></label>
+  <pre data-ai-prompt>Please edit one document in this folder.
+
+File: content/aims/ai-policy.md  (AI policy)
+Change wanted: &lt;what should change&gt;
+
+Rules:
+- Change only this file unless I ask for more.
+- Keep the table directly under the title. If you change the text below it, set its
+  &#34;Last edited&#34; row to today&#39;s date, written like &lt;today&#39;s date&gt;.
+- When you have finished, rebuild the site: python engine/build.py
+- Tell me what you changed.
+</pre>
+  <p><button type="button" data-ai-copy>Copy the instruction</button> <span data-ai-status class="muted"></span></p>
+</section>
+
+
+
+<article class="prose">
+<blockquote>
+<p><strong>Adapting this document.</strong> Rewrite sections 2 and 3 first so they describe what your organisation really does and refuses to do with AI, then check the data rules in section 4 against your customer contracts. Keep it short enough that staff will read it to the end.</p>
+</blockquote>
+<h2 id="1-purpose-and-who-this-applies-to">1. Purpose and who this applies to</h2>
+<p>Example Co provides bookkeeping software to small businesses. We use AI tools supplied by other companies to help with that work. We do not build AI into what we sell.</p>
+<p>This policy says how we use AI responsibly. It applies to everyone who works for Example Company Ltd, including contractors and temporary staff, whenever they use AI for work, on any device.</p>
+<p>Morgan Lee (Managing Director) approves this policy and is accountable for it. Sam Carter (Operations Lead) looks after it day to day.</p>
+<h2 id="2-what-we-use-ai-for">2. What we use AI for</h2>
+<p>We use AI to help people do their own work faster and better. The approved uses today are:</p>
+<ul>
+<li>drafting and summarising internal documents with AI-01 (general-purpose AI assistant);</li>
+<li>transcribing and summarising internal meetings with AI-02 (meeting transcription service);</li>
+<li>suggesting code to our developers with AI-03 (code completion tool).</li>
+</ul>
+<p>The full list of tools, their owners and their conditions of use is in the AI system register.</p>
+<h2 id="3-what-we-will-not-use-ai-for">3. What we will not use AI for</h2>
+<ul>
+<li>Making or materially shaping decisions about people, such as hiring, pay, performance or discipline. We declined AI-04 (AI-assisted CV screening) for this reason.</li>
+<li>Sending AI output to a customer, or publishing it, without a person checking it first.</li>
+<li>Recording or transcribing meetings with customers or anyone else outside Example Co. AI-02 is approved for internal meetings only.</li>
+<li>Passing off a machine as a human, or hiding AI use when someone asks about it.</li>
+<li>Training or tuning an AI model on our data or our customers' data.</li>
+<li>Monitoring or profiling individuals, or anything unlawful or deceptive.</li>
+</ul>
+<h2 id="4-rules-for-everyone">4. Rules for everyone</h2>
+<h3 id="41-use-approved-tools-only">4.1 Use approved tools only</h3>
+<p>Use only tools shown as in use in the AI system register, through the account Example Co gives you. Do not use personal or free accounts for work, because they often lack the contract terms and privacy settings we rely on. A new AI feature that appears inside software we already use counts as a new use until it is approved.</p>
+<h3 id="42-be-careful-what-you-put-in">4.2 Be careful what you put in</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Information</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public information, and internal documents that are not confidential</td>
+<td>May be used in any approved tool</td>
+</tr>
+<tr>
+<td>Confidential business information and source code</td>
+<td>Only in a tool whose conditions of use allow it</td>
+</tr>
+<tr>
+<td>Customer confidential information, and personal data beyond business contact details</td>
+<td>Only where the tool's decision record explicitly allows it and the customer contract does not forbid it</td>
+</tr>
+<tr>
+<td>Passwords, keys and other secrets; health, financial or other sensitive personal data; anything a contract or law says must not be shared</td>
+<td>Never</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you are unsure, ask Sam Carter before you paste.</p>
+<h3 id="43-check-the-output-before-you-rely-on-it">4.3 Check the output before you rely on it</h3>
+<p>AI output can be wrong, out of date, unfair or copied from someone else's work. You remain responsible for anything you produce with AI. Before you rely on output or send it to anyone:</p>
+<ul>
+<li>read all of it;</li>
+<li>check facts, figures, quotations and references against a source you trust;</li>
+<li>check it is fair and does not reveal anything it should not;</li>
+<li>review and test suggested code as you would any other code.</li>
+</ul>
+<h3 id="44-be-open">4.4 Be open</h3>
+<p>Tell colleagues before a meeting is transcribed and give them the chance to object. If a customer asks whether AI was used in work for them, tell the truth.</p>
+<h2 id="5-proposing-a-new-use">5. Proposing a new use</h2>
+<p>Tell Sam Carter what you want to do, with which tool and with what information. A new purpose for a tool we already use counts as a new use. The proposal is assessed and decided under <a href="../docs/operational-control.html">operational control</a>. Do not start until it is approved.</p>
+<h2 id="6-raising-a-concern">6. Raising a concern</h2>
+<p>If something has gone wrong, or you think it might, email ai-concerns@example.com or speak to Sam Carter. Examples are information put into the wrong tool, harmful or badly wrong output, or a use that feels unfair to someone. If your concern is about Sam Carter, go to Jo Patel or Morgan Lee. You may ask for your name to be kept confidential. Nobody will be treated badly for raising a concern in good faith. People outside Example Co can use the same address.</p>
+<h2 id="7-our-commitments">7. Our commitments</h2>
+<p>Example Co commits to:</p>
+<ul>
+<li>meeting the legal, regulatory and contractual requirements that apply to our use of AI;</li>
+<li>setting measurable <a href="../docs/objectives.html">objectives</a> for responsible AI use and checking progress against them;</li>
+<li>continually improving the AI management system.</li>
+</ul>
+<p>This policy sits alongside our information security, data protection and acceptable use rules. Where they overlap, the stricter rule applies.</p>
+<h2 id="8-how-this-policy-is-reviewed">8. How this policy is reviewed</h2>
+<p>Sam Carter reviews this policy at least once a year, before the <a href="../docs/management-review.html">management review</a>, and sooner after a serious AI event, a change in the law or a trigger listed in the <a href="../docs/scope.html">scope</a>. Morgan Lee approves every change. Changes are announced in the staff AI channel. All staff acknowledge the policy when they join and once a year after that (see <a href="../docs/competence-and-awareness.html">competence and awareness</a>).</p>
+<h2 id="revision-history">Revision history</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>20 November 2026</td>
+<td>Exemplar text from the starter pack</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+<aside class="rail" aria-label="About this document">
+  <h2>On this page</h2>
+  <ul data-toc>
+    <li class="level-2"><a href="#1-purpose-and-who-this-applies-to">1. Purpose and who this applies to</a></li>
+    <li class="level-2"><a href="#2-what-we-use-ai-for">2. What we use AI for</a></li>
+    <li class="level-2"><a href="#3-what-we-will-not-use-ai-for">3. What we will not use AI for</a></li>
+    <li class="level-2"><a href="#4-rules-for-everyone">4. Rules for everyone</a></li>
+    <li class="level-3"><a href="#41-use-approved-tools-only">4.1 Use approved tools only</a></li>
+    <li class="level-3"><a href="#42-be-careful-what-you-put-in">4.2 Be careful what you put in</a></li>
+    <li class="level-3"><a href="#43-check-the-output-before-you-rely-on-it">4.3 Check the output before you rely on it</a></li>
+    <li class="level-3"><a href="#44-be-open">4.4 Be open</a></li>
+    <li class="level-2"><a href="#5-proposing-a-new-use">5. Proposing a new use</a></li>
+    <li class="level-2"><a href="#6-raising-a-concern">6. Raising a concern</a></li>
+    <li class="level-2"><a href="#7-our-commitments">7. Our commitments</a></li>
+    <li class="level-2"><a href="#8-how-this-policy-is-reviewed">8. How this policy is reviewed</a></li>
+    <li class="level-2"><a href="#revision-history">Revision history</a></li>
+  </ul>
+  <h2>Satisfies</h2>
+  <ul>
+    <li><a href="../clauses-and-controls.html#ref-5-2">5.2, A.2</a> <span class="muted">AI policy and its review</span></li>
+  </ul>
+  <h2>Cited by</h2>
+  <ul>
+    <li><a href="../docs/objectives.html">AI objectives</a></li>
+    <li><a href="../docs/decision-record-template.html">AI use case decision record template</a></li>
+    <li><a href="../docs/decision-cv-screening-v1.html">AI use case decision record: CV screening</a></li>
+    <li><a href="../docs/communication-plan.html">Communication plan</a></li>
+    <li><a href="../docs/competence-and-awareness.html">Competence and awareness</a></li>
+    <li><a href="../docs/context-and-interested-parties.html">Context and interested parties</a></li>
+    <li><a href="../docs/aims-index.html">Example Co AI Management System: Index</a></li>
+    <li><a href="../docs/management-review.html">Management review</a></li>
+    <li><a href="../docs/operational-control.html">Operational control</a></li>
+    <li><a href="../docs/roles-and-responsibilities.html">Roles and responsibilities</a></li>
+    <li><a href="../docs/scope.html">Scope of the AI management system</a></li>
+    <li><a href="../docs/statement-of-applicability.html">Statement of Applicability</a></li>
+    <li><a href="../docs/supplier-and-customer-management.html">Supplier and customer management</a></li>
+  </ul>
+  <h2>Kept in</h2>
+  <p>This folder, <code>content/aims</code></p>
+</aside>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

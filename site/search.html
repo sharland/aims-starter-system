@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="search">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="guide.html">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<h1 data-search-query>Search</h1>
+<p class="muted">Documents whose title matches come first, then the exact phrase, then body matches. The organisation's documents are listed before legal texts. Nothing leaves the browser.</p>
+<p class="filter" data-search-tools hidden><label>Show <select data-search-group><option value="">all groups</option></select></label> <span class="muted" data-search-count></span></p>
+<div class="results" data-search-results aria-live="polite"></div>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/search-index.js?v=35347820"></script>
+<script src="assets/site.js?v=f0ca3185"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI event log: Example Co AIMS</title>
+<link rel="stylesheet" href="../assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body data-page="document" data-doc-id="ai-event-log">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="../index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../index.html">Overview</a>
+    <a href="../clauses-and-controls.html">Clauses and controls</a>
+    <a href="../documents.html">Documents</a>
+    <a href="../registers.html">Registers</a>
+    <a href="../crosswalk.html">Crosswalk</a>
+    <a href="../open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="../clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="../clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="../crosswalk.html">Crosswalk</a></li>
+      <li class="side-sub"><a href="../frameworks.html">Frameworks</a></li>
+      <li><a href="../guide.html">Where to start</a></li>
+      <li><a href="../editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="../groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="../groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="../groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="../groups/decision-records.html">Decision records</a>
+      </li>
+      <li class="current">
+        <a href="../groups/records-and-evidence.html">Records and evidence</a>
+        <ul class="side-entries">
+          <li><a href="../docs/ai-event-log.html" aria-current="page">AI event log</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="../reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="../inventory.html">AI system register</a></li>
+      <li><a href="../registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="../registers/risks.html">Risk register</a></li>
+      <li><a href="../registers/actions.html">Corrective action log</a></li>
+      <li><a href="../registers/suppliers.html">Supplier register</a></li>
+      <li><a href="../owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../groups/records-and-evidence.html">Records and evidence</a> <span aria-hidden="true">&rsaquo;</span> AI event log</nav>
+<h1 class="doc-title">AI event log</h1>
+
+<dl class="hdr">
+  <div><dt>Status</dt><dd><span class="chip chip-amber">Draft</span></dd></div>
+  <div><dt>Review</dt><dd><span class="chip chip-amber">Author-reviewed</span></dd></div>
+  <div><dt>Owner</dt><dd>Sam Carter</dd></div>
+  <div><dt>Last edited</dt><dd>20 November 2026</dd></div>
+  <div class="extra"><dt>Version</dt><dd>0.1</dd></div>
+  <div class="extra"><dt>Addresses</dt><dd>ISO/IEC 42001:2023 Annex A.8.4 and clause 10.2</dd></div>
+</dl>
+
+<div class="actions">
+  <a href="../../content/records/ai-event-log.md">Open the source file <span class="ext" aria-hidden="true">&#8599;</span></a>
+  <button type="button" data-copy-link>Copy link</button>
+  <button type="button" data-print>Print</button>
+  <a class="button" data-edit href="../edit.html?doc=ai-event-log" hidden>Edit</a>
+  <button type="button" aria-expanded="false" aria-controls="ai-panel" data-ask-ai hidden>Ask an AI</button>
+</div>
+<section class="ai-panel" id="ai-panel" data-ai-panel data-slot="&lt;what should change&gt;" data-date-slot="&lt;today&#39;s date&gt;" hidden>
+  <label>What should change? <textarea data-ai-change rows="3"></textarea></label>
+  <pre data-ai-prompt>Please edit one document in this folder.
+
+File: content/records/ai-event-log.md  (AI event log)
+Change wanted: &lt;what should change&gt;
+
+Rules:
+- Change only this file unless I ask for more.
+- Keep the table directly under the title. If you change the text below it, set its
+  &#34;Last edited&#34; row to today&#39;s date, written like &lt;today&#39;s date&gt;.
+- When you have finished, rebuild the site: python engine/build.py
+- Tell me what you changed.
+</pre>
+  <p><button type="button" data-ai-copy>Copy the instruction</button> <span data-ai-status class="muted"></span></p>
+</section>
+
+
+
+<article class="prose">
+<blockquote>
+<p><strong>Adapting this document.</strong> Delete the two fictional entries when you record your first real event, and keep the six columns. An empty log after a year of AI use usually means events are not being reported, not that none happened.</p>
+</blockquote>
+<h2 id="1-what-gets-logged">1. What gets logged</h2>
+<p>Anything that went wrong, or nearly went wrong, in our use of AI. That includes:</p>
+<ul>
+<li>AI output with an error that was relied on, sent out or nearly sent out</li>
+<li>confidential or personal data put into a tool that should not have had it</li>
+<li>a tool used outside its conditions of use, or a tool used that is not in the AI system register</li>
+<li>people affected by AI without being told, for example a meeting recorded without notice</li>
+<li>a supplier failure or change that affected our data or our work</li>
+<li>a complaint or concern about our use of AI, from staff, a customer or anyone else</li>
+</ul>
+<p>Near misses are logged in the same way as events. They cost nothing and teach the same lesson.</p>
+<p>Tell Sam Carter in person or write to ai-concerns@example.com. Sam Carter writes the entry, usually the same day. Entries do not name the person involved. What happens next is set out in <a href="../docs/nonconformity-and-corrective-action.html">nonconformity and corrective action</a>.</p>
+<h2 id="2-the-log">2. The log</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>What happened</th>
+<th>System</th>
+<th>Effect</th>
+<th>What was done</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11 November 2026</td>
+<td>A project summary drafted with the assistant was pasted into a customer update without being checked. It gave a delivery date that nobody had agreed. A colleague asked to look over the email spotted it before it was sent.</td>
+<td>AI-01 (general-purpose AI assistant)</td>
+<td>Near miss. Nothing was sent.</td>
+<td>The date was corrected. A reminder of the review rule was posted in the staff AI channel. Corrective action CA-01 raised and closed.</td>
+<td>A summary written for internal use becomes a customer commitment the moment it is forwarded. Text that leaves the organisation is checked against its source.</td>
+</tr>
+<tr>
+<td>17 November 2026</td>
+<td>A weekly project meeting was transcribed without the organiser saying so at the start. Those present found out when the summary was circulated.</td>
+<td>AI-02 (meeting transcription service)</td>
+<td>No lasting harm. One person was unhappy that candid remarks had been recorded.</td>
+<td>The transcript was deleted at that person's request and the organiser apologised to the group. Corrective action CA-02 raised to switch on the service's automatic notice.</td>
+<td>A rule that depends on someone remembering will be missed sooner or later. Where the tool can make the announcement itself, let it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-lessons">3. Lessons</h2>
+<p>Sam Carter reads the whole log before each <a href="../docs/management-review.html">management review</a> and looks for patterns that single entries do not show. From the entries so far:</p>
+<ul>
+<li>Both events were lapses in a human step, not failures of a tool. The fixes that last are the ones that do not rely on memory: a setting, a template, a prompt at the right moment.</li>
+<li>Both were reported by colleagues, promptly and without blame. That is worth saying out loud in the staff AI channel, because it is what keeps the log honest.</li>
+<li>The first event led to a new condition in the <a href="../docs/decision-drafting-assistant-v1.html">decision record for AI-01</a>. An event is often the best evidence of what a condition of use should say.</li>
+</ul>
+<h2 id="revision-history">Revision history</h2>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>20 November 2026</td>
+<td>Exemplar text from the starter pack</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+<aside class="rail" aria-label="About this document">
+  <h2>On this page</h2>
+  <ul data-toc>
+    <li class="level-2"><a href="#1-what-gets-logged">1. What gets logged</a></li>
+    <li class="level-2"><a href="#2-the-log">2. The log</a></li>
+    <li class="level-2"><a href="#3-lessons">3. Lessons</a></li>
+    <li class="level-2"><a href="#revision-history">Revision history</a></li>
+  </ul>
+  <h2>Satisfies</h2>
+  <ul>
+    <li><a href="../clauses-and-controls.html#ref-9-1">9.1</a> <span class="muted">Monitor and measure performance</span></li>
+  </ul>
+  <h2>Cited by</h2>
+  <ul>
+    <li><a href="../docs/objectives.html">AI objectives</a></li>
+    <li><a href="../docs/decision-drafting-assistant-v1.html">AI use case decision record: drafting assistant</a></li>
+    <li><a href="../docs/communication-plan.html">Communication plan</a></li>
+    <li><a href="../docs/aims-index.html">Example Co AI Management System: Index</a></li>
+    <li><a href="../docs/management-review.html">Management review</a></li>
+    <li><a href="../docs/nonconformity-and-corrective-action.html">Nonconformity and corrective action</a></li>
+    <li><a href="../docs/operational-control.html">Operational control</a></li>
+    <li><a href="../docs/roles-and-responsibilities.html">Roles and responsibilities</a></li>
+    <li><a href="../docs/statement-of-applicability.html">Statement of Applicability</a></li>
+  </ul>
+  <h2>Kept in</h2>
+  <p>This folder, <code>content/records</code></p>
+</aside>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="../health.html">Site health</a> <a href="../maintenance.html">Site maintenance</a> <a href="../editing.html">Editing this site</a></footer>
+<script src="../assets/site.js?v=f0ca3185"></script>
+<script src="../assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

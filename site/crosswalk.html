@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosswalk: Example Co AIMS</title>
+<link rel="stylesheet" href="assets/site.css?v=f0ca3185">
+<script>
+(function () {
+  var d = document.documentElement, t = null;
+  d.classList.remove("no-js");
+  try { t = localStorage.getItem("aims-theme"); } catch (e) {}
+  if (t !== "dark" && t !== "light") {
+    t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  d.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+.cw:has(#cw-pick-eu-ai-act:not(:checked)) [data-cw="eu-ai-act"] { display: none !important; }
+.cw:has(#cw-pick-nist-ai-rmf:not(:checked)) [data-cw="nist-ai-rmf"] { display: none !important; }
+.cw:has(#cw-pick-iso-27001:not(:checked)) [data-cw="iso-27001"] { display: none !important; }
+.cw:has(#cw-pick-en-18286:not(:checked)) [data-cw="en-18286"] { display: none !important; }
+.cw:has(#cw-pick-ico-ai-guidance:not(:checked)) [data-cw="ico-ai-guidance"] { display: none !important; }
+</style>
+</head>
+<body data-page="crosswalk" data-wide>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="sidebar">Menu</button>
+  <a class="brand" href="index.html"><span>Example Co AIMS</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="index.html">Overview</a>
+    <a href="clauses-and-controls.html">Clauses and controls</a>
+    <a href="documents.html">Documents</a>
+    <a href="registers.html">Registers</a>
+    <a href="crosswalk.html" aria-current="page">Crosswalk</a>
+    <a href="open-items.html">Open items</a>
+  </nav>
+  <form class="search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Search titles and text" aria-label="Search titles and text" autocomplete="off">
+  </form>
+  <button type="button" class="theme-switch" data-theme-switch><span class="when-light">Dark theme</span><span class="when-dark">Light theme</span></button>
+</header>
+<div class="frame">
+  <nav class="sidebar" id="sidebar" aria-label="The standard, documents and registers">
+    <div class="side-inner">
+    <h2 class="side-heading">The standard</h2>
+    <ul class="side-groups">
+      <li><a href="clauses-and-controls.html#clauses">Clauses 4 to 10</a></li>
+      <li><a href="clauses-and-controls.html#controls">Annex A controls</a></li>
+      <li><a href="crosswalk.html" aria-current="page">Crosswalk</a></li>
+      <li class="side-sub"><a href="frameworks.html">Frameworks</a></li>
+      <li><a href="guide.html">Where to start</a></li>
+      <li><a href="editing.html">Editing this site</a></li>
+    </ul>
+    <h2 class="side-heading">Documents</h2>
+    <ul class="side-groups">
+      <li>
+        <a href="groups/policy.html">Policy</a>
+      </li>
+      <li>
+        <a href="groups/management-system.html">Management system</a>
+      </li>
+      <li>
+        <a href="groups/processes.html">Processes</a>
+      </li>
+      <li>
+        <a href="groups/decision-records.html">Decision records</a>
+      </li>
+      <li>
+        <a href="groups/records-and-evidence.html">Records and evidence</a>
+      </li>
+      <li>
+        <a href="reference.html">Reference texts</a>
+      </li>
+    </ul>
+    <h2 class="side-heading">Registers</h2>
+    <ul class="side-groups">
+      <li><a href="inventory.html">AI system register</a></li>
+      <li><a href="registers/soa.html">Statement of Applicability</a></li>
+      <li><a href="registers/risks.html">Risk register</a></li>
+      <li><a href="registers/actions.html">Corrective action log</a></li>
+      <li><a href="registers/suppliers.html">Supplier register</a></li>
+      <li><a href="owners.html">Owners</a></li>
+    </ul>
+    </div>
+  </nav>
+  <main class="main" id="main" tabindex="-1">
+<h1>Crosswalk</h1>
+<p>How each clause and control of ISO/IEC 42001 lines up with other frameworks and laws. ISO/IEC 42001 is always the first column, and each reference in it opens that row on <a href="clauses-and-controls.html">Clauses and controls</a>. Choose which others to set beside it.</p>
+
+<div class="cw" data-cw-root data-store-key="aims-crosswalks-example-co-aims" data-max="0">
+  <details class="cw-pick">
+    <summary>Frameworks shown<span class="cw-n">: <span data-cw-count>3 of 5</span></span></summary>
+    <div class="cw-picks">
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-eu-ai-act" value="eu-ai-act" data-cw-pick checked>
+        <label for="cw-pick-eu-ai-act">EU AI Act</label>
+<span class="small muted">law, European Union</span>      </div>
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-nist-ai-rmf" value="nist-ai-rmf" data-cw-pick checked>
+        <label for="cw-pick-nist-ai-rmf">NIST AI RMF</label>
+<span class="small muted">framework, United States</span>      </div>
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-iso-27001" value="iso-27001" data-cw-pick checked>
+        <label for="cw-pick-iso-27001">ISO/IEC 27001</label>
+<span class="small muted">standard, International</span>      </div>
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-en-18286" value="en-18286" data-cw-pick>
+        <label for="cw-pick-en-18286">EN 18286</label>
+<span class="small muted">standard, European Union</span>      </div>
+      <div class="cw-choice">
+        <input type="checkbox" id="cw-pick-ico-ai-guidance" value="ico-ai-guidance" data-cw-pick>
+        <label for="cw-pick-ico-ai-guidance">ICO guidance on AI</label>
+<span class="small muted">guidance, United Kingdom</span>      </div>
+    </div>
+    <p class="small muted"><span data-cw-message aria-live="polite">Your choice is remembered in this browser.</span> <a href="frameworks.html">About these frameworks</a></p>
+  </details>
+  <script>
+(function () {
+  var boxes = document.querySelectorAll("[data-cw-pick]");
+  try {
+    var saved = localStorage.getItem("aims-crosswalks-example-co-aims");
+    if (saved) {
+      var known = Array.prototype.map.call(boxes, function (b) { return b.value; });
+      var want = JSON.parse(saved).filter(function (id) { return known.indexOf(id) !== -1; });
+      if (want.length) { Array.prototype.forEach.call(boxes, function (b) { b.checked = want.indexOf(b.value) !== -1; }); }
+    }
+  } catch (e) {}
+  var chosen = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cw-count]"), function (el) { el.textContent = chosen + " of " + boxes.length; });
+})();
+</script>
+
+
+  <p class="filter">
+    <label>Filter rows <input type="search" data-filter-for="cw-table" autocomplete="off"></label>
+    <label class="cw-only"><input type="checkbox" data-cw-only> Only rows with a mapping</label>
+    <span class="muted small" data-filter-count="cw-table"></span>
+  </p>
+
+  <div class="table-wrap" tabindex="0">
+  <table class="list cw-table" id="cw-table">
+    <thead>
+      <tr><th>ISO/IEC 42001</th><th data-cw="eu-ai-act">EU AI Act</th><th data-cw="nist-ai-rmf">NIST AI RMF</th><th data-cw="iso-27001">ISO/IEC 27001 <span class="cw-flags"><span class="cw-flag" title="The text is sold, not published, so a reference here cannot link to the clause itself.">Paid standard</span></span></th><th data-cw="en-18286">EN 18286 <span class="cw-flags"><span class="cw-flag" title="The text is sold, not published, so a reference here cannot link to the clause itself.">Paid standard</span> <span class="cw-flag" title="Mapped at the level of whole clauses, without the text to hand. Check it against a licensed copy before relying on it.">Outline only</span></span></th><th data-cw="ico-ai-guidance">ICO guidance on AI</th></tr>
+    </thead>
+    <tbody>
+    <tr class="cw-group" id="cw-4">
+      <th scope="row"><a href="clauses-and-controls.html#group-4">4</a> Context</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-4-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-4-1">4.1</a> <span class="cw-label">Context and the organisation&#39;s AI role</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_2" rel="noopener">Article 2</a> <span class="small muted">related; Whether the Act applies to you, and which role you hold under it (provider, deployer, importer, distributor)</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_3" rel="noopener">Article 3</a> <span class="small muted">related; Whether the Act applies to you, and which role you hold under it (provider, deployer, importer, distributor)</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.1</a> <span class="small muted">related; Intended purpose and context; legal and regulatory requirements understood</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.1</a> <span class="small muted">related; Intended purpose and context; legal and regulatory requirements understood</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 4.1</a> <span class="small muted">equivalent; Same clause; add the AI role and AI-specific issues</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 4</a> <span class="small muted">related; The quality management system and the regulatory requirements that apply</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">related; Understanding your role as controller or processor for each AI use</span></div>
+</td>    </tr>
+    <tr id="cw-4-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-4-2">4.2</a> <span class="cw-label">Interested parties and what they expect</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><span class="muted">No counterpart:</span> <span class="small muted">The Act names no duty to identify interested parties</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 5.1</a> <span class="small muted">related; Feedback from and engagement with people outside the team</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.2</a> <span class="small muted">related; Feedback from and engagement with people outside the team</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 4.2</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Annex A</a> <span class="small muted">related; Consulting interested parties about risks to fundamental rights and to health and safety</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/" rel="noopener">Individual rights</a> <span class="small muted">related; The people whose data an AI system handles</span></div>
+</td>    </tr>
+    <tr id="cw-4-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-4-3">4.3</a> <span class="cw-label">Scope of the management system</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_6" rel="noopener">Article 6</a> <span class="small muted">related; Whether a system counts as high-risk decides most of what applies</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_III" rel="noopener">Annex III</a> <span class="small muted">related; Whether a system counts as high-risk decides most of what applies</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.1</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 3.3</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 4.3</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 4</a> <span class="small muted">related; Scope of the quality management system</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-4-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-4-4">4.4</a> <span class="cw-label">The management system as a whole</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">partial; Providers of high-risk systems must run a quality management system</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">related; The risk management process set out in transparent policies and procedures</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 4.4</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 4</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-5">
+      <th scope="row"><a href="clauses-and-controls.html#group-5">5</a> Leadership</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-5-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-5-1">5.1</a> <span class="cw-label">Leadership and commitment</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related; The quality management system includes an accountability framework for management</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.3</a> <span class="small muted">partial; Executive leadership takes responsibility for decisions about AI risk</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 5.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 5</a> <span class="small muted">related; Top management&#39;s role</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">related; Senior management is accountable for data protection in AI</span></div>
+</td>    </tr>
+    <tr id="cw-5-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-5-2">5.2</a> <span class="cw-label">AI policy</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">partial; Providers: a written strategy for regulatory compliance</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.1</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.2</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 5.2</a> <span class="small muted">equivalent; A separate AI policy is still needed</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 5</a> <span class="small muted">related; A quality policy</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-5-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-5-3">5.3</a> <span class="cw-label">Roles, responsibilities and authorities</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related; Providers set out responsibilities; deployers assign human oversight to people with the competence and authority for it</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(2)</a> <span class="small muted">related; Providers set out responsibilities; deployers assign human oversight to people with the competence and authority for it</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.1</a> <span class="small muted">equivalent; Roles and responsibilities documented and clear</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 5.3</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 5</a> <span class="small muted">related; Roles and authorities</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr class="cw-group" id="cw-6">
+      <th scope="row"><a href="clauses-and-controls.html#group-6">6</a> Planning</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-6-1-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-1-1">6.1.1</a> <span class="cw-label">Risk planning in general</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers of high-risk systems: a risk management system across the life cycle</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.3</a> <span class="small muted">partial; Level of risk management set by risk tolerance</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.5</a> <span class="small muted">partial; Level of risk management set by risk tolerance</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.1.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 6</a> <span class="small muted">related; Risks to the quality management system itself</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-6-1-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-1-2">6.1.2</a> <span class="cw-label">AI risk assessment</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers: identify and evaluate the risks to health, safety and fundamental rights</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial; Likelihood and magnitude of each identified impact</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.1.2</a> <span class="small muted">partial; Same method can be reused; the risks assessed are different</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">partial; A data protection impact assessment identifies and assesses the risks</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/" rel="noopener">Risk toolkit</a> <span class="small muted">partial; A data protection impact assessment identifies and assesses the risks</span></div>
+</td>    </tr>
+    <tr id="cw-6-1-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-1-3">6.1.3</a> <span class="cw-label">AI risk treatment and the Statement of Applicability</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers: adopt risk management measures and judge the residual risk</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.2</a> <span class="small muted">partial; Treatment prioritised, responses planned, residual risk documented</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.3</a> <span class="small muted">partial; Treatment prioritised, responses planned, residual risk documented</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.4</a> <span class="small muted">partial; Treatment prioritised, responses planned, residual risk documented</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.1.3</a> <span class="small muted">partial; Each standard needs its own Statement of Applicability</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/" rel="noopener">Risk toolkit</a> <span class="small muted">related; Practical steps for reducing each risk</span></div>
+</td>    </tr>
+    <tr id="cw-6-1-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-1-4">6.1.4</a> <span class="cw-label">AI system impact assessment</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">partial; Certain deployers must assess the impact on fundamental rights before first use</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial; Impacts on individuals, groups, communities and society</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 3.2</a> <span class="small muted">partial; Impacts on individuals, groups, communities and society</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart:</span> <span class="small muted">Assessing impact on people and society is particular to AI management</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">partial; The data protection impact assessment looks at the effect on individuals</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/" rel="noopener">Fairness</a> <span class="small muted">partial; The data protection impact assessment looks at the effect on individuals</span></div>
+</td>    </tr>
+    <tr id="cw-6-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-2">6.2</a> <span class="cw-label">AI objectives and plans to reach them</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.3</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 1.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.2</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 6</a> <span class="small muted">related; Quality objectives</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-6-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-6-3">6.3</a> <span class="cw-label">Planning changes to the system</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_43" rel="noopener">Article 43</a> <span class="small muted">related; A substantial modification needs a new conformity assessment and can make you the provider</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_25" rel="noopener">Article 25</a> <span class="small muted">related; A substantial modification needs a new conformity assessment and can make you the provider</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.5</a> <span class="small muted">related; Monitoring and periodic review of the process is planned</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.3</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 10</a> <span class="small muted">related; Planning of changes</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-7">
+      <th scope="row"><a href="clauses-and-controls.html#group-7">7</a> Support</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-7-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-7-1">7.1</a> <span class="cw-label">Resources</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related; Providers: resource management within the quality management system</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 2.1</a> <span class="small muted">related; Resources needed to manage risk are taken into account</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 7</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-7-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-7-2">7.2</a> <span class="cw-label">Competence</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_4" rel="noopener">Article 4</a> <span class="small muted">partial; Providers and deployers must ensure sufficient AI literacy among staff; oversight staff need competence and training</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(2)</a> <span class="small muted">partial; Providers and deployers must ensure sufficient AI literacy among staff; oversight staff need competence and training</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.2</a> <span class="small muted">partial; Training for staff and partners</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.2</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 7</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-7-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-7-3">7.3</a> <span class="cw-label">Awareness</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_4" rel="noopener">Article 4</a> <span class="small muted">related</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 4.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.3</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 7</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-7-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-7-4">7.4</a> <span class="cw-label">Communication</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_13" rel="noopener">Article 13</a> <span class="small muted">related; Information for deployers; telling people they are dealing with an AI system</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_50" rel="noopener">Article 50</a> <span class="small muted">related; Information for deployers; telling people they are dealing with an AI system</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 4.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.3</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.4</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 7</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-7-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-7-5">7.5</a> <span class="cw-label">Documented information</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_11" rel="noopener">Article 11</a> <span class="small muted">partial; Providers: technical documentation, kept for ten years</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_18" rel="noopener">Article 18</a> <span class="small muted">partial; Providers: technical documentation, kept for ten years</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.5</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 4</a> <span class="small muted">related; Documented information</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-8">
+      <th scope="row"><a href="clauses-and-controls.html#group-8">8</a> Operation</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-8-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-8-1">8.1</a> <span class="cw-label">Operational planning and control</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related; Providers run the quality management system; deployers use systems according to their instructions for use</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(1)</a> <span class="small muted">related; Providers run the quality management system; deployers use systems according to their instructions for use</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 8.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 8</a> <span class="small muted">related; Realising each AI system; operating and controlling it</span></div>
+<div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Realising each AI system; operating and controlling it</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-8-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-8-2">8.2</a> <span class="cw-label">Carrying out AI risk assessments</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 8.2</a> <span class="small muted">partial</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-8-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-8-3">8.3</a> <span class="cw-label">Carrying out AI risk treatment</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.3</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.4</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 8.3</a> <span class="small muted">partial</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-8-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-8-4">8.4</a> <span class="cw-label">Carrying out impact assessments</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">partial; Certain deployers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-9">
+      <th scope="row"><a href="clauses-and-controls.html#group-9">9</a> Evaluation</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-9-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-9-1">9.1</a> <span class="cw-label">Monitoring and measurement</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_72" rel="noopener">Article 72</a> <span class="small muted">partial; Providers monitor after placing on the market; deployers monitor operation</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(5)</a> <span class="small muted">partial; Providers monitor after placing on the market; deployers monitor operation</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 1.1</a> <span class="small muted">partial; Metrics chosen; monitoring after deployment planned</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.1</a> <span class="small muted">partial; Metrics chosen; monitoring after deployment planned</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 9.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Monitoring after the system is on the market</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-9-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-9-2">9.2</a> <span class="cw-label">Internal audit</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_43" rel="noopener">Article 43</a> <span class="small muted">related; Conformity assessment is a check before market, not an internal audit, but an auditor will look at both</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 1.3</a> <span class="small muted">related; Assessment by people independent of those who built the system</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 9.2</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-9-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-9-3">9.3</a> <span class="cw-label">Management review</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.5</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.3</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 9.3</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 10</a> <span class="small muted">related; Management review</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-10">
+      <th scope="row"><a href="clauses-and-controls.html#group-10">10</a> Improvement</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-10-1">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-10-1">10.1</a> <span class="cw-label">Continual improvement</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related; Providers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_72" rel="noopener">Article 72</a> <span class="small muted">related; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.2</a> <span class="small muted">partial; Continual improvement built into system updates</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 10.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-10-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-10-2">10.2</a> <span class="cw-label">Nonconformity and corrective action</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_20" rel="noopener">Article 20</a> <span class="small muted">partial; Providers take corrective action and report serious incidents</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_73" rel="noopener">Article 73</a> <span class="small muted">partial; Providers take corrective action and report serious incidents</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.3</a> <span class="small muted">partial; Incidents and errors tracked and responded to</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 2.3</a> <span class="small muted">partial; Incidents and errors tracked and responded to</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 10.2</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Handling non-compliance</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-2">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-2">A.2</a> Policies for AI</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-2-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-2-2">A.2.2</a> <span class="cw-label">An AI policy exists</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.1</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.2</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.1</a> <span class="small muted">partial; Policies for information security</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 5</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-2-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-2-3">A.2.3</a> <span class="cw-label">The AI policy fits with other policies</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-2-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-2-4">A.2.4</a> <span class="cw-label">The AI policy is reviewed</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.5</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-3">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-3">A.3</a> Internal organisation</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-3-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-3-2">A.3.2</a> <span class="cw-label">AI roles and responsibilities are assigned</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(2)</a> <span class="small muted">related</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.1</a> <span class="small muted">equivalent</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.2</a> <span class="small muted">partial; Roles and responsibilities</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 5</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-3-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-3-3">A.3.3</a> <span class="cw-label">People can report concerns</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_87" rel="noopener">Article 87</a> <span class="small muted">related; Protection for people who report infringements; anyone may complain to a market surveillance authority</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_85" rel="noopener">Article 85</a> <span class="small muted">related; Protection for people who report infringements; anyone may complain to a market surveillance authority</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 4.3</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 5.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.6.8</a> <span class="small muted">partial; Reporting of events</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-4">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-4">A.4</a> Resources for AI systems</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-4-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-4-2">A.4.2</a> <span class="cw-label">Resources are documented</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_11" rel="noopener">Article 11</a> <span class="small muted">partial; Providers: the technical documentation describes what the system is built from</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">partial; Providers: the technical documentation describes what the system is built from</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.6</a> <span class="small muted">partial; An inventory of AI systems</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.9</a> <span class="small muted">partial; Inventory of assets</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-4-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-4-3">A.4.3</a> <span class="cw-label">Data resources</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers: data governance for training, validation and testing data</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.6</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 4.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.9</a> <span class="small muted">related; Inventory and classification of information</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.12</a> <span class="small muted">related; Inventory and classification of information</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/" rel="noopener">Security and data minimisation</a> <span class="small muted">related; Using no more personal data than the purpose needs</span></div>
+</td>    </tr>
+    <tr id="cw-a-4-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-4-4">A.4.4</a> <span class="cw-label">Tooling resources</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">related; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.6</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 4.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.9</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-4-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-4-5">A.4.5</a> <span class="cw-label">System and computing resources</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">related; Providers: the computing resources used are part of the technical documentation</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.6</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.9</a> <span class="small muted">related; Inventory; use of cloud services</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.23</a> <span class="small muted">related; Inventory; use of cloud services</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-4-6">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-4-6">A.4.6</a> <span class="cw-label">Human resources</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_4" rel="noopener">Article 4</a> <span class="small muted">related; AI literacy and human oversight</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_14" rel="noopener">Article 14</a> <span class="small muted">related; AI literacy and human oversight</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(2)</a> <span class="small muted">related; AI literacy and human oversight</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.1</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 3.4</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.6.3</a> <span class="small muted">related; Awareness, education and training</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 7.2</a> <span class="small muted">related; Awareness, education and training</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-5">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-5">A.5</a> Assessing the impacts of AI systems</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-5-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-5-2">A.5.2</a> <span class="cw-label">An impact assessment process exists</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">partial; Certain deployers of high-risk systems</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">partial</span></div>
+</td>    </tr>
+    <tr id="cw-a-5-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-5-3">A.5.3</a> <span class="cw-label">Impact assessments are documented</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">partial; The assessment is documented and its results notified to the authority</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-5-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-5-4">A.5.4</a> <span class="cw-label">Impact on individuals and groups is assessed</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">partial</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial; Fairness and bias evaluated</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.11</a> <span class="small muted">partial; Fairness and bias evaluated</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.34</a> <span class="small muted">related; Privacy and protection of personal data</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/" rel="noopener">Fairness</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/" rel="noopener">Individual rights</a> <span class="small muted">partial</span></div>
+</td>    </tr>
+    <tr id="cw-a-5-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-5-5">A.5.5</a> <span class="cw-label">Impact on society is assessed</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_27" rel="noopener">Article 27</a> <span class="small muted">related; The Act&#39;s assessment is framed around fundamental rights rather than society at large</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.1</a> <span class="small muted">partial; Environmental impact assessed</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.12</a> <span class="small muted">partial; Environmental impact assessed</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-6">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-6">A.6</a> AI system life cycle</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-1-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-1-2">A.6.1.2</a> <span class="cw-label">Objectives for responsible development</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">related; Providers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_15" rel="noopener">Article 15</a> <span class="small muted">related; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.25</a> <span class="small muted">related; Secure development life cycle</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-1-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-1-3">A.6.1.3</a> <span class="cw-label">Processes for responsible design and development</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_17" rel="noopener">Article 17</a> <span class="small muted">partial; Providers: design and development procedures within the quality management system</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.25</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 8</a> <span class="small muted">related; Life cycle processes for each AI system</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-2-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-2">A.6.2.2</a> <span class="cw-label">Requirements and specification</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">related; Providers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">related; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.6</a> <span class="small muted">partial; System requirements elicited and understood</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.26</a> <span class="small muted">related; Security requirements for applications</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 8</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-2-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-3">A.6.2.3</a> <span class="cw-label">Design and development are documented</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_11" rel="noopener">Article 11</a> <span class="small muted">partial; Providers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.1</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.2</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.27</a> <span class="small muted">related; Architecture and engineering principles</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 8</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-2-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-4">A.6.2.4</a> <span class="cw-label">Verification and validation</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_9" rel="noopener">Article 9</a> <span class="small muted">partial; Providers: testing, and accuracy, robustness and cybersecurity</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_15" rel="noopener">Article 15</a> <span class="small muted">partial; Providers: testing, and accuracy, robustness and cybersecurity</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.1</a> <span class="small muted">partial; Test, evaluation, verification and validation</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.3</a> <span class="small muted">partial; Test, evaluation, verification and validation</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.5</a> <span class="small muted">partial; Test, evaluation, verification and validation</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.29</a> <span class="small muted">related; Testing in development and acceptance</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 8</a> <span class="small muted">related</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/" rel="noopener">Accuracy</a> <span class="small muted">related; Statistical accuracy of a model&#39;s outputs</span></div>
+</td>    </tr>
+    <tr id="cw-a-6-2-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-5">A.6.2.5</a> <span class="cw-label">Deployment</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_16" rel="noopener">Article 16</a> <span class="small muted">related; Providers: obligations before a high-risk system is placed on the market</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_43" rel="noopener">Article 43</a> <span class="small muted">related; Providers: obligations before a high-risk system is placed on the market</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_49" rel="noopener">Article 49</a> <span class="small muted">related; Providers: obligations before a high-risk system is placed on the market</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 1.1</a> <span class="small muted">related; A decision is made on whether deployment should go ahead</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.31</a> <span class="small muted">related; Separate environments; change management</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.32</a> <span class="small muted">related; Separate environments; change management</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Placing on the market</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-2-6">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-6">A.6.2.6</a> <span class="cw-label">Operation and monitoring</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_72" rel="noopener">Article 72</a> <span class="small muted">partial; Providers and deployers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(5)</a> <span class="small muted">partial; Providers and deployers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.4</a> <span class="small muted">partial; Behaviour monitored in production</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.1</a> <span class="small muted">partial; Behaviour monitored in production</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.16</a> <span class="small muted">related; Monitoring activities</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Post-market monitoring</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/" rel="noopener">Accuracy</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/annex-a-fairness-in-the-ai-lifecycle/" rel="noopener">Fairness in the AI lifecycle</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-6-2-7">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-7">A.6.2.7</a> <span class="cw-label">Technical documentation</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_11" rel="noopener">Article 11</a> <span class="small muted">partial; Providers</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#anx_IV" rel="noopener">Annex IV</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.37</a> <span class="small muted">related; Documented operating procedures</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-6-2-8">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-6-2-8">A.6.2.8</a> <span class="cw-label">Event logs are recorded</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_12" rel="noopener">Article 12</a> <span class="small muted">partial; Systems must record events; providers and deployers keep the logs</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_19" rel="noopener">Article 19</a> <span class="small muted">partial; Systems must record events; providers and deployers keep the logs</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(6)</a> <span class="small muted">partial; Systems must record events; providers and deployers keep the logs</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.15</a> <span class="small muted">partial; Logging</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr class="cw-group" id="cw-a-7">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-7">A.7</a> Data for AI systems</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-7-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-7-2">A.7.2</a> <span class="cw-label">Data for development and enhancement</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.3</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.33</a> <span class="small muted">related; Test information</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/" rel="noopener">Security and data minimisation</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/annex-a-fairness-in-the-ai-lifecycle/" rel="noopener">Fairness in the AI lifecycle</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-7-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-7-3">A.7.3</a> <span class="cw-label">How data is acquired</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 4.1</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 6.1</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.32</a> <span class="small muted">related; Intellectual property rights; personal data</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.34</a> <span class="small muted">related; Intellectual property rights; personal data</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/" rel="noopener">Lawfulness</a> <span class="small muted">related; A lawful basis for collecting and using the data</span></div>
+</td>    </tr>
+    <tr id="cw-a-7-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-7-4">A.7.4</a> <span class="cw-label">Data quality</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.3</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.11</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/" rel="noopener">Accuracy</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-7-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-7-5">A.7.5</a> <span class="cw-label">Data provenance</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><span class="muted">No counterpart:</span> <span class="small muted">No subcategory deals with data provenance on its own</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><span class="muted">No counterpart</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-7-6">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-7-6">A.7.6</a> <span class="cw-label">Data preparation</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_10" rel="noopener">Article 10</a> <span class="small muted">partial; Providers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.3</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.8.11</a> <span class="small muted">related; Data masking</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/" rel="noopener">Security and data minimisation</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr class="cw-group" id="cw-a-8">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-8">A.8</a> Information for interested parties</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-8-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-8-2">A.8.2</a> <span class="cw-label">Documentation and information for users</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_13" rel="noopener">Article 13</a> <span class="small muted">partial; Providers: instructions for use for deployers</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 2.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 2.9</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.37</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-transparency-in-ai/" rel="noopener">Transparency</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-8-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-8-3">A.8.3</a> <span class="cw-label">External reporting of problems</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_85" rel="noopener">Article 85</a> <span class="small muted">related</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 5.1</a> <span class="small muted">partial; Ways for users and affected people to report problems</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/measure/" rel="noopener">MEASURE 3.3</a> <span class="small muted">partial; Ways for users and affected people to report problems</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.6.8</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-8-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-8-4">A.8.4</a> <span class="cw-label">Communicating incidents</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_73" rel="noopener">Article 73</a> <span class="small muted">partial; Providers report serious incidents; deployers tell the provider</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(5)</a> <span class="small muted">partial; Providers report serious incidents; deployers tell the provider</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 4.3</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 4.3</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.24</a> <span class="small muted">partial; Incident management</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.26</a> <span class="small muted">partial; Incident management</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Reporting serious incidents</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-8-5">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-8-5">A.8.5</a> <span class="cw-label">Information owed to interested parties</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_50" rel="noopener">Article 50</a> <span class="small muted">related; Transparency to people affected, and their right to an explanation of certain decisions</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(11)</a> <span class="small muted">related; Transparency to people affected, and their right to an explanation of certain decisions</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_86" rel="noopener">Article 86</a> <span class="small muted">related; Transparency to people affected, and their right to an explanation of certain decisions</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 4.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.31</a> <span class="small muted">related; Legal, regulatory and contractual requirements</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-transparency-in-ai/" rel="noopener">Transparency</a> <span class="small muted">partial; Telling people how their data is used and honouring their rights</span></div>
+<div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/" rel="noopener">Individual rights</a> <span class="small muted">partial; Telling people how their data is used and honouring their rights</span></div>
+</td>    </tr>
+    <tr class="cw-group" id="cw-a-9">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-9">A.9</a> Use of AI systems</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-9-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-9-2">A.9.2</a> <span class="cw-label">Processes for responsible use</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26</a> <span class="small muted">partial; Deployers of high-risk systems</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.4</a> <span class="small muted">partial; Human oversight; the means to switch a system off</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 3.5</a> <span class="small muted">partial; Human oversight; the means to switch a system off</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 2.4</a> <span class="small muted">partial; Human oversight; the means to switch a system off</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.10</a> <span class="small muted">partial; Acceptable use</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/" rel="noopener">Lawfulness</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-9-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-9-3">A.9.3</a> <span class="cw-label">Objectives for responsible use</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_14" rel="noopener">Article 14</a> <span class="small muted">related; Human oversight</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.3</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 1.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 6.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-9-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-9-4">A.9.4</a> <span class="cw-label">Intended use</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_26" rel="noopener">Article 26(1)</a> <span class="small muted">partial; Deployers use a system in line with its instructions for use</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_13" rel="noopener">Article 13</a> <span class="small muted">partial; Deployers use a system in line with its instructions for use</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 1.1</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 3.3</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.10</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/" rel="noopener">Lawfulness</a> <span class="small muted">related; Using personal data only for the purpose it was collected for</span></div>
+</td>    </tr>
+    <tr class="cw-group" id="cw-a-10">
+      <th scope="row"><a href="clauses-and-controls.html#group-a-10">A.10</a> Third-party and customer relationships</th>
+<td data-cw="eu-ai-act" data-label="EU AI Act" class="cw-blank"></td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF" class="cw-blank"></td><td data-cw="iso-27001" data-label="ISO/IEC 27001" class="cw-blank"></td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    <tr id="cw-a-10-2">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-10-2">A.10.2</a> <span class="cw-label">Responsibilities are allocated</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_25" rel="noopener">Article 25</a> <span class="small muted">partial; Responsibilities along the value chain</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 6.1</a> <span class="small muted">partial</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 2.1</a> <span class="small muted">partial</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.19</a> <span class="small muted">partial; Supplier relationships and agreements</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.20</a> <span class="small muted">partial; Supplier relationships and agreements</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">partial; Who is controller and who is processor in an AI supply chain</span></div>
+</td>    </tr>
+    <tr id="cw-a-10-3">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-10-3">A.10.3</a> <span class="cw-label">Suppliers</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_25" rel="noopener">Article 25</a> <span class="small muted">related</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 6.1</a> <span class="small muted">partial; Third-party risk policies and monitoring</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 6.2</a> <span class="small muted">partial; Third-party risk policies and monitoring</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/manage/" rel="noopener">MANAGE 3.1</a> <span class="small muted">partial; Third-party risk policies and monitoring</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.19</a> <span class="small muted">partial; Supply chain and monitoring of supplier services</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.21</a> <span class="small muted">partial; Supply chain and monitoring of supplier services</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.22</a> <span class="small muted">partial; Supply chain and monitoring of supplier services</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.23</a> <span class="small muted">partial; Supply chain and monitoring of supplier services</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286"><div class="cw-t"><a href="https://standards.cencenelec.eu/" rel="noopener">Clause 9</a> <span class="small muted">related; Supply chain</span></div>
+</td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI"><div class="cw-t"><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/" rel="noopener">Accountability and governance</a> <span class="small muted">related</span></div>
+</td>    </tr>
+    <tr id="cw-a-10-4">
+      <td class="cw-ref"><a href="clauses-and-controls.html#ref-a-10-4">A.10.4</a> <span class="cw-label">Customers</span></td>
+<td data-cw="eu-ai-act" data-label="EU AI Act"><div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_13" rel="noopener">Article 13</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202401689#art_25" rel="noopener">Article 25</a> <span class="small muted">related</span></div>
+</td><td data-cw="nist-ai-rmf" data-label="NIST AI RMF"><div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/map/" rel="noopener">MAP 5.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://airc.nist.gov/airmf-resources/playbook/govern/" rel="noopener">GOVERN 5.2</a> <span class="small muted">related</span></div>
+</td><td data-cw="iso-27001" data-label="ISO/IEC 27001"><div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">cl. 4.2</a> <span class="small muted">related</span></div>
+<div class="cw-t"><a href="https://www.iso.org/standard/27001" rel="noopener">A.5.31</a> <span class="small muted">related</span></div>
+</td><td data-cw="en-18286" data-label="EN 18286" class="cw-blank"></td><td data-cw="ico-ai-guidance" data-label="ICO guidance on AI" class="cw-blank"></td>    </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">A mapping shows where two texts deal with the same subject. It does not mean that meeting one satisfies the other. What each framework is, and who wrote its mapping, is on <a href="frameworks.html">Frameworks</a>.</p>
+</div>
+  </main>
+</div>
+<footer class="foot">Every figure on this site is read from a document header, the index, the open items file, a data file or the manifest. <a href="health.html">Site health</a> <a href="maintenance.html">Site maintenance</a> <a href="editing.html">Editing this site</a></footer>
+<script src="assets/site.js?v=f0ca3185"></script>
+<script src="assets/edit.js?v=f0ca3185"></script>
+</body>
+</html>

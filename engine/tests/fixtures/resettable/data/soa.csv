@@ -1,0 +1,5 @@
+# version: 0.1
+Control,What it asks for,Applicable,Justification,Implementation status,Evidence
+A.2.2,A policy for AI,Yes,Needed,Implemented,Policy page
+A.5.2,An impact assessment process,Yes,Needed,Partly implemented,Draft process
+A.6.2.4,Verification of the system,No,No system is built here,Not applicable,
