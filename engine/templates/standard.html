@@ -5,7 +5,8 @@
 {# What one source row says about a reference. #}
 {% macro detail_block(d) %}
 <div class="std-block">
-  <h4>{% if d.href %}<a href="{{ d.href }}">{{ d.source }}</a>{% else %}{{ d.source }}{% endif %} <span class="muted small">row {{ d.ref_text }}{% if d.inherited %}, which covers the whole of its group{% endif %}</span></h4>
+  {% set name = "index" if d.kind == "index" else d.source %}
+  <h4>What the {% if d.href %}<a href="{{ d.href }}">{{ name }}</a>{% else %}{{ name }}{% endif %} says <span class="muted small">(row {{ d.ref_text }}{% if d.inherited %}, which covers the whole of its group{% endif %})</span></h4>
   <dl class="std-fields">
     {% for label, value in d.fields %}
     <div><dt>{{ label }}</dt><dd>{{ value | safe }}</dd></div>
@@ -29,13 +30,24 @@
       <span class="std-ref">{{ r.ref }}</span>
       <span class="std-label">{{ r.label }}</span>
       <span class="std-status">{{ chip(r.status, r.colour) }}{% if r.status_from %} <span class="small muted">{{ r.status_from }}</span>{% endif %}</span>
-      <span class="std-sat">{{ r.satisfied_html | safe }}</span>
+      {# The index's cell may be links to documents or plain words ("Not yet assessed"); only links are called cover. #}
+      {% set links = r.satisfied_html.count("<a ") %}
+      <span class="std-sat">{% if links %}<span class="std-sat-label">Covered by</span> {{ r.satisfied_html | safe }}{% elif r.satisfied_html %}{{ r.satisfied_html | safe }}{% else %}<span class="muted">No document named</span>{% endif %}</span>
     </summary>
     <div class="std-detail">
+      {# The document first, then a line saying that everything under it is a summary. #}
+      {% if links %}
+      <p class="std-lead">{% if links > 1 %}Read the documents:{% else %}Read the document:{% endif %} {{ r.satisfied_html | safe }}</p>
+      <p class="std-about muted">What follows is a summary of what this site's records say about {{ r.ref }}. It is not the document itself.</p>
+      {% elif r.satisfied_html %}
+      <p class="std-about muted">The index links to no document for {{ r.ref }}. It says: {{ r.satisfied_html | safe }}<br>What follows is a summary of what this site's records say about it.</p>
+      {% else %}
+      <p class="std-about muted">No document is named for {{ r.ref }} yet. What follows is a summary of what this site's records say about it.</p>
+      {% endif %}
       {% for d in r.details %}{{ detail_block(d) }}{% endfor %}
       {% for n in r.notes %}
       <div class="std-block">
-        <h4>What it is for</h4>
+        <h4>About this {{ r.kind }}, in plain words</h4>
         <p>{{ n.what }}</p>
         <p><span class="muted">You end up with:</span> {{ n.produce }}</p>
         {% if has_guide %}<p class="small"><a href="{{ rel }}guide.html#step-{{ n.id }}">Where this sits in "Where to start": {{ n.title }}</a></p>{% endif %}
@@ -43,7 +55,7 @@
       {% endfor %}
       {% if r.maps %}
       <div class="std-block">
-        <h4>Maps to</h4>
+        <h4>Maps to other frameworks</h4>
         <ul class="plain">
           {% for x in r.maps %}
           <li><a href="{{ rel }}crosswalk.html#cw-{{ r.ref | slug }}">{{ x.title }}</a>{% if x.outline %} <span class="small muted">(outline only)</span>{% endif %}: {% for t in x.targets %}{{ t.target or "no counterpart" }}{% if not loop.last %}; {% endif %}{% endfor %}</li>
@@ -62,7 +74,7 @@
 
 {% block main %}
 <h1>Clauses and controls</h1>
-<p>Every clause of ISO/IEC 42001 and every Annex A control, with where each stands and what satisfies it. Select a row to see what the index, the registers and the documents say about it.{% if has_guide %} New to this? Begin with <a href="{{ rel }}guide.html">Where to start</a>.{% endif %}</p>
+<p>Every clause of ISO/IEC 42001 and every Annex A control, with where each stands. The link at the end of a row is the document that covers it. Open a row for a summary of what the index, the registers and the documents record about it.{% if has_guide %} New to this? Begin with <a href="{{ rel }}guide.html">Where to start</a>.{% endif %}</p>
 
 <div class="jump">
   <a href="#clauses">Clauses 4 to 10</a>

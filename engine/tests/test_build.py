@@ -37,6 +37,29 @@ def test_nothing_machine_specific_or_unresolved_is_written(built):
     assert 'href="docs/a.html"' in read(site / "clauses-and-controls.html")   # what satisfies a clause, on a root page
 
 
+def test_a_row_names_what_covers_it_and_its_panel_says_it_is_a_summary(built):
+    _, site, _ = built
+    std = read(site / "clauses-and-controls.html")
+    assert "The link at the end of a row is the document that covers it" in std and "Select a row" not in std
+    row = std.split('id="ref-4-1"', 1)[1].split("</details>", 1)[0]
+    summary, panel = row.split("</summary>", 1)
+    assert '<span class="std-sat-label">Covered by</span>' in summary and 'href="docs/a.html"' in summary
+    # The document comes first, then the line that says the rest is a summary, then the sources.
+    assert panel.index("Read the document") < panel.index("is a summary") < panel.index(">index</a> says")
+    assert "What the <a " in panel
+    assert 'href="docs/a.html"' in panel.split("is a summary")[0]
+    assert "It is not the document itself." in panel and "About this clause, in plain words" in panel
+    assert "What it is for" not in std and ">Index</a>" not in std
+    # A row whose index entry is words, not a document, is not said to be covered.
+    words = std.split('id="ref-6-1-2"', 1)[1].split("</details>", 1)[0]
+    assert "Covered by" not in words and "Read the document" not in words and "Not yet performed" in words.split("</summary>")[0]
+    assert "The index links to no document for 6.1.2. It says: Not yet performed<br>" in words
+    # A row nothing covers says so, and does not offer a document to read.
+    bare = next(r for r in std.split('<details class="std-row"')[1:] if "Not in the index yet" in r).split("</details>", 1)[0]
+    assert "No document named" in bare.split("</summary>")[0] and "Covered by" not in bare.split("</summary>")[0]
+    assert "Read the document" not in bare and "No document is named for" in bare
+
+
 def test_page_content_comes_from_the_sources(built):
     _, site, _ = built
     index = read(site / "index.html")
@@ -163,7 +186,7 @@ def test_registers_and_crosswalks_appear_when_their_data_does(mini_root):
     old = read(site / "crosswalks" / "other.html")                          # the address the page used to have sends the reader on
     assert 'window.location.replace("../crosswalk.html"' in old and "OF-9" not in old
     std = read(site / "clauses-and-controls.html")
-    assert '<a href="crosswalk.html#cw-a-2-2">Other Framework</a>: OF-9' in std
+    assert '<a href="crosswalk.html#cw-a-2-2">Other Framework</a>: OF-9' in std and "<h4>Maps to other frameworks</h4>" in std
     assert '<a href="registers/soa.html#a-5-2">Statement of Applicability</a>' in std and '<span class="chip chip-grey">Not applicable</span> 1' in std
     index = read(site / "index.html")
     assert 'href="crosswalk.html"' in index and "Statement of Applicability" in index
