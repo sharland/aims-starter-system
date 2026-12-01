@@ -7,9 +7,9 @@
 # depth: outline
 # obtain: A national member of CEN https://standards.cencenelec.eu/ords/f?p=CEN:5; How European Standards are sold https://www.cencenelec.eu/european-standardization/european-standards/obtaining-european-standards/
 # attribution: A coarse, indicative mapping written for this pack in November 2026 from public summaries of the standard. The standard's own text was not available to the author. It is not an official correspondence.
-# note: EN 18286 sets out a quality management system for providers of high-risk AI systems under the EU AI Act. Only its top-level clauses are mapped here, because that is all public descriptions support, and rows left empty mean "not mapped", not "no counterpart". The standard itself is reported to carry an annex setting its clauses against ISO/IEC 42001: if you hold a copy, use that annex to complete or correct this file.
+# note: EN 18286 sets out a quality management system for providers of high-risk AI systems under the EU AI Act. Most rows map only to its top-level clauses, because that is all public descriptions support; where a row names a sub-clause, it comes from the standard's published contents list, not its text. Rows left empty mean "not mapped", not "no counterpart". The standard itself is reported to carry an annex setting its clauses against ISO/IEC 42001: if you hold a copy, use that annex to complete or correct this file.
 ref,target,relation,note
-4.1,Clause 4,related,The quality management system and the regulatory requirements that apply
+4.1,Clause 4.2; Clause 4.4,partial,"Identifying the regulatory requirements that apply and setting a strategy for meeting them. The standard has no general clause on internal and external issues and none on determining roles: it assumes you are the provider of a high-risk AI system"
 4.2,Annex A,related,Consulting interested parties about risks to fundamental rights and to health and safety
 4.3,Clause 4,related,Scope of the quality management system
 4.4,Clause 4,related,

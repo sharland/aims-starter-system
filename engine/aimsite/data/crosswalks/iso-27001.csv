@@ -8,7 +8,7 @@
 # attribution: An indicative mapping written for this pack in November 2026. It is not an official correspondence. ISO publishes no free page for each clause, so every link opens the standard's catalogue page.
 # note: The two standards share the same clause structure for clauses 4 to 10, so an organisation that already runs an information security management system can extend most of those clauses rather than start again. The Annex A controls differ more: several AI controls have no counterpart at all.
 ref,target,relation,note
-4.1,cl. 4.1,equivalent,Same clause; add the AI role and AI-specific issues
+4.1,cl. 4.1,partial,"Shares the sentence on internal and external issues and the one on climate change. ISO/IEC 42001 adds two requirements with no counterpart here: consider the intended purpose of your AI systems, and determine your roles for them. Extend your existing context analysis with both"
 4.2,cl. 4.2,equivalent,
 4.3,cl. 4.3,equivalent,
 4.4,cl. 4.4,equivalent,

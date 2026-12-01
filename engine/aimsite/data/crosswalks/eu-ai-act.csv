@@ -8,7 +8,7 @@
 # attribution: An indicative mapping written for this pack from the published text in November 2026. It is not an official correspondence and is not legal advice.
 # note: Most duties in the Act fall on providers and deployers of high-risk AI systems, and the note beside each reference says which. If your systems are not high-risk, few of these articles bind you, though Articles 4 and 50 apply more widely. Links open the text as first published in 2024; an amending regulation in 2026 moved some application dates.
 ref,target,relation,note
-4.1,Article 2; Article 3,related,"Whether the Act applies to you, and which role you hold under it (provider, deployer, importer, distributor)"
+4.1,Article 2; Article 3; Article 25,related,"Whether the Act applies to you (Article 2) and which role you hold for each AI system (Article 3: provider, deployer, importer, distributor, product manufacturer or authorised representative). You can hold more than one. Article 25 lists what turns a deployer, importer or distributor into the provider of a high-risk system"
 4.2,none,,The Act names no duty to identify interested parties
 4.3,Article 6; Annex III,related,Whether a system counts as high-risk decides most of what applies
 4.4,Article 17,partial,Providers of high-risk systems must run a quality management system

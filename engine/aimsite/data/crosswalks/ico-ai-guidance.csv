@@ -12,10 +12,11 @@
 # link Security: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/
 # link Individual rights: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/
 # link Risk toolkit: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/ai-and-data-protection-risk-toolkit/
+# link Generative: https://ico.org.uk/about-the-ico/what-we-do/our-work-on-artificial-intelligence/response-to-the-consultation-series-on-generative-ai/allocating-controllership-across-the-generative-ai-supply-chain/
 # attribution: A coarse, indicative mapping written for this pack in November 2026. It is not the regulator's own mapping and is not legal advice.
 # note: The UK has no single AI law. This is the data protection regulator's guidance on using AI that handles personal data, and it is mapped by chapter only. It matters only where an AI system processes personal data. The regulator has said the guidance is under review following changes to UK data protection law.
 ref,target,relation,note
-4.1,Accountability and governance,related,Understanding your role as controller or processor for each AI use
+4.1,Accountability and governance; Generative AI response on controllership,related,"Your data protection role (controller, joint controller or processor) for each processing activity within an AI use. It is decided by a different test from your AI role, so record both. The second reference is the regulator's later response on generative AI supply chains"
 4.2,Individual rights,related,The people whose data an AI system handles
 5.1,Accountability and governance,related,Senior management is accountable for data protection in AI
 5.3,Accountability and governance,related,
